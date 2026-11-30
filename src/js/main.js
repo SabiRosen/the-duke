@@ -9,3 +9,7 @@ import * as bootstrap from "bootstrap";
 import { renderEvents } from "./events.js";
 
 renderEvents();
+
+import { renderGallery } from "./gallery.js";
+
+renderGallery();

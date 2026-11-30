@@ -1,4 +1,5 @@
 import events from "../data/events.json";
+import { imageUrl } from "./utils.js";
 
 // aendre "2026-12-12" til "12 dec"
 function formatDate(isoDate) {
@@ -7,10 +8,6 @@ function formatDate(isoDate) {
     .replace(/\./g, "");
 }
 
-//finder image - virker efter npm run build
-function imageUrl(fileName) {
-  return new URL(`../images/${fileName}`, import.meta.url).href;
-}
 
 function createCard(event) {
   return `
