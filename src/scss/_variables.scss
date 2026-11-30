@@ -17,7 +17,7 @@ $h3-font-size: 1.5rem;
 $h4-font-size: 1.25rem;
 $headings-font-weight: 300;  
 
-// Brand colors
+// Brand farver
 $guld: #BA9769;
 $guld-lys: #F9E4c8;
 $skum: #F5F6DD;
@@ -25,11 +25,12 @@ $creme: #E1D2BD;
 $groen: #09411F;
 $vinroed: #742F2F;
 $chokolade: #4A3528;
+$sort: #000000; 
 
-// Bootstrap overrides (these must come BEFORE Bootstrap is imported)
+// Bootstrap overrides
 $primary: $groen;
 $secondary: $vinroed;
 $light: $creme;
 
 $body-bg: $creme;
-$body-color: $groen;
+$body-color: $sort;
