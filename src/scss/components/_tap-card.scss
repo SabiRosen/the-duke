@@ -1,0 +1,55 @@
+$glass-height: 12rem;
+$overhang: 3rem;
+$card-width: 20rem;
+
+.tap-card {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 $card-width;
+  scroll-snap-align: start;
+  text-align: center;
+
+  &__glass {
+    display: block;
+    position: relative;
+    z-index: 1;
+    height: $glass-height;
+    width: auto;
+    margin-inline: auto;
+    transform-origin: bottom center;
+    transition: transform 0.3s ease;
+  }
+
+   &__body {
+    flex: 1; 
+    margin-top: $overhang - $glass-height;
+    padding: ($glass-height - $overhang + 1rem) 1rem 1.25rem;
+    background-color: $vinroed;
+    color: $skum;
+  }
+
+  &__name {
+    margin-bottom: 0.5rem;
+    font-size: 1.5rem;
+    font-weight: $font-weight-normal;
+  }
+
+  &__text {
+    margin: 0;
+    font-size: 1rem;
+  }
+}
+
+// hover effect: 
+@media (hover: hover) {
+  .tap-card:hover .tap-card__glass {
+    transform: translateY(-0.75rem) scale(1.12);
+  }
+}
+
+// Respect visitors who have turned off animations in their system
+@media (prefers-reduced-motion: reduce) {
+  .tap-card__glass {
+    transition: none;
+  }
+}

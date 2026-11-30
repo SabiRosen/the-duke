@@ -294,3 +294,54 @@
     }
   }
 }
+
+// ---------- RABATTER ----------
+.discounts {
+  padding-block: 4rem 6rem;
+  background-color: $groen;
+  color: $skum;
+
+  &__eyebrow {
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+  }
+
+  &__title {
+    max-width: 40rem;
+    margin-bottom: 4rem;
+    font-size: 2.25rem;
+  }
+
+  &__row + &__row {
+    margin-top: 3rem;
+  }
+
+  &__text {
+    max-width: 32rem;
+
+    p:last-child { margin-bottom: 0; }
+  }
+}
+
+// ---------- FADOEL ----------
+.taps {
+  padding-block: 5rem;
+  background-color: $creme;
+
+  &__list {
+    display: flex;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 3rem 1.5rem 1.5rem;       // the top padding gives the glass room to lift
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1.5rem;
+    scrollbar-width: thin;
+    scrollbar-color: $guld transparent;
+
+    @include media-breakpoint-up(xl) {
+      padding-inline: 3rem;
+      scroll-padding-inline: 3rem;
+    }
+  }
+}

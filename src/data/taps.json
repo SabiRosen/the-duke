@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Guinness",
+    "flag": "ie",
+    "country": "Irland",
+    "abv": "4.2%",
+    "description": "Smager kraftigt med et let strejf af lakrids og har cremet, hvidt skum.",
+    "image": "tap-guinness.webp"
+  },
+  {
+    "name": "Tuborg Classic",
+    "flag": "dk",
+    "country": "Danmark",
+    "abv": "4.6%",
+    "description": "En mørk og lidt kompleks pilsnerøl. Behagelig ristet smag og en smule sødme.",
+    "image": "tap-tuborg.webp"
+  },
+  {
+    "name": "Tennents Lager",
+    "flag": "gb-sct",
+    "country": "Skotland",
+    "abv": "4.0%",
+    "description": "Let, frisk og mild smag med diskret sødme, og subtile noter af korn og malt.",
+    "image": "tap-tennents.webp"
+  },
+  {
+    "name": "1664 Blanc",
+    "flag": "fr",
+    "country": "Frankrig",
+    "abv": "5.0%",
+    "description": "Forfriskende citrusnoter, eksotiske frugter og et strejf af krydderi.",
+    "image": "tap-blanc.webp"
+  },
+  {
+    "name": "Fuller's London Pride",
+    "flag": "gb-eng",
+    "country": "England",
+    "abv": "4.1%",
+    "description": "Lys ale med kompleks, blød smag.",
+    "image": "tap-fullers.webp"
+  },
+  {
+    "name": "Brooklyn Pulp Art IPA",
+    "flag": "us",
+    "country": "USA",
+    "abv": "6.0%",
+    "description": "Frisk smag med noter af citrus og mango",
+    "image": "tap-brooklyn.webp"
+  }
+]
