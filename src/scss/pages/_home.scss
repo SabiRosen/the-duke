@@ -273,3 +273,24 @@
     }
   }
 }
+
+// ---------- DRINKS & MAD ----------
+.menu-links {
+  padding-bottom: 5rem;
+  background-color: $creme;
+
+  &__band {
+    max-width: 90rem;
+    margin-inline: auto;
+    padding: 2rem 1.5rem 2.5rem;
+    color: $skum;
+
+    @include media-breakpoint-up(lg) {
+      padding: 2.5rem;
+    }
+
+    .section-title {
+      margin-bottom: 2rem;
+    }
+  }
+}
