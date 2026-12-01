@@ -33,10 +33,94 @@
   </nav>
 </header>
 
-<main class="container py-5">
-  <h1 class="display-1">The Duke</h1>
-  <h2 class="h1">Kommende events</h2>
-  <p>Velkommen til The Duke i Skanderborg. Dette er en testtekst.</p>
+<main>
+  <section class="booking">
+    <div class="container">
+      <div class="tapet booking__panel">
+        <h2 class="section-title booking__title">Booking formular</h2>
+
+        <form class="booking__form" novalidate data-booking-form>
+          <div class="row g-4">
+
+            <div class="col-12">
+              <label class="form-label" for="booking-type">Type</label>
+              <select class="form-select" id="booking-type" required>
+                <option value="" selected disabled>Vælg type</option>
+              </select>
+              <div class="invalid-feedback">Vælg en type booking.</div>
+              <p class="booking__note" data-type-note aria-live="polite"></p>
+            </div>
+
+            <div class="col-md-4">
+              <label class="form-label" for="booking-guests">Antal gæster</label>
+              <select class="form-select" id="booking-guests" required>
+                <option value="" selected disabled>Vælg antal</option>
+              </select>
+              <div class="invalid-feedback">Vælg antal gæster.</div>
+            </div>
+
+            <div class="col-md-4">
+              <label class="form-label" for="booking-date">Dato</label>
+              <input class="form-control" type="date" id="booking-date" required />
+              <div class="invalid-feedback" data-date-feedback>Vælg en dato.</div>
+            </div>
+
+            <div class="col-md-4">
+              <label class="form-label" for="booking-time">Tidspunkt</label>
+              <select class="form-select" id="booking-time" required disabled>
+                <option value="" selected disabled>Vælg først en dato</option>
+              </select>
+              <div class="invalid-feedback">Vælg et tidspunkt.</div>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label" for="booking-name">Navn</label>
+              <input class="form-control" type="text" id="booking-name" autocomplete="name" required />
+              <div class="invalid-feedback">Skriv dit navn.</div>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label" for="booking-phone">Telefon</label>
+              <input class="form-control" type="tel" id="booking-phone" autocomplete="tel"
+                     pattern="[+0-9 ]{8,16}" required />
+              <div class="invalid-feedback">Skriv et gyldigt telefonnummer, fx 69 17 08 18.</div>
+            </div>
+
+            <div class="col-12">
+              <label class="form-label" for="booking-email">Email</label>
+              <input class="form-control" type="email" id="booking-email" autocomplete="email" required />
+              <div class="invalid-feedback">Skriv en gyldig emailadresse.</div>
+            </div>
+
+            <div class="col-12">
+              <label class="form-label" for="booking-message">Besked (valgfri)</label>
+              <textarea class="form-control" id="booking-message" rows="3"></textarea>
+            </div>
+
+          </div>
+
+          <div class="booking__actions">
+            <button class="btn btn-duke btn-duke--light" type="submit">Send forespørgsel</button>
+            <p class="booking__call">
+              Flere end 12 personer? Ring til os på
+              <a href="tel:+4569170818">+45 69 17 08 18</a>.
+            </p>
+          </div>
+
+          <p class="booking__privacy">Dine oplysninger bruges kun til at behandle din forespørgsel.</p>
+        </form>
+
+        <div class="booking__confirmation" data-booking-confirmation hidden>
+          <h3 class="booking__confirmation-title" tabindex="-1">Tak for din forespørgsel</h3>
+          <p>Vi har modtaget din forespørgsel og vender tilbage på mail eller sms for at bekræfte din reservation.</p>
+          <dl class="booking__summary" data-booking-summary></dl>
+          <button class="btn btn-duke btn-duke--light" type="button" data-booking-reset>
+            Lav en ny forespørgsel
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="site-footer">

@@ -1,0 +1,46 @@
+{
+  "hours": {
+    "0": null,
+    "1": null,
+    "2": { "open": "13:00", "last": "21:00" },
+    "3": { "open": "13:00", "last": "21:00" },
+    "4": { "open": "12:00", "last": "23:00" },
+    "5": { "open": "12:00", "last": "25:00" },
+    "6": { "open": "12:00", "last": "25:00" }
+  },
+  "types": [
+    { "id": "standard", "label": "Standard booking", "note": "" },
+    {
+      "id": "smoerrebroed",
+      "label": "Smørrebrød",
+      "note": "Højbelagt smørrebrød. Skal bestilles dagen før, senest kl. 12.",
+      "orderAhead": true
+    },
+    {
+      "id": "tapas",
+      "label": "Tapas",
+      "note": "Højbelagt tapas. Skal bestilles dagen før, senest kl. 12.",
+      "orderAhead": true
+    },
+    { "id": "al-libitum", "label": "Al libitum smørrebrød", "note": "" },
+    {
+      "id": "frokost-platter",
+      "label": "Frokost platter",
+      "note": "Dansk tapas style med sild, karrysalat, æg og rejer, flæskesteg, roastbeef, brie/ost, brød og smør. Skal bestilles senest kl. 12 dagen før.",
+      "orderAhead": true
+    },
+    {
+      "id": "julefrokost-platter",
+      "label": "Julefrokost platter",
+      "note": "Fra uge 42 kan I hver fredag og lørdag nyde vores julefrokostplatte for 2.",
+      "days": [5, 6],
+      "dayText": "fredag og lørdag"
+    },
+    {
+      "id": "stjerneskud",
+      "label": "Stjerneskud",
+      "note": "Skal bestilles senest kl. 12 dagen før.",
+      "orderAhead": true
+    }
+  ]
+}

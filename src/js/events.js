@@ -4,7 +4,7 @@ import { imageUrl } from "./utils.js";
 const PAGE_SIZE = 6;   // how many events each "Indlæs flere" click reveals
 
 // Turns "2026-12-12" into "12 dec"
-function formatDate(isoDate) {
+export function formatDate(isoDate) {
   return new Date(`${isoDate}T12:00:00`)
     .toLocaleDateString("da-DK", { day: "numeric", month: "short" })
     .replace(/\./g, "");
@@ -17,7 +17,7 @@ function formatMonth(isoDate) {
 }
 
 // Only events from today onward, nearest first
-function getUpcoming() {
+export function getUpcoming() {
   const today = new Date().toISOString().slice(0, 10);
 
   return events

@@ -1,0 +1,83 @@
+.booking {
+  padding-block: 10rem 5rem;
+  background-color: $creme;
+
+  &__panel {
+    max-width: 60rem;
+    margin-inline: auto;
+    padding: 2.5rem 1.5rem;
+    color: $skum;
+
+    @include media-breakpoint-up(lg) {
+      padding: 3rem 4rem;
+    }
+  }
+
+  &__title {
+    margin-bottom: 2rem;
+  }
+
+  .form-label {
+    margin-bottom: 0.5rem;
+    font-size: 1.125rem;
+  }
+
+  .form-control,
+  .form-select {
+    padding: 0.75rem 1rem;
+    border: 2px solid transparent;
+    border-radius: 0.75rem;
+    background-color: $skum;
+    color: $sort;
+    font-size: 1.125rem;
+
+    &:focus {
+      border-color: $guld;
+      box-shadow: none;
+    }
+
+    &:disabled {
+      opacity: 0.6;
+    }
+  }
+
+  &__note {
+    min-height: 1.5rem;
+    margin: 0.5rem 0 0;
+    font-size: 1rem;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem 2rem;
+    margin-top: 2.5rem;
+  }
+
+  &__call,
+  &__privacy {
+    margin: 0;
+    font-size: 1rem;
+  }
+
+  &__privacy {
+    margin-top: 1.5rem;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: underline;
+  }
+
+  // The summary: labels on the left, values on the right
+  &__summary {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.5rem 2rem;
+    margin: 2rem 0;
+
+    dt { font-weight: $font-weight-light; }
+    dd { margin: 0; }
+  }
+}

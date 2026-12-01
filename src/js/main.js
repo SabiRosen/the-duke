@@ -11,6 +11,9 @@ import { renderEvents, renderEventCalendar } from "./events.js";
 import { renderGallery } from "./gallery.js";
 import { renderTaps } from "./taps.js";
 import { renderEventDetail } from "./event-detail.js";
+import { initBooking } from "./booking.js";
+
+initBooking();
 
 renderEventDetail();
 
