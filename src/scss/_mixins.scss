@@ -1,0 +1,9 @@
+// Gold picture frame, drawn from the SVG as a border image
+@mixin gold-frame($width: 0.75rem) {
+  border: $width solid transparent;
+  border-image-source: url("/src/images/gold-frame.svg");
+  border-image-slice: 5.7%;
+  border-image-width: $width;
+  border-image-repeat: stretch;
+  border-radius: 0;
+}

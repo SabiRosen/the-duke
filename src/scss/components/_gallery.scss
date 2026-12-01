@@ -38,6 +38,7 @@
     width: 100%;
     aspect-ratio: 4 / 3;
     object-fit: cover;
+    @include gold-frame;
   }
 }
 
@@ -55,5 +56,6 @@
     width: 100%;
     height: clamp(12rem, 22vw, 20rem);
     object-fit: cover;
+    @include gold-frame;
   }
 }

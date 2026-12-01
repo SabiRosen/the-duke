@@ -85,7 +85,7 @@
       position: relative;
       height: 100%;
       object-fit: cover;
-      border-radius: 0 1rem 1rem 0;
+      @include gold-frame;
     }
 
     &__intro {
@@ -135,7 +135,7 @@
 
       iframe {
         height: 100%;
-        border-radius: 1rem 0 0 1rem;
+        @include gold-frame;
       }
     }
 
