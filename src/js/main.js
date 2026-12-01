@@ -7,14 +7,14 @@ import "flag-icons/css/flag-icons.min.css";
 import "../scss/main.scss";
 import * as bootstrap from "bootstrap";
 
-import { renderEvents } from "./events.js";
+import { renderEvents, renderEventCalendar } from "./events.js";
+import { renderGallery } from "./gallery.js";
+import { renderTaps } from "./taps.js";
+import { renderEventDetail } from "./event-detail.js";
+
+renderEventDetail();
 
 renderEvents();
-
-import { renderGallery } from "./gallery.js";
-
+renderEventCalendar();
 renderGallery();
-
-import { renderTaps } from "./taps.js";
-
 renderTaps();

@@ -1,0 +1,26 @@
+.page-header {
+  position: relative;
+  padding-block: 12rem 7rem;      // the top padding clears the fixed navbar
+  color: $skum;
+  text-align: center;
+
+  // Fades the wallpaper out into the page background
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 30%, $tapet-groen 100%);
+    pointer-events: none;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+  }
+
+  &__text {
+    max-width: 32rem;
+    margin: 1.5rem auto 0;
+    font-size: 1.125rem;
+  }
+}

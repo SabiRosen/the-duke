@@ -33,10 +33,69 @@
   </nav>
 </header>
 
-<main class="container py-5">
-  <h1 class="display-1">The Duke</h1>
-  <h2 class="h1">Kommende events</h2>
-  <p>Velkommen til The Duke i Skanderborg. Dette er en testtekst.</p>
+<main class="event-detail" data-event-detail>
+
+  <p class="event-detail__missing container" data-event-missing hidden>
+    Vi kunne ikke finde dette event. <a href="events.html">Se alle events</a>
+  </p>
+
+  <div data-event-content hidden>
+    <div class="event-detail__header container-fluid px-4 px-xl-5">
+      <p class="event-detail__eyebrow">Event på The Duke</p>
+      <h1 class="section-title event-detail__title" data-field="title"></h1>
+    </div>
+
+    <div class="event-detail__feature">
+      <img class="event-detail__photo" data-field="image" alt="" />
+
+      <div class="event-detail__intro">
+        <p data-field="intro"></p>
+        <a class="btn btn-duke" href="book-bord.html">Book bord</a>
+      </div>
+
+      <div class="event-detail__description" data-paragraphs="description"></div>
+      <div class="event-detail__extra" data-paragraphs="extra"></div>
+
+      <div class="event-detail__date">
+        <div class="info-box">
+          <p class="info-box__label" data-field="title"></p>
+          <p class="info-box__title">
+            <span class="d-block" data-field="date"></span>
+            <span class="d-block" data-field="time"></span>
+          </p>
+          <p class="info-box__note">The Duke</p>
+        </div>
+      </div>
+
+      <div class="event-detail__map">
+        <iframe
+          title="Kort over The Duke, Adelgade 109, Skanderborg"
+          src="https://www.google.com/maps?q=Adelgade+109,+8660+Skanderborg&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen
+        ></iframe>
+      </div>
+
+      <div class="event-detail__cta">
+        <p class="event-detail__eyebrow">Book bord til vores næste spændende event</p>
+        <h2 class="section-title">Eventkalender for The Duke</h2>
+      </div>
+    </div>
+  </div>
+
+  <section class="events events--cream">
+    <div class="container-fluid px-4 px-xl-5">
+      <h2 class="section-title">Kommende events</h2>
+    </div>
+
+    <ul class="events__list list-unstyled" data-events data-exclude-current data-limit="6"></ul>
+
+    <div class="text-center">
+      <a class="btn btn-duke" href="events.html">Se alle events</a>
+    </div>
+  </section>
+
 </main>
 
 <footer class="site-footer">

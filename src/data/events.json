@@ -3,30 +3,174 @@
     "id": "braetspilsaften",
     "title": "Brætspilsaften",
     "date": "2026-12-12",
-    "image": "braetspil.webp"
+    "image": "braetspil.webp",
+    "alt": "Monopol-spil med terninger og spillebrikker",
+    "intro": "Hver tirsdag i ulige uger inviterer vi til en hyggelig brætspilsaften på The Duke!",
+    "description": [
+      "En lokal brætspilsklub tager et udvalg af deres egne spil med, som alle er velkomne til at låne og spille. Vi beder selvfølgelig bare om, at der bliver passet godt på dem.",
+      "Har du selv et favoritspil derhjemme? Så tag det endelig med!"
+    ],
+    "extra": [
+      "Uanset om du er erfaren brætspiller, nybegynder eller bare har lyst til at prøve noget nyt, er du velkommen. Kom alene eller tag vennerne med, find et spil og nyd en hyggelig aften med kolde drikke og godt selskab.",
+      "Vi ses hver tirsdag i ulige uger på The Duke!"
+    ]
   },
   {
     "id": "pub-quiz-17-dec",
     "title": "Pub quiz",
     "date": "2026-12-17",
-    "image": "pubquiz.webp"
+    "image": "pubquiz.webp",
+     "alt": "To fadøl på et bord, med gæster i baggrunden",
+    "intro": "Pub quiz på The Duke! Er du klar til at teste din viden og have det sjovt med vennerne?",
+    "description": [
+      "Er du klar til en aften med skarpe spørgsmål, god stemning og lidt sund konkurrence? Så er det tid til Pub Quiz på The Duke.",
+      "Vi annoncerer temaet for hver quiz på vores Facebook-side - så hold øje 👀"
+    ],
+    "extra": [
+      {
+        "title": "Praktisk information",
+        "items": [
+          "Hold på 2-4 personer",
+          "Ingen brug af telefoner eller andre elektroniske hjælpemidler under quizzen",
+          "Bord skal bookes på forhånd"
+        ]
+      },
+      "Tag dine klogeste (eller mest heldige) venner med og test jeres paratviden over kolde øl og god stemning i baren.",
+      "Vi ses til quiz!"
+    ]
   },
   {
     "id": "gloog-og-aebleskiver",
     "title": "Glægg og æbleskiver",
     "date": "2026-12-25",
-    "image": "jul.webp"
+    "image": "jul.webp",
+    "alt": "Juletræ med julekugler",
+    "intro": "Kom og nyd en hyggelig 1. juledag på The Duke med gløgg, æbleskiver og god stemning!",
+    "description": [
+      "Vi byder på gratis gløgg og æbleskiver til alle gæster, der kommer forbi baren. Tag dine venner og familie med, og lad os fejre julen sammen i en varm og indbydende atmosfære.",
+      "Der vil være julemusik, dekorationer og masser af hygge, så du kan få den perfekte afslutning på juledagene."
+    ],
+    "extra": [
+      "Vi glæder os til at se dig og fejre julen sammen på The Duke!"
+    ]
   },
   {
     "id": "pub-quiz-aarets-sidste",
     "title": "Pub quiz - årets sidste",
     "date": "2026-12-30",
-    "image": "pubquiz.webp"
+    "image": "pubquiz.webp",
+     "alt": "To fadøl på et bord, med gæster i baggrunden",
+    "intro": "Sidste pub quiz for året! Det er nu, vi skal finde ud af, hvem der er vores allerstørste leaderboard-vinder 🏆",
+    "description": [
+      "Er du klar til en aften med skarpe spørgsmål, god stemning og lidt sund konkurrence? Så er det tid til Pub Quiz på The Duke.",
+      "Vi annoncerer temaet for hver quiz på vores Facebook-side – så hold øje 👀"
+    ],
+    "extra": [
+      {
+        "title": "Praktisk information",
+        "items": [
+          "Hold på 2–4 personer",
+          "Ingen brug af telefoner eller andre elektroniske hjælpemidler under quizzen",
+          "Bord skal bookes på forhånd"
+        ]
+      },
+      "Tag dine klogeste (eller mest heldige) venner med og test jeres paratviden over kolde øl og god stemning i baren.",
+      "Vi ses til quiz!"
+    ]
   },
   {
     "id": "karaoke-aften",
     "title": "Karaoke-aften",
     "date": "2027-01-17",
-    "image": "karaoke.webp"
+    "image": "karaoke.webp",
+    "alt": "Mikrofonen på scenen",
+    "intro": "Er du klar til at tage mikrofonen og vise dine sangtalenter frem? Så kom og vær med til vores karaoke-aften på The Duke!",
+    "description": [
+      "Vi har et bredt udvalg af sange at vælge imellem, så uanset om du er til pop, rock, hip-hop eller klassikere, er der noget for enhver smag.",
+      "Tag dine venner med og nyd en aften fyldt med musik, sjov og masser af latter."
+    ],
+    "extra": [
+      "Vi glæder os til at se dig og høre dine fantastiske sangpræstationer på The Duke!"
+    ]
+  },
+  { "id": "pub-quiz-25-jan", 
+    "title": "Pub quiz", 
+    "date": "2027-01-25", 
+    "image": "pubquiz.webp",
+    "alt": "To fadøl på et bord, med gæster i baggrunden",
+    "intro": "",
+    "description": [
+      "Er du klar til en aften med skarpe spørgsmål, god stemning og lidt sund konkurrence? Så er det tid til Pub Quiz på The Duke.",
+      "Vi annoncerer temaet for hver quiz på vores Facebook-side - så hold øje 👀"
+    ],
+    "extra": [
+      {
+        "title": "Praktisk information",
+        "items": [
+          "Hold på 2-4 personer",
+          "Ingen brug af telefoner eller andre elektroniske hjælpemidler under quizzen",
+          "Bord skal bookes på forhånd"
+        ]
+      },
+      "Tag dine klogeste (eller mest heldige) venner med og test jeres paratviden over kolde øl og god stemning i baren.",
+      "Vi ses til quiz!"
+    ] 
+  },
+  { "id": "live-musik-max-wolf", 
+    "title": "Live musik af Max Wolf", 
+    "date": "2027-01-30", 
+    "image": "jul.webp" 
+  },
+    { "id": "braetspilsaften-1-feb", 
+    "title": "Brætspilsaften", 
+    "date": "2027-02-01", 
+    "image": "braetspil.webp",
+    "alt": "Monopol-spil med terninger og spillebrikker",
+    "intro": "Hver tirsdag i ulige uger inviterer vi til en hyggelig brætspilsaften på The Duke!",
+    "description": [
+      "En lokal brætspilsklub tager et udvalg af deres egne spil med, som alle er velkomne til at låne og spille. Vi beder selvfølgelig bare om, at der bliver passet godt på dem.",
+      "Har du selv et favoritspil derhjemme? Så tag det endelig med!"
+    ],
+    "extra": [
+      "Uanset om du er erfaren brætspiller, nybegynder eller bare har lyst til at prøve noget nyt, er du velkommen. Kom alene eller tag vennerne med, find et spil og nyd en hyggelig aften med kolde drikke og godt selskab.",
+      "Vi ses hver tirsdag i ulige uger på The Duke!"
+    ] 
+  },
+    { "id": "pub-quiz-8-feb", 
+    "title": "Pub quiz", 
+    "date": "2027-02-08", 
+    "image": "pubquiz.webp",
+    "alt": "To fadøl på et bord, med gæster i baggrunden",
+    "intro": "",
+    "description": [
+      "Er du klar til en aften med skarpe spørgsmål, god stemning og lidt sund konkurrence? Så er det tid til Pub Quiz på The Duke.",
+      "Vi annoncerer temaet for hver quiz på vores Facebook-side - så hold øje 👀"
+    ],
+    "extra": [
+      {
+        "title": "Praktisk information",
+        "items": [
+          "Hold på 2-4 personer",
+          "Ingen brug af telefoner eller andre elektroniske hjælpemidler under quizzen",
+          "Bord skal bookes på forhånd"
+        ]
+      },
+      "Tag dine klogeste (eller mest heldige) venner med og test jeres paratviden over kolde øl og god stemning i baren.",
+      "Vi ses til quiz!"
+    ] 
+  },
+    { "id": "valentins-dag", 
+    "title": "Valentins dag på The Duke", 
+    "date": "2027-02-14", 
+    "image": "valentin.webp",
+    "alt": "Juletræ med julekugler",
+    "intro": "Kom og nyd en hyggelig Valentinsdag på The Duke",
+    "description": [
+      "Vi byder på små overraskelser til alle gæster, der kommer forbi baren. Tag din partner, venner eller familie med, og lad os fejre kærligheden sammen i en varm og indbydende atmosfære.",
+      "Der vil være musik, dekorationer og masser af hygge, så du kan få den perfekte aften."
+    ],
+    "extra": [
+      "Vi glæder os til at se dig og fejre kærligheden sammen på The Duke!"
+    ] 
   }
 ]
