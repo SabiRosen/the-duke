@@ -34,6 +34,23 @@
 </header>
 
 <main>
+   <section class="booking-intro">
+    <div class="booking-intro__feature">
+      <div class="booking-intro__header">
+        <p class="booking-intro__eyebrow">Reserver et bord hos The Duke</p>
+        <h1 class="section-title booking-intro__title">Fødselsdag, julefrokost eller næste pub quiz?</h1>
+      </div>
+
+      <img class="booking-intro__photo" src="/src/images/booking-gaester.webp"
+           alt="Tre gæster der skåler i baren" />
+
+      <div class="booking-intro__text">
+        <p>Skal du nyde en hyggelig aften med vennerne, familie eller kolleger? Hos The Duke sørger vi for de hyggelige rammer og den gode stemning. Reservér et bord allerede i dag, og glæd dig til en god oplevelse hos os.</p>
+        <p>Det er nemt at reservere et bord hos os. Vælg dit ønskede dato og det tidspunkt, der passer dig, og udfyld din reservation direkte her på siden.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="booking">
     <div class="container">
       <div class="tapet booking__panel">
@@ -121,6 +138,68 @@
       </div>
     </div>
   </section>
+
+  <!-- mere intro -->
+  <section class="more-guests">
+    <img class="more-guests__photo" src="/src/images/booking-bartendere.webp"
+         alt="To bartendere der tapper øl" />
+
+    <div class="more-guests__text">
+      <p class="more-guests__label">Skal I være flere?</p>
+      <p>Planlægger du en aften med et større selskab? The Duke danner gerne rammerne om hyggelige stunder og gode oplevelser. Kontakt os gerne på <a href="tel:+4569170818">+45 69 17 08 18</a>, hvis I ønsker at høre mere om mulighederne for større selskaber. Læs også mere om muligheder for mad nedenfor.</p>
+      <a class="btn btn-duke btn-duke--light" href="mad.html">Mad</a>
+    </div>
+
+    <div class="more-guests__events-intro">
+      <p class="more-guests__eyebrow">Kombinér din booking med en oplevelse</p>
+      <h2 class="section-title more-guests__title">Book bord til vores næste spændende event</h2>
+    </div>
+
+    <div class="more-guests__events-text">
+      <p>Hos The Duke afholder vi løbende forskellige events, som er oplagte at opleve sammen med venner eller familie. Tag et kig på vores kommende events, og se om der er en oplevelse, du har lyst til at booke et bord til.</p>
+    </div>
+  </section>
+
+  <!-- Upcoming events -->
+  <section class="events events--cream">
+    <div class="container-fluid px-4 px-xl-5">
+      <h2 class="section-title">Kommende events</h2>
+    </div>
+
+    <ul class="events__list list-unstyled" data-events data-limit="6"></ul>
+
+    <div class="text-center">
+      <a class="btn btn-duke" href="events.html">Se alle events</a>
+    </div>
+  </section>
+
+  <!-- Drinks & Mad -->
+  <section class="menu-links">
+    <div class="container-fluid px-4 px-xl-5">
+      <div class="tapet menu-links__band">
+        <h2 class="section-title">Drinks &amp; Mad</h2>
+
+        <div class="row g-4">
+          <div class="col-md-6">
+            <a class="tile" href="barkort.html">
+              <img class="tile__icon" src="/src/images/icon-cocktail.svg" alt="" />
+              <h3 class="tile__title">Barkort</h3>
+              <p class="tile__text">Se vores udvalg af drikkevarer</p>
+            </a>
+          </div>
+
+          <div class="col-md-6">
+            <a class="tile" href="mad.html">
+              <img class="tile__icon" src="/src/images/icon-bestik.svg" alt="" />
+              <h3 class="tile__title">Mad</h3>
+              <p class="tile__text">Se vores madkort</p>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer class="site-footer">
