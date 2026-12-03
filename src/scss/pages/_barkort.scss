@@ -1,0 +1,151 @@
+.barkort-page {
+  background-color: $tapet-groen;
+  color: $skum;
+
+  &__inner {
+    max-width: 62rem;
+    margin-inline: auto;
+  }
+
+  &__menu {
+    padding-bottom: 3rem;
+  }
+  
+  &__cta {
+    position: relative;
+    padding-block: 7rem 6rem;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, $tapet-groen 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    p { margin-bottom: 2rem; }
+
+    .btn { display: table; margin-inline: auto; }
+  }
+}
+
+// ---------- accordion: Bootstrap's stylet ----------
+.barkort-accordion {
+  --bs-accordion-bg: transparent;
+  --bs-accordion-color: #{$skum};
+  --bs-accordion-border-width: 0;
+  --bs-accordion-border-radius: 0;
+  --bs-accordion-inner-border-radius: 0;
+  --bs-accordion-btn-color: #{$skum};
+  --bs-accordion-btn-bg: transparent;
+  --bs-accordion-active-color: #{$skum};
+  --bs-accordion-active-bg: transparent;
+  --bs-accordion-btn-padding-x: 0.5rem;
+  --bs-accordion-btn-padding-y: 0.75rem;
+  --bs-accordion-btn-focus-border-color: #{$skum};
+  --bs-accordion-btn-focus-box-shadow: none;
+  --bs-accordion-body-padding-x: 0.5rem;
+  --bs-accordion-body-padding-y: 2rem;
+
+  .accordion-item {
+    margin-bottom: 3rem;
+  }
+
+  .accordion-button {
+    border-bottom: 1px solid $skum;
+    font-family: $headings-font-family;
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: $font-weight-light;
+    text-transform: uppercase;
+
+        &:focus {
+      outline: none;
+      box-shadow: none;
+    }
+        // Chev samme farve som teksten, og ingen baggrundsfarve
+    &::after,
+    &:not(.collapsed)::after {
+      background-image: none;
+      background-color: currentColor;
+      -webkit-mask: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M2 5L8 11L14 5'/%3e%3c/svg%3e") center / contain no-repeat;
+      mask: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M2 5L8 11L14 5'/%3e%3c/svg%3e") center / contain no-repeat;
+    }
+  }
+}
+
+// ---------- menu content ----------
+.menu-group {
+  margin-bottom: 3rem;
+
+  &:last-child { margin-bottom: 0; }
+
+  &__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: $font-weight-normal;
+  }
+
+  &__sizes {
+    display: flex;
+  }
+
+  &__size {
+    min-width: 4.5rem;
+    text-align: right;
+    font-size: 0.875rem;
+
+    img { height: 1.5rem; width: auto; }
+  }
+
+  &__note {
+    margin-bottom: 1.5rem;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin: 0;
+  }
+}
+
+.menu-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+
+  &__name {
+    display: block;
+    font-size: 1.125rem;
+  }
+
+  &__note {
+    display: block;
+    font-size: 0.875rem;
+  }
+
+  &__prices {
+    display: flex;
+    flex-shrink: 0;
+  }
+
+  &__price {
+    min-width: 4.5rem;
+    text-align: right;
+    white-space: nowrap;
+  }
+}

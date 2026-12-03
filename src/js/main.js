@@ -12,11 +12,11 @@ import { renderGallery } from "./gallery.js";
 import { renderTaps } from "./taps.js";
 import { renderEventDetail } from "./event-detail.js";
 import { initBooking } from "./booking.js";
+import { renderMenu } from "./barkort.js";
 
+renderMenu();
 initBooking();
-
 renderEventDetail();
-
 renderEvents();
 renderEventCalendar();
 renderGallery();

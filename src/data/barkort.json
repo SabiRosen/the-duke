@@ -1,0 +1,153 @@
+[
+  {
+    "id": "oel",
+    "title": "Øl",
+    "groups": [
+      {
+        "title": "Fadøl",
+        "sizes": [{ "label": "Lille" }, { "label": "Stor" }],
+        "items": [
+          { "name": "Carlsberg Pilsner", "prices": ["40,-", "60,-"] },
+          { "name": "Tuborg Classic", "prices": ["40,-", "60,-"] },
+          { "name": "Brooklyn Pulp Art Hazy IPA", "prices": ["40,-", "65,-"] },
+          { "name": "Grimbergen Double Ambre", "prices": ["50,-", "70,-"] },
+          { "name": "Guinness", "prices": ["50,-", "70,-"] },
+          { "name": "Kronenbourg 1664 Blanc", "prices": ["45,-", "65,-"] },
+          { "name": "Season øl (jul, påske, 1. maj)", "prices": ["45,-", "65,-"] },
+          { "name": "Fuller's London Pride", "prices": ["65,-"] },
+          { "name": "Tennent's Lager", "prices": ["65,-"] },
+          { "name": "Rotationshaner", "prices": ["65,-"], "note": "Skiftende udvalg - spørg personalet" },
+          { "name": "Smagsbræt", "prices": ["100,-"], "note": "4 valgfrie fadøl serveres på smagsbræt" }
+        ]
+      },
+      {
+        "title": "Flaske øl",
+        "note": "Vi har altid et stort udvalg importerede specialøl. Se udvalget på ølhylden i baren eller spørg personalet."
+      }
+    ]
+  },
+  {
+    "id": "cider",
+    "title": "Cider",
+    "groups": [
+      {
+        "title": "Cider på fad",
+        "sizes": [{ "label": "Lille" }, { "label": "Stor" }],
+        "items": [
+          { "name": "Magners Original Irsk cider", "prices": ["65,-"] },
+          { "name": "Skiftende cider", "prices": ["40,-", "60,-"] }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cocktails-drinks",
+    "title": "Cocktails & Drinks",
+    "groups": [
+      {
+        "title": "Cocktails",
+        "items": [
+          { "name": "White Duke", "prices": ["75,-"], "note": "Vodka, Kahlúa, Mælk og Flødeskum" },
+          { "name": "Moscow Mule", "prices": ["75,-"], "note": "Vodka, Ginger beer og Lime" },
+          { "name": "Espresso Martini", "prices": ["85,-"], "note": "Vodka, Kahlúa og Espresso" },
+          { "name": "Gin Hass", "prices": ["75,-"], "note": "Gin, Lemon sodavand og Mangosirup" },
+          { "name": "Dark 'N' Stormy", "prices": ["75,-"], "note": "Mørk Rom, Lime, Angostura bitter og Ginger beer" },
+          { "name": "Cociodrøm", "prices": ["75,-"], "note": "Mørk Rom eller Cuba Caramel og Cocio" },
+          { "name": "Duke's Dream", "prices": ["75,-"], "note": "Captain Morgan, Safari og Lemon sodavand" },
+          { "name": "Varm kakao med rom", "prices": ["65,-"], "note": "Varm kakao, Mørk Rom og Flødeskum" },
+          { "name": "Irish Coffee", "prices": ["75,-"], "note": "Irsk Whiskey, Kaffe og Flødeskum" },
+          { "name": "Aperol Spritz", "prices": ["75,-"], "note": "Aperol, Prosecco, Danskvand og Appelsinskiver" },
+          { "name": "Hugo Spritz", "prices": ["65,-"], "note": "Prosecco, Hyldeblomstsaft, Lime, Mynte (+3 cl vodka eller gin - 105 kr)" },
+          { "name": "Limoncello Spritz", "prices": ["75,-"], "note": "Limoncello, Prosecco, Danskvand og Lime" }
+        ]
+      },
+      {
+        "title": "Drinks",
+        "note": "Alle vores drinks er med 3 cl. Spørg efter et double",
+        "items": [
+          { "name": "Sjuss", "prices": ["65,-"], "note": "Spiritus serveret med mixer efter eget valg" },
+          { "name": "Rom (Captain Morgan)" },
+          { "name": "Vodka (Koskenkorva)" },
+          { "name": "Gin (Arctic eller Skagerak)" },
+          { "name": "Mixer", "note": "Cola, Sportscola, Lemon sodavand, Juice, Sprite, Appelsin sodavand" },
+          { "name": "Signatur", "prices": ["65,-"], "note": "Vodka, Abrikos sodavand, Hyldeblomst sirup" },
+          { "name": "ColaFad", "prices": ["65,-"], "note": "Aalborg Fad og Cola" },
+          { "name": "Rød Filur", "prices": ["65,-"], "note": "Aalborg Rød Grød og Appelsin sodavand" },
+          { "name": "After Eight", "prices": ["65,-"], "note": "Koskenkorva Minttu og Kakaomælk" },
+          { "name": "Brandbil", "prices": ["65,-"], "note": "Jagermeister og Rød sodavand" },
+          { "name": "Vodka Red Bull", "prices": ["75,-"], "note": "Vælg mellem Red Bull, Sugar Free eller Blue edition" },
+          { "name": "Jack & Coke", "prices": ["75,-"], "note": "Jack Daniels og Coca Cola eller Coca Cola Zero" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "shots-snaps",
+    "title": "Shots og Snaps",
+    "groups": [
+      {
+        "title": "Shots",
+        "items": [
+          { "name": "Koskenkorva Creme Caramel", "prices": ["30,-/10 for 250,-"] },
+          { "name": "Koskenkorva Creme Salmiakki", "prices": ["30,-/10 for 250,-"] },
+          { "name": "Koskenkorva Minttu", "prices": ["30,-/10 for 250,-"] },
+          { "name": "Pure Lakrids / Æble", "prices": ["30,-/10 for 250,-"] },
+          { "name": "Sambuca", "prices": ["30,-/10 for 250,-"] },
+          { "name": "Sort Sambuca", "prices": ["30,-/10 for 250,-"] },
+          { "name": "Fireball", "prices": ["30,-/10 for 250,-"] },
+          { "name": "Fernet Branca", "prices": ["35,-"] },
+          { "name": "Fernet Branca Menta", "prices": ["35,-"] },
+          { "name": "Arnbitter", "prices": ["35,-"] },
+          { "name": "Jagermeister", "prices": ["35,-"] },
+          { "name": "Underberg", "prices": ["39,-"] },
+          { "name": "Kinderæg", "prices": ["10 for 250,-"], "note": "Vanilla likør, Vodka, Chokolade mælk, Flødeskum" },
+          { "name": "Jagerbombs", "prices": ["40,-/10 for 350,-"], "note": "Jagermeister og redbull" },
+          { "name": "Hot shots", "prices": ["45,-/10 for 400,-"], "note": "Vanilla likør, Kaffe, Flødeskum" },
+          { "name": "Baby Guinness", "prices": ["49,-/10 for 450,-"], "note": "Kahlúa og Baileys" }
+        ]
+      },
+      {
+        "title": "Snaps",
+        "sizes": [{ "label": "Lille" }, { "label": "Stor" }],
+        "items": [
+          { "name": "OP Andersen Akavit", "prices": ["49,-/65,-"] },
+          { "name": "Taffel Akavit Rød", "prices": ["49,-/65,-"] },
+          { "name": "Aalborg fad", "prices": ["49,-/65,-"] },
+          { "name": "Aalborg export", "prices": ["49,-/65,-"] }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sodavand-snacks",
+    "title": "Sodavand og snacks",
+    "groups": [
+      {
+        "title": "Sodavand",
+        "items": [
+          { "name": "Coca Cola / Coca Cola Zero", "prices": ["30,-"] },
+          { "name": "Hancock sports cola", "prices": ["30,-"] },
+          { "name": "Sprite", "prices": ["30,-"] },
+          { "name": "Rød sodavand", "prices": ["30,-"] },
+          { "name": "Tuborg squash appelsin", "prices": ["30,-"] },
+          { "name": "Lemon", "prices": ["30,-"] },
+          { "name": "Redbull / Blue / Sugar free", "prices": ["35,-"] },
+          { "name": "Rynkeby æblemost", "prices": ["30,-"] },
+          { "name": "Solita appelsinjuice", "prices": ["30,-"] },
+          { "name": "Abrikos", "prices": ["30,-"] },
+          { "name": "Ginger beer", "prices": ["30,-"] },
+          { "name": "Tonic", "prices": ["35,-"] },
+          { "name": "Danskvand m/u citrus", "prices": ["28,-"] }
+        ]
+      },
+      {
+        "title": "Snacks",
+        "items": [
+          { "name": "Nødder mix", "prices": ["30,-"] },
+          { "name": "Engelsk crisps", "prices": ["30,-"] },
+          { "name": "Toast med ost og skinke", "prices": ["35,-"] }
+        ]
+      }
+    ]
+  }
+]

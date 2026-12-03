@@ -4,3 +4,19 @@
   background-size: cover;
   background-position: center;
 }
+
+// Tapet med et mørkt lag ovenpå. Bruges, hvor der ligger meget tekst på tapetet
+.tapet--dim {
+  background-image:
+    linear-gradient($tapet-scrim, $tapet-scrim),
+    url("/src/images/tapet.svg");
+}
+
+.tapet-text {
+  width: fit-content;
+  max-width: 100%;
+  padding: 1rem 2rem;
+  border-radius: 1rem;
+  background-color: $tapet-scrim;
+  box-shadow: 0 0 2rem 1.5rem $tapet-scrim;
+}
