@@ -24,7 +24,7 @@ $card-width: 20rem;
     flex: 1; 
     margin-top: $overhang - $glass-height;
     padding: ($glass-height - $overhang + 1rem) 1rem 1.25rem;
-    background-color: $vinroed;
+    background: linear-gradient(to bottom left, $vinroed, $vinroed-moerk);
     color: $skum;
   }
 
@@ -37,6 +37,15 @@ $card-width: 20rem;
   &__text {
     margin: 0;
     font-size: 1rem;
+  }
+    &__link {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    color: inherit;
+    text-decoration: none;
+
+    &:hover { color: inherit; }   // Bootstrap vil ellers skifte farve
   }
 }
 

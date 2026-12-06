@@ -4,11 +4,11 @@ $headings-font-family: "Plus Jakarta Sans", system-ui, sans-serif;
 
 // Text styles from Figma
 $font-size-base: 1.25rem;        // P: 20px
-$font-weight-base: 300;         // P is light
+$font-weight-base: 400;         // P er regular
 $h1-font-size: 2rem;         // H1: 32px
-$headings-font-weight: 400;     // H1 is regular
+$headings-font-weight: 300;     // H1 er light
 $display-font-sizes: (1: 2.5rem); // Display: 40px
-$display-font-weight: 300;      // Display is light
+$display-font-weight: 300;      // Display er light
 
 // Bootstrap calculates h2-h6 from the base size, so set them
 // yourself or h2 ends up bigger than h1. Placeholders, adjust to your design:
@@ -16,6 +16,7 @@ $h2-font-size: 1.625rem;
 $h3-font-size: 1.5rem;
 $h4-font-size: 1.25rem;
 $headings-font-weight: 300;  
+$eyebrow-font-size: 1.125rem; // 18px
 
 // Brand farver
 $guld: #BA9769;
@@ -24,10 +25,11 @@ $skum: #F5F6DD;
 $creme: #E1D2BD;
 $groen: #09411F;
 $vinroed: #742F2F;
+$vinroed-moerk: #420202;
 $chokolade: #4A3528;
 $sort: #000000;
 
-$tapet-groen: #454E2D; 
+$tapet-groen: #374E2D; 
 // Mørkt lag over tapetet, så tekst kan læses oven på striberne
 $tapet-scrim: rgba($tapet-groen, 0.65);
 
