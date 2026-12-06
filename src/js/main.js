@@ -13,11 +13,13 @@ import { renderTaps } from "./taps.js";
 import { renderEventDetail } from "./event-detail.js";
 import { initBooking } from "./booking.js";
 import { renderMenu } from "./barkort.js";
+import { renderFood } from "./mad.js";
 
 renderMenu();
 initBooking();
 renderEventDetail();
 renderEvents();
+renderFood();
 renderEventCalendar();
 renderGallery();
 renderTaps();

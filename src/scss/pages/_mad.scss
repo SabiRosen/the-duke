@@ -1,0 +1,156 @@
+// ---------- MAD: INTRO ----------
+.food-intro {
+    padding-top: 10rem;
+  background-color: $creme;
+
+  // Mobile first: alt under hinanden
+  &__head {
+    padding: 0 1.5rem 2rem;
+  }
+
+  &__eyebrow {
+    margin-bottom: 0.5rem;
+    font-size: $eyebrow-font-size;
+  }
+
+  &__title {
+    font-size: 2.25rem;
+    text-transform: uppercase;
+  }
+
+  &__photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    @include gold-frame;
+  }
+
+  &__text {
+    padding: 2rem 1.5rem;
+    background-color: $groen;
+    color: $skum;
+
+    p { margin: 0; }
+  }
+
+  // Desktop: tekst til venstre, billedet til højre på tværs af creme og grøn
+  @include media-breakpoint-up(lg) {
+    &__feature {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: auto auto;
+
+      // Det grønne bånd i række 2
+      &::before {
+        content: "";
+        grid-column: 1 / -1;
+        grid-row: 2;
+        background-color: $groen;
+      }
+    }
+
+    &__head {
+      grid-column: 1 / 6;
+      grid-row: 1;
+      align-self: center;
+      padding: 0 0 3rem clamp(1.5rem, 4vw, 4rem);
+    }
+
+    &__photo {
+      grid-column: 7 / 13;
+      grid-row: 1 / 3;
+      position: relative;
+      aspect-ratio: auto;
+      height: 100%;
+      max-height: 40rem;
+    }
+
+    &__text {
+      grid-column: 1 / 6;
+      grid-row: 2;
+      position: relative;
+      align-self: center;
+      padding: 4rem 0 4rem clamp(1.5rem, 4vw, 4rem);
+      background-color: transparent;
+    }
+  }
+}
+
+// ---------- MAD: MADKORT ----------
+.food-menu {
+  padding-block: 3rem;
+  background-color: $creme;
+
+  &__panel {
+    max-width: 80rem;
+    margin-inline: auto;
+    padding: 2.5rem 1.5rem;
+    color: $skum;
+    background-size: 100% auto; // bredden følger panelet, højden ændrer ikke skalaen
+    background-repeat: repeat-y; // mønstret gentages nedad, hvis panelet er højere
+    background-position: top center;
+
+    @include media-breakpoint-up(lg) {
+      padding: 3rem 4rem;
+    }
+  }
+
+  &__title {
+    margin-bottom: 2rem;
+  }
+  &__cta {
+    margin-top: 3rem;
+    text-align: center;
+  }
+}
+
+// Accordion i samme stil som felterne i bookingformularen
+.food-accordion {
+  --bs-accordion-bg: #{$skum};
+  --bs-accordion-color: #{$sort};
+  --bs-accordion-border-width: 0;
+  --bs-accordion-btn-color: #{$sort};
+  --bs-accordion-btn-bg: #{$skum};
+  --bs-accordion-active-color: #{$sort};
+  --bs-accordion-active-bg: #{$skum};
+  --bs-accordion-btn-padding-x: 1.5rem;
+  --bs-accordion-btn-padding-y: 1rem;
+  --bs-accordion-btn-focus-box-shadow: none;
+  --bs-accordion-body-padding-x: 1.5rem;
+  --bs-accordion-body-padding-y: 1.5rem;
+
+  .accordion-item {
+    margin-bottom: 1rem;
+    border-radius: 0.75rem;   // runde hjørner på hvert punkt
+    overflow: hidden;         // så indholdet ikke stikker ud over hjørnerne
+  }
+
+  .accordion-button {
+    font-family: $headings-font-family;
+    font-size: 1.5rem;
+    font-weight: $font-weight-light;
+    text-transform: uppercase;
+
+    &:focus {
+      outline: none;
+      box-shadow: none;
+    }
+
+    @include accordion-chevron;
+  }
+}
+
+// Overskrift og tekst inde i en ret
+.food-entry {
+  margin-bottom: 1.5rem;
+
+  &__title {
+    margin-bottom: 0.25rem;
+    font-size: 1.25rem;
+    text-transform: uppercase;
+  }
+
+  ul { margin: 0; }
+}

@@ -33,10 +33,90 @@
   </nav>
 </header>
 
-<main class="container py-5">
-  <h1 class="display-1">The Duke</h1>
-  <h2 class="h1">Kommende events</h2>
-  <p>Velkommen til The Duke i Skanderborg. Dette er en testtekst.</p>
+<main>
+  <section class="food-intro">
+    <div class="food-intro__feature">
+
+      <div class="food-intro__head">
+        <p class="food-intro__eyebrow">Mad hos The Duke</p>
+        <h1 class="food-intro__title">Julefrokost, fødselsdag eller anden fejring?</h1>
+      </div>
+
+      <img class="food-intro__photo" src="/src/images/mad-collage.webp" alt="Udvalg af smørrebrød og retter fra Hårby Slagter" />
+
+      <div class="food-intro__text">
+        <p>Hos The Duke går vi op i gode råvarer og klassiske smagsoplevelser. Derfor samarbejder vi med Hårby Slagter og tilbyder et udvalg af lækre frokost- og aftenretter, tilberedt med fokus på kvalitet, smag og hygge.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="menu-links menu-links--groen">
+  <div class="container-fluid px-4 px-xl-5">
+    <div class="tapet menu-links__band">
+      <h2 class="section-title tapet-text mx-auto">Info om bestilling</h2>
+
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="tile tile--static">
+            <img class="tile__icon" src="/src/images/icon-tid.svg" alt="" />
+            <h3 class="tile__title">Bestilling</h3>
+            <p class="tile__text">Bestil senest klokken 12 dagen før</p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="tile tile--static">
+            <img class="tile__icon" src="/src/images/icon-bestik.svg" alt="" />
+            <h3 class="tile__title">Servering</h3>
+            <p class="tile__text">Tirsdag - torsdag: 13:00 til 20:00</p>
+            <p class="tile__text">Fredag &amp; Lørdag: 12:00 til 19:00</p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <a class="tile" href="booking.html">
+            <img class="tile__icon" src="/src/images/icon-kalender.svg" alt="" />
+            <h3 class="tile__title">Bordreservation</h3>
+            <p class="tile__text">Book bord</p>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <section class="more-guests">
+    <img class="more-guests__photo" src="/src/images/gaver.webp" alt="Gaver på et bord" />
+
+    <div class="more-guests__text">
+      <p class="more-guests__label">Find din favorit!</p>
+      <p>Er du blevet nysgerrig på vores udvalg? Gå på opdagelse i menukortet, og find den ret, der frister dig mest. Vi glæder os til at byde dig velkommen!</p>
+    </div>
+
+    <div class="more-guests__events-intro">
+      <p class="more-guests__eyebrow">[TEKST OM MAD]</p>
+      <h2 class="more-guests__title">Noget godt til ganen</h2>
+    </div>
+  </section>
+
+<!-- DET HER ER MADKORT SEKTIONEN-->
+
+  <section class="food-menu">
+    <div class="container-fluid px-4 px-xl-5">
+      <div class="food-menu__panel tapet tapet--dim">
+        <h2 class="food-menu__title">Mad</h2>
+        <div class="accordion food-accordion" data-food></div>
+      </div>
+    </div>
+
+    <div class="food-menu__cta">
+      <a class="btn btn-duke" href="book-bord.html">Book bord</a>
+    </div>
+  </section>
+
+  
+
 </main>
 
 <footer class="site-footer">

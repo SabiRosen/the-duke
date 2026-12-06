@@ -1,0 +1,55 @@
+[
+  {
+    "id": "smoerrebroed",
+    "title": "Smørrebrød",
+    "content": [
+      "Vores højtbelagte smørrebrød serveres på frisk rugbrød med klassiske favoritter og kvalitetsråvarer fra Hårby Slagter. Perfekt til både frokost og en hyggelig middag.",
+      "Pris: 69 kr. pr. stk.",
+      { "title": "Bestilling", "text": "Smørrebrød skal bestilles senest kl. 12 dagen før." },
+      {
+        "title": "Vælg mellem:",
+        "items": ["Æg & rejer", "Fiskefilet", "Flæskesteg", "Dyrlægens natmad", "Roastbeef", "Rullepølse", "Hamburgerryg", "Kylling & ananas"]
+      },
+      "Ved bestilling bedes du oplyse antal stykker samt hvilke varianter du ønsker."
+    ]
+  },
+  {
+    "id": "frokostplatter",
+    "title": "Frokost platter",
+    "content": [
+      "Vores frokostplatte er inspireret af dansk tapas og byder på et udvalg af klassiske favoritter, perfekt til en hyggelig frokost eller en let aftensmad.",
+      "Pris: 199 kr.",
+      {
+        "title": "Frokostplatten indeholder:",
+        "items": ["Sild med karrysalat", "Æg & rejer", "Flæskesteg", "Roastbeef", "Brie/ost", "Brød & smør"]
+      },
+      "En velsmagende sammensætning af kolde og lune specialiteter med fokus på gode råvarer og klassiske danske smage.",
+      "OBS! Frokostplatten skal bestilles senest kl. 12.00 dagen før."
+    ]
+  },
+  {
+    "id": "stjerneskud",
+    "title": "Stjerneskud",
+    "content": [
+      "Et klassisk dansk stjerneskud med sprød fiskefilet, rejer og friske garniturer – serveret på godt brød og toppet med citron og dressing.",
+      "Den perfekte kombination af sprødhed, friskhed og klassiske smage gør stjerneskuddet til en af de mest populære frokostfavoritter.",
+      "Pris: 129 kr.",
+      {
+        "title": "Serveres med:",
+        "items": ["Fiskefilet", "Rejer", "Frisk salat og garniture", "Citron & dressing", "Brød"]
+      },
+      "OBS! Stjerneskud skal bestilles senest kl. 12.00 dagen før."
+    ]
+  },
+  {
+    "id": "tapas",
+    "title": "Tapas",
+    "content": [
+      "Vores tapas er skabt til at deles og nydes i godt selskab. Platten består af et udvalg af lækre specialiteter, nøje sammensat for at give en hyggelig og smagfuld oplevelse.",
+      "Perfekt til en afslappet aften med venner, familie eller som en anderledes middag over et godt glas vin eller en kold øl.",
+      "Pris: 199 kr. pr. person",
+      "Tapas serveres som en deleanretning og bestilles til minimum 2 personer.",
+      "OBS! Tapas skal bestilles senest kl. 12.00 dagen før."
+    ]
+  }
+]
