@@ -9,7 +9,11 @@
 }
 
 .event-month {
-  margin-top: 4rem;
+  margin-top: 1rem; // mobil
+
+  @include media-breakpoint-up(lg) {
+    margin-top: 4rem;
+  }
 
   &__title {
     margin-bottom: 1.5rem;

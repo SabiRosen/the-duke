@@ -34,10 +34,65 @@
   </nav>
 </header>
 
-<main class="container py-5">
-  <h1 class="display-1">The Duke</h1>
-  <h2 class="h1">Kommende events</h2>
-  <p>Velkommen til The Duke i Skanderborg. Dette er en testtekst.</p>
+<main>
+  <section class="intro intro--page">
+    <div class="container-fluid px-4 px-xl-5">
+      <p class="intro__eyebrow">En bar med hygge i fokus</p>
+      <h1 class="intro__title">Velkommen til The Duke i Skanderborg</h1>
+    </div>
+
+    <div class="intro__feature">
+      <img class="intro__photo" src="/src/images/om-the-duke-1.webp" alt="Bartender skænker øl" />
+
+      <div class="intro__text">
+        <p>The Duke er et sted, hvor gode oplevelser, hyggelige stunder og godt selskab går hånd i hånd. Her er der plads til både en spontan drink, en aften med vennerne eller en hyggelig stund i godt selskab. Vi ønsker at skabe en atmosfære, hvor alle føler sig velkomne, og hvor der er plads til at nyde øjeblikket.</p>
+      </div>
+
+      <div class="intro__highlight">
+        <p>Har du fået lyst til at opleve The Duke på egen hånd? Så tag vennerne, familien eller kollegerne med til en hyggelig stund i vores bar. Du kan nemt reservere et bord her på hjemmesiden, så vi står klar til at byde dig velkommen.</p>
+        <a class="btn btn-duke btn-duke--light" href="book-bord.html">Book bord</a>
+      </div>
+
+      <div class="container-fluid px-4 px-xl-5 intro__welcome">
+        <h2 class="section-title">En stemning, der skal opleves</h2>
+        <p>Hos The Duke handler det ikke kun om, hvad der er i glasset, men også om stemningen omkring det. Vi ønsker at skabe de hyggelige rammer for gode samtaler, grin og oplevelser – uanset om du kommer forbi til en enkelt drink eller bliver hængende hele aftenen.</p>
+        <p>Uanset om du er stamgæst eller besøger os for første gang, ønsker vi at give dig en god oplevelse. The Duke er et samlingspunkt for mennesker, der sætter pris på godt selskab, hyggelige omgivelser og en afslappet atmosfære.</p>
+        <p>Har du endnu ikke besøgt os? Så kig forbi The Duke i Skanderborg, og oplev stemningen selv. Vi glæder os til at byde dig velkommen!</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bar">
+    <div class="bar__happy">
+      <div class="info-box">
+        <p class="info-box__label">Oplev vores store udvalg</p>
+        <p class="info-box__title">+ 10 Draft beers</p>
+        <p class="info-box__note">+ 20 Flaske øl</p>
+      </div>
+    </div>
+
+    <div class="bar__discover">
+      <p class="bar__label">Mere end bare en bar</p>
+      <h2 class="section-title">Et kig indenfor hos The Duke</h2>
+    </div>
+
+    <img class="bar__photo" src="/src/images/om-the-duke-2.webp" alt="Close up af bartender der skænker øl" />
+  </section>
+
+  <section class="about-text">
+    <div class="container-fluid px-4 px-xl-5">
+      <p>Er du nysgerrig på, hvordan der ser ud hos The Duke, og hvilken stemning der venter dig? Gå på opdagelse i vores billedgalleri, og få et indblik i barens hyggelige omgivelser, indretning og de mange gode stunder, der finder sted her.</p>
+      <p>Billederne giver dig en lille forsmag på atmosfæren og oplevelserne, du kan se frem til, når du besøger os. Uanset om du allerede kender The Duke eller endnu har dit første besøg til gode, håber vi, at billederne giver dig lyst til at kigge forbi.</p>
+    </div>
+  </section>
+
+  <section class="gallery-page pb-5">
+  <div class="container-fluid px-4 px-xl-5">
+    <h2 class="section-title gallery-grid__title">Galleri</h2>
+    <!-- JS fylder billederne ind. Uden data-limit vises alle billeder -->
+    <div class="row g-3 g-lg-4" data-gallery="grid"></div>
+  </div>
+</section>
 </main>
 
 <footer class="site-footer">

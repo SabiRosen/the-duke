@@ -69,38 +69,66 @@
     text-transform: uppercase;
   }
 
-  // Mobile first
+   // Mobile first
+  // På mobil er feature en kolonne, så "order" virker
+  &__feature {
+    display: flex;
+    flex-direction: column;
+  }
+
   &__photo {
+    order: 1;
+    position: relative; // så billedet kommer ovenpå det grønne
+    z-index: 1;
     display: block;
-    width: 100%;
+    width: 90%;
     height: auto;
     @include gold-frame;
   }
 
-  &__text {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-    padding: 2rem 1.5rem;
-
-    p { margin: 0; }
-
-    .btn { align-self: center; }
-  }
-
   &__highlight {
-    padding: 2rem 1.5rem;
+    margin-bottom: -1px; // så det grønne bånd går helt ud til kanten
+    order: 2;
+    margin-top: -6rem;    // grøn baggrund starter midt bag billedet
+    padding: 8rem 1.5rem 2rem;
     background-color: $groen;
     color: $skum;
+
+
+     @include media-breakpoint-down(lg) {
+      .info-box {
+        margin-inline: 0;
+        padding: 1rem 1.5rem; 
+      }
+
+      .info-box__title {
+        font-size: 1.75rem; // så titlen kan stå på én linje
+      }
+    }
   }
 
-   &__welcome {
+  &__welcome {
+    order: 3;
     padding-block: 4rem;
+    margin-bottom: -1px; // så det grønne bånd går helt ud til kanten
     background-color: $groen;
     color: $skum;
 
     p { max-width: 70rem; }
   }
+
+  &__text {
+  font-size: 1rem; // mobil, på desktop bruger vi basisstørrelsen
+  padding: 0 1.5rem 2rem;
+  
+  @include media-breakpoint-up(lg) { font-size: $font-size-base; }
+
+  .btn {
+  display: block;
+  width: fit-content; // knappen er kun så bred som sin tekst
+  margin-inline: auto; // lige meget luft til begge sider, så den bliver centreret
+}
+}
 
   // Desktop
   @include media-breakpoint-up(lg) {
@@ -119,15 +147,18 @@
     }
 
     &__welcome {
+      order: 0;
       grid-column: 1 / -1;
       grid-row: 3;
     }
 
     &__photo {
+      order: 0;
       grid-column: 1 / 7;
       grid-row: 1 / 3;
       position: relative;
       height: 100%;
+      width: 100%;
       max-height: 40rem; 
       object-fit: cover;
     }
@@ -140,6 +171,7 @@
     }
 
      &__highlight {
+      order: 0;
       grid-column: 8 / 12;
       grid-row: 2;
       position: relative;
@@ -148,14 +180,40 @@
       padding: 0;
       background-color: transparent;
     }
+    
+  }
+}
+
+// Om os-siden: introen starter lavere, så indholdet ikke går under headeren
+.intro--page {
+  padding-top: 10rem;
+
+  // Teksten på den grønne del: afsnit og knap under hinanden
+  .intro__highlight {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+
+    p {
+      margin: 0;
+    }
+
+    .btn {
+      align-self: center; // knappen centreres under teksten
+    }
   }
 }
 
 // ---------- EVENTS ----------
 .events {
-  padding-block: 4rem;
+  padding-block: 2rem;
   background-color: $groen;
   color: $skum;
+  margin-bottom: -1px; // så det grønne bånd går helt ud til kanten
+
+   @include media-breakpoint-up(lg) {
+      padding-block: 4rem;
+    }
 
   &__list {
     display: flex;
@@ -165,8 +223,22 @@
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scroll-padding-inline: 1.5rem;
-    scrollbar-width: thin;
-    scrollbar-color: $guld transparent;
+    
+    // Mobil: skjul scrollbaren (man kan stadig swipe)
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    // Desktop
+    @include media-breakpoint-up(lg) {
+      scrollbar-width: thin;
+      scrollbar-color: $guld transparent;
+
+      &::-webkit-scrollbar {
+        display: block;
+      }
+    }
 
     @include media-breakpoint-up(xl) {
       padding-inline: 3rem;
@@ -177,13 +249,31 @@
 
 // ---------- HAPPY HOUR OG BAR ----------
 .bar {
+  // Mobil: kolonne, så "order" kan flytte billedet
+  display: flex;
+  flex-direction: column;
+
   &__happy {
-    padding: 0 1.5rem 1.5rem;
+    padding: 0 1.5rem 12rem; // luft i bunden, så billedet kan ligge ovenpå det grønne
     background-color: $groen;
     color: $skum;
   }
 
+  &__photo {
+    order: 1; // billedet kommer efter boksen og før teksten
+    position: relative;
+    z-index: 1; // ovenpå det grønne
+    display: block;
+    width: 90%;
+    align-self: end;
+    margin-top: -8rem; // trækker billedet op over den grønne baggrund
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    @include gold-frame;
+  }
+
   &__discover {
+    order: 2;
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
@@ -191,20 +281,10 @@
     background-color: $creme;
 
     p { margin: 0; }
-
-    .btn { align-self: center; }
   }
 
   &__label {
     font-size: $eyebrow-font-size;
-  }
-
- &__photo {
-    display: block;
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    @include gold-frame;
   }
 
   @include media-breakpoint-up(lg) {
@@ -214,6 +294,7 @@
     &__happy {
       grid-column: 1;
       grid-row: 1;
+      padding-block: 0 1.5rem; // nulstiller mobilens 12rem i bunden
       padding-inline: clamp(1.5rem, 4vw, 4rem);
     }
 
@@ -226,15 +307,51 @@
     &__photo {
       grid-column: 2;
       grid-row: 1 / 3;
+      margin-top: 0; // nulstiller mobilens negative margen
       aspect-ratio: auto;
       height: 100%;
-      max-height: 40rem; 
+      width: 100%;
+      max-height: 40rem;
+    }
+  }
+}
+
+
+// ---------- DRINKS & MAD ----------
+.menu-links {
+  padding-top: 2rem;
+  background-color: $creme;
+
+   @include media-breakpoint-up(lg) {
+      padding-top: 4rem;
+    }
+
+  // Mad-siden: grøn baggrund i stedet for creme
+  &--groen {
+    padding-block: 4rem;
+    background-color: $groen;
+  }
+
+  &__band {
+    max-width: 90rem;
+    margin-inline: auto;
+    padding: 2rem 1.5rem 2.5rem;
+    color: $skum;
+    overflow: hidden;
+
+    @include media-breakpoint-up(lg) {
+      padding: 2.5rem;
+    }
+
+    .section-title {
+      margin-bottom: 2rem;
     }
   }
 }
 
 // ---------- OM OS TEASER ----------
 .about-teaser {
+  margin-top: -1px;
   padding-block: 5rem;
   background-color: $groen;
 
@@ -289,39 +406,16 @@
   }
 }
 
-// ---------- DRINKS & MAD ----------
-.menu-links {
-  padding-top: 5rem;
-  background-color: $creme;
-
-  // Mad-siden: grøn baggrund i stedet for creme
-  &--groen {
-    padding-block: 4rem;
-    background-color: $groen;
-  }
-
-  &__band {
-    max-width: 90rem;
-    margin-inline: auto;
-    padding: 2rem 1.5rem 2.5rem;
-    color: $skum;
-    overflow: hidden;
-
-    @include media-breakpoint-up(lg) {
-      padding: 2.5rem;
-    }
-
-    .section-title {
-      margin-bottom: 2rem;
-    }
-  }
-}
-
 // ---------- RABATTER ----------
 .discounts {
-  padding-block: 4rem 6rem;
+  padding-block: 2rem 3rem;
   color: $sort;
-  @include gold-frame(1.5rem);
+  @include gold-frame(1rem);
+
+  @include media-breakpoint-up(lg) {
+    padding-block: 4rem 6rem;
+    @include gold-frame(1.5rem); // desktop: som før
+  }
 
   &__eyebrow {
     margin-bottom: 0.5rem;
@@ -330,8 +424,12 @@
 
   &__title {
     max-width: 40rem;
-    margin-bottom: 4rem;
+    margin-bottom: 2rem;
     font-size: 2.25rem;
+
+    @include media-breakpoint-up(lg) {
+      margin-bottom: 4rem;
+    }
   }
 
   &__grid {
@@ -367,11 +465,23 @@
 
   .info-box {
     margin-inline: 0;
-    min-height: 16rem;
+    min-height: 9rem;
+
+    @include media-breakpoint-down(lg) {
+      padding: 1rem; // mindre padding, så der er plads til indholdet
+    }
+
+    @include media-breakpoint-up(lg) {
+      min-height: 16rem;
+    }
   }
 
   .info-box__title {
     margin-block: auto;
+
+     @include media-breakpoint-down(lg) {
+      font-size: 1.75rem; 
+    }
   }
 
   &__text {
@@ -380,6 +490,21 @@
     p:last-child { margin-bottom: 0; }
   }
 }
+
+ .info-box__footer {
+    @include media-breakpoint-down(lg) {
+      font-size: 0.875rem; // 14px, så tiderne kan stå på én linje
+
+      span {
+        white-space: nowrap; // brydes ikke i flere linjer
+      }
+
+      .info-box__line {
+        flex: 1;       // linjen fylder pladsen imellem
+        min-width: 1rem;
+      }
+    }
+  }
 
 // ---------- FADOEL ----------
 .taps {
@@ -436,4 +561,22 @@
 @keyframes taps-scroll {
   from { transform: translateX(0); }
   to   { transform: translateX(calc(-50%)); }
+}
+
+
+
+// Tekstblok under "Et kig indenfor hos The Duke" på Om os-siden
+.about-text {
+  padding-block: 3rem;
+  background-color: $creme;
+  color: $chokolade;
+
+  p {
+    max-width: 70rem; // holder linjerne læsevenlige
+    margin-bottom: 1.5rem;
+  }
+
+  p:last-child {
+    margin-bottom: 0;
+  }
 }

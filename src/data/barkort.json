@@ -119,6 +119,24 @@
     ]
   },
   {
+    "id": "Kaffe",
+    "title": "Kaffe, Te og varm kakao",
+    "groups": [
+      {
+        "title": "",
+        "items": [
+          { "name": "Espresso", "prices": ["35,-"] },
+          { "name": "Americano", "prices": ["40,-"] },
+          { "name": "Latte", "prices": ["45,-"] },
+          { "name": "Cappuccino", "prices": ["45,-"] },
+          { "name": "Kaffe", "prices": ["35,-"] },
+          { "name": "Varm kakao", "prices": ["35,-"] },
+          { "name": "Te", "prices": ["35,-"] }
+        ]
+      }
+    ]
+  },
+  {
     "id": "sodavand-snacks",
     "title": "Sodavand og snacks",
     "groups": [

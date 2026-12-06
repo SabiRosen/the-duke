@@ -8,6 +8,23 @@
 .navbar {
   padding-block: 0.5rem;
 
+    // Burgermenu: guldfarvet ikon uden ramme
+  .navbar-toggler {
+    padding: 0.25rem;
+    border: 0;
+
+    &:focus {
+      box-shadow: none;
+    }
+  }
+
+  .navbar-toggler-icon {
+    background-image: none;
+    background-color: $guld; // ikonets farve
+    -webkit-mask: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='black' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 14h22M4 21h22'/%3e%3c/svg%3e") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='black' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 14h22M4 21h22'/%3e%3c/svg%3e") center / contain no-repeat;
+  }
+
     .navbar-brand img {
     height: 5rem;
     width: auto;
@@ -61,6 +78,7 @@
 
   // "Book bord" button
     .nav-link--cta {
+      display: inline-block;
     border-color: transparent;
     background:
       linear-gradient($groen, $groen) padding-box,

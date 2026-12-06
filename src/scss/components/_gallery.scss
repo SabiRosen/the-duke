@@ -18,8 +18,12 @@
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scroll-padding-inline: 1.5rem;
-    scrollbar-width: thin;
-    scrollbar-color: $guld transparent;
+    
+    // Mobil: skjul scrollbaren (man kan stadig swipe)
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+      display: none;
+    }
 
     @include media-breakpoint-up(xl) {
       padding-inline: 3rem;
@@ -54,7 +58,7 @@
   &__photo {
     display: block;
     width: 100%;
-    height: clamp(12rem, 22vw, 20rem);
+    height: clamp(14rem, 28vw, 28rem); // samme højde på alle billeder
     object-fit: cover;
     @include gold-frame;
   }
