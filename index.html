@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="The Duke i Skanderborg: café, bar og events. Se barkortet, find kommende events og book bord." />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>The Duke</title>
   </head>
@@ -11,7 +12,7 @@
   <nav class="navbar navbar-expand-lg bg-primary" data-bs-theme="dark">
     <div class="container-fluid px-4 px-xl-5">
       <a class="navbar-brand" href="index.html">
-        <img src="/src/images/the-duke-logo.svg" alt="The Duke - gå til forsiden" />
+        <img src="/src/images/the-duke-logo.svg" alt="The Duke - gå til forsiden" width="105" height="125" />
       </a>
 
       <button class="navbar-toggler" type="button"
@@ -41,7 +42,11 @@
 
     <div class="hero__content">
       <h1 class="hero__title">
-        <img class="hero__wordmark" src="/src/images/the-duke-wordmark.svg" alt="The Duke" />
+        <!-- Mobil: det lodrette logo (skjult fra lg og op) -->
+        <img class="hero__wordmark d-lg-none" src="/src/images/the-duke-logo-vertical.svg" alt="The Duke" width="272" height="306" fetchpriority="high" />
+
+        <!-- Desktop: det oprindelige logo (skjult under lg) -->
+        <img class="hero__wordmark d-none d-lg-block" src="/src/images/the-duke-wordmark.svg" alt="The Duke" />
       </h1>
       <p class="hero__subtitle">The Duke Skanderborg</p>
       <p class="hero__tagline">Café · Bar · Events</p>
@@ -262,12 +267,12 @@
         <ul class="site-footer__social list-unstyled d-flex gap-3">
           <li>
             <a href="https://www.instagram.com/" aria-label="The Duke på Instagram">
-              <img src="/src/images/ig.svg" alt="Instagram logo" />
+              <img src="/src/images/ig.svg" alt="Instagram" width="40" height="40" />
             </a>
           </li>
           <li>
             <a href="https://www.facebook.com/" aria-label="The Duke på Facebook">
-              <img src="/src/images/fb.svg" alt="Facebook logo" />
+              <img src="/src/images/fb.svg" alt="Facebook" width="40" height="40" />
             </a>
           </li>
         </ul>

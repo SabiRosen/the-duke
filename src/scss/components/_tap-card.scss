@@ -49,6 +49,12 @@ $card-width: 20rem;
   }
 }
 
+.flag {
+  width: 1.333em;
+  height: 1em;
+  vertical-align: -0.125em;
+}
+
 // hover effect: 
 @media (hover: hover) {
   .tap-card:hover .tap-card__glass {

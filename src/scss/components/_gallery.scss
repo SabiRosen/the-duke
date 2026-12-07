@@ -25,9 +25,14 @@
       display: none;
     }
 
-    @include media-breakpoint-up(xl) {
-      padding-inline: 3rem;
-      scroll-padding-inline: 3rem;
+    //Desktop
+     @include media-breakpoint-up(lg) {
+      scrollbar-width: thin;
+      scrollbar-color: $guld transparent;
+
+      &::-webkit-scrollbar {
+        display: block;
+      }
     }
   }
 

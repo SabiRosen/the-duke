@@ -1,41 +1,46 @@
 // ---------- MAD: INTRO ----------
 .food-intro {
     padding-top: 10rem;
-  background-color: $creme;
+    background-color: $creme;
 
-  // Mobile first: alt under hinanden
-  &__head {
-    padding: 0 1.5rem 2rem;
-  }
+    // Mobile first: alt under hinanden
+    &__head {
+        padding: 0 1.5rem 2rem;
+    }
 
-  &__eyebrow {
-    margin-bottom: 0.5rem;
-    font-size: $eyebrow-font-size;
-  }
+    &__eyebrow {
+        margin-bottom: 0.5rem;
+        font-size: $eyebrow-font-size;
+    }
 
-  &__title {
-    font-size: 2.25rem;
-    text-transform: uppercase;
-  }
+    &__title {
+        font-size: 2.25rem;
+        text-transform: uppercase;
+    }
 
-  &__photo {
-    display: block;
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    @include gold-frame;
-  }
+    &__photo {
+        position: relative;
+        z-index: 1;
+        display: block;
+        width: 90%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        margin-left: auto;
+        @include gold-frame;
+    }
 
-  &__text {
-    padding: 2rem 1.5rem;
-    background-color: $groen;
-    color: $skum;
+    &__text {
+        margin-top: -8rem;
+        padding: 10rem 2rem 1.5rem;
+        background-color: $groen;
+        color: $skum;
+        margin-bottom: -1px;
 
-    p { margin: 0; }
-  }
+        p { margin: 0; }
+    }
 
-  // Desktop: tekst til venstre, billedet til højre på tværs af creme og grøn
-  @include media-breakpoint-up(lg) {
+// Desktop: tekst til venstre, billedet til højre på tværs af creme og grøn
+@include media-breakpoint-up(lg) {
     &__feature {
       position: relative;
       display: grid;
@@ -64,6 +69,7 @@
       position: relative;
       aspect-ratio: auto;
       height: 100%;
+      width: 100%;
       max-height: 40rem;
     }
 
@@ -72,6 +78,7 @@
       grid-row: 2;
       position: relative;
       align-self: center;
+      margin-top: 0;
       padding: 4rem 0 4rem clamp(1.5rem, 4vw, 4rem);
       background-color: transparent;
     }
@@ -80,8 +87,8 @@
 
 // ---------- MAD: MADKORT ----------
 .food-menu {
-  padding-block: 3rem;
-  background-color: $creme;
+    padding-block: 3rem;
+    background-color: $creme;
 
   &__panel {
     max-width: 80rem;

@@ -1,22 +1,23 @@
 import events from "../data/events.json";
 import { imageUrl } from "./utils.js";
 
-const PAGE_SIZE = 6;   // how many events each "Indlæs flere" click reveals
+// Antal events, der vises ved hvert klik på "Indlæs flere"
+const PAGE_SIZE = 6;
 
-// Turns "2026-12-12" into "12 dec"
+// Laver "2026-12-12" om til "12 dec"
 export function formatDate(isoDate) {
   return new Date(`${isoDate}T12:00:00`)
     .toLocaleDateString("da-DK", { day: "numeric", month: "short" })
     .replace(/\./g, "");
 }
 
-// Turns "2026-12-12" into "december"
+// Laver "2026-12-12" om til "december"
 function formatMonth(isoDate) {
   return new Date(`${isoDate}T12:00:00`)
     .toLocaleDateString("da-DK", { month: "long" });
 }
 
-// Only events from today onward, nearest first
+// Kun events fra i dag og frem, de nærmeste først
 export function getUpcoming() {
   const today = new Date().toISOString().slice(0, 10);
 
@@ -25,12 +26,18 @@ export function getUpcoming() {
     .sort((a, b) => a.date.localeCompare(b.date));
 }
 
-// ---------- Home page: the scrolling row ----------
+// Billedet er ens på forsiden og eventsiden, så det laves ét sted.
+// width og height gør, at siden ikke hopper, mens billedet indlæses.
+function createImage(event) {
+  return `<img class="event-card__image" src="${imageUrl(event.image)}" alt="" width="600" height="400" loading="lazy" />`;
+}
+
+// ---------- Forsiden: rækken med events ----------
 function createCard(event) {
   return `
     <li class="event-card">
       <a class="event-card__link" href="event.html?id=${event.id}">
-        <img class="event-card__image" src="${imageUrl(event.image)}" alt="" />
+        ${createImage(event)}
         <div class="event-card__body">
           <time class="event-card__date" datetime="${event.date}">${formatDate(event.date)}</time>
           <h3 class="event-card__title">${event.title}</h3>
@@ -44,7 +51,7 @@ export function renderEvents() {
   const upcoming = getUpcoming();
 
   document.querySelectorAll("[data-events]").forEach((list) => {
-    // On the event page, don't suggest the event you're already looking at
+    // På eventsiden foreslår vi ikke det event, man allerede kigger på
     const available = list.hasAttribute("data-exclude-current")
       ? upcoming.filter((event) => event.id !== currentId)
       : upcoming;
@@ -54,13 +61,13 @@ export function renderEvents() {
   });
 }
 
-// ---------- Events page: the calendar grouped by month ----------
+// ---------- Eventsiden: kalender grupperet efter måned ----------
 function createGridCard(event) {
   return `
     <li class="col-md-6 col-lg-4">
       <div class="event-card event-card--grid">
         <a class="event-card__link" href="event.html?id=${event.id}">
-          <img class="event-card__image" src="${imageUrl(event.image)}" alt="" />
+          ${createImage(event)}
           <div class="event-card__body">
             <time class="event-card__date" datetime="${event.date}">${formatDate(event.date)}</time>
             <h3 class="event-card__title">${event.title}</h3>
@@ -70,14 +77,15 @@ function createGridCard(event) {
     </li>`;
 }
 
-// Puts the events in groups: [{ key: "2026-12", label: "december", events: [...] }, ...]
+// Samler events i grupper: [{ key: "2026-12", label: "december", events: [...] }, ...]
 function groupByMonth(list) {
   const groups = [];
 
   list.forEach((event) => {
-    const key = event.date.slice(0, 7);
+    const key = event.date.slice(0, 7); // "2026-12"
     let group = groups.find((g) => g.key === key);
 
+    // Findes måneden ikke endnu, laver vi en ny gruppe
     if (!group) {
       group = { key, label: formatMonth(event.date), events: [] };
       groups.push(group);
@@ -90,7 +98,7 @@ function groupByMonth(list) {
 
 export function renderEventCalendar() {
   const container = document.querySelector("[data-event-calendar]");
-  if (!container) return;                       // not the Events page, do nothing
+  if (!container) return; // ikke eventsiden, så gør vi ingenting
 
   const button = document.querySelector("[data-load-more]");
   const status = document.querySelector("[data-event-status]");
@@ -103,6 +111,7 @@ export function renderEventCalendar() {
     return;
   }
 
+  // Tegner de events, der skal vises lige nu
   function draw() {
     const shown = upcoming.slice(0, visible);
 
@@ -127,7 +136,7 @@ export function renderEventCalendar() {
     visible += PAGE_SIZE;
     draw();
 
-    // Moves the keyboard focus to the first new card
+    // Flytter tastaturfokus til det første nye kort
     container.querySelectorAll(".event-card__link")[previous]?.focus();
   });
 

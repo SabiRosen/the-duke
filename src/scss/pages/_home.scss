@@ -89,8 +89,8 @@
   &__highlight {
     margin-bottom: -1px; // så det grønne bånd går helt ud til kanten
     order: 2;
-    margin-top: -6rem;    // grøn baggrund starter midt bag billedet
-    padding: 8rem 1.5rem 2rem;
+    margin-top: -8rem;    // grøn baggrund starter midt bag billedet
+    padding: 10rem 1.5rem 2rem;
     background-color: $groen;
     color: $skum;
 
@@ -294,7 +294,7 @@
     &__happy {
       grid-column: 1;
       grid-row: 1;
-      padding-block: 0 1.5rem; // nulstiller mobilens 12rem i bunden
+      padding-block: 1.5rem; // nulstiller mobilens 12rem i bunden
       padding-inline: clamp(1.5rem, 4vw, 4rem);
     }
 
@@ -319,11 +319,11 @@
 
 // ---------- DRINKS & MAD ----------
 .menu-links {
-  padding-top: 2rem;
+  padding-block: 2rem;
   background-color: $creme;
 
    @include media-breakpoint-up(lg) {
-      padding-top: 4rem;
+      padding-block: 4rem;
     }
 
   // Mad-siden: grøn baggrund i stedet for creme
@@ -348,6 +348,70 @@
     }
   }
 }
+
+// ---------- FADOEL ----------
+.taps {
+  padding-block: 2rem;
+  background-color: $creme;
+
+  @include media-breakpoint-up(lg) {
+    padding-block: 4rem;
+  }
+
+  &__viewport {
+    overflow: hidden;
+  }
+
+  &__list {
+    display: flex;
+    gap: 0;
+    margin: 0;
+    padding: 3rem 1.5rem 1.5rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1.5rem;
+    scrollbar-width: thin;
+    scrollbar-color: $guld transparent;
+
+    @include media-breakpoint-up(xl) {
+      padding-inline: 3rem;
+      scroll-padding-inline: 3rem;
+    }
+  }
+
+  // Kopierne er skjult, medmindre listen kører automatisk
+  .tap-card--copy {
+    display: none;
+  }
+
+  // Auto-scroll: alle enheder, medmindre man har slået animationer fra
+  @media (prefers-reduced-motion: no-preference) {
+    &__list {
+      width: max-content;
+      padding-inline: 0;
+      overflow: visible;
+      animation: taps-scroll 80s linear infinite;
+    }
+
+    .tap-card--copy {
+      display: flex;
+    }
+  }
+
+  // Stå stille ved hover og tastaturfokus (kun med mus, telefoner har ikke hover)
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    &__viewport:hover &__list,
+    &__viewport:focus-within &__list {
+      animation-play-state: paused;
+    }
+  }
+}
+// -50% er det første sæt kort. Halv gap trækkes fra, så skiftet er usynligt.
+@keyframes taps-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(calc(-50%)); }
+}
+
 
 // ---------- OM OS TEASER ----------
 .about-teaser {
@@ -506,70 +570,17 @@
     }
   }
 
-// ---------- FADOEL ----------
-.taps {
-  padding-block: 5rem;
-  background-color: $creme;
-
-  &__viewport {
-    overflow: hidden;
-  }
-
-  &__list {
-    display: flex;
-    gap: 0;
-    margin: 0;
-    padding: 3rem 1.5rem 1.5rem;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: 1.5rem;
-    scrollbar-width: thin;
-    scrollbar-color: $guld transparent;
-
-    @include media-breakpoint-up(xl) {
-      padding-inline: 3rem;
-      scroll-padding-inline: 3rem;
-    }
-  }
-
-  // Kopierne er skjult, medmindre listen kører automatisk
-  .tap-card--copy {
-    display: none;
-  }
-
-  // Kun for brugere med mus, som ikke har slået animationer fra
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    &__list {
-      width: max-content;
-      padding-inline: 0;
-      overflow: visible;
-      animation: taps-scroll 80s linear infinite;
-    }
-
-    .tap-card--copy {
-      display: flex;
-    }
-
-    // Stå stille ved hover og tastaturfokus
-    &__viewport:hover &__list,
-    &__viewport:focus-within &__list {
-      animation-play-state: paused;
-    }
-  }
-}
-// -50% er det første sæt kort. Halv gap trækkes fra, så skiftet er usynligt.
-@keyframes taps-scroll {
-  from { transform: translateX(0); }
-  to   { transform: translateX(calc(-50%)); }
-}
-
-
 
 // Tekstblok under "Et kig indenfor hos The Duke" på Om os-siden
 .about-text {
-  padding-block: 3rem;
+  padding-top: 0;
+  padding-bottom: 3rem;
   background-color: $creme;
   color: $chokolade;
+
+  @include media-breakpoint-up(lg) {
+      padding-block: 3rem;
+    }
 
   p {
     max-width: 70rem; // holder linjerne læsevenlige

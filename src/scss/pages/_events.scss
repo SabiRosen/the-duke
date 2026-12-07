@@ -6,6 +6,10 @@
   &__more {
     margin-top: 4rem;
   }
+
+  [data-event-calendar] {
+    min-height: 100vh;
+  }
 }
 
 .event-month {

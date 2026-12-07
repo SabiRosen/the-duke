@@ -8,12 +8,21 @@
   }
 
   &__menu {
-    padding-bottom: 3rem;
+    padding-bottom: 1rem;
+    min-height: 100vh;
+
+    @include media-breakpoint-up(lg) {
+      padding-bottom: 3rem;
+    }
   }
   
   &__cta {
     position: relative;
-    padding-block: 7rem 6rem;
+    padding-block: 3rem 4rem;
+
+    @include media-breakpoint-up(lg) {
+      padding-block: 7rem 6rem;
+    }
 
     &::before {
       content: "";
