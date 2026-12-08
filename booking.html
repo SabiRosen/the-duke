@@ -1,269 +1,279 @@
 <!DOCTYPE html>
 <html lang="da">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="The Duke's booking - Reserver et bord hos os" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>Book bord</title>
-  </head>
-  <body>
-    <header class="site-header">
-  <nav class="navbar navbar-expand-lg bg-primary" data-bs-theme="dark">
-    <div class="container-fluid px-4 px-xl-5">
-      <a class="navbar-brand" href="index.html">
-        <img src="/src/images/the-duke-logo.svg" alt="The Duke - gå til forsiden" width="105" height="125" />
-      </a>
 
-      <button class="navbar-toggler" type="button"
-              data-bs-toggle="collapse" data-bs-target="#mainNav"
-              aria-controls="mainNav" aria-expanded="false" aria-label="Åbn menu">
-        <span class="navbar-toggler-icon"></span>
-      </button>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="The Duke's booking - Reserver et bord hos os" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <title>Book bord</title>
+</head>
 
-      <div class="collapse navbar-collapse" id="mainNav">
-        <ul class="navbar-nav ms-auto">
-          <li class="nav-item"><a class="nav-link" aria-current="page" href="events.html">Events</a></li>
-          <li class="nav-item"><a class="nav-link nav-link--cta active" href="booking.html">Book bord</a></li>
-          <li class="nav-item"><a class="nav-link" href="barkort.html">Bar kort</a></li>
-          <li class="nav-item"><a class="nav-link" href="mad.html">Mad</a></li>
-          <li class="nav-item"><a class="nav-link" href="#abningstider">Åbningstider</a></li>
-          <li class="nav-item"><a class="nav-link" href="om-os.html">Om The Duke</a></li>
-        </ul>
+<body>
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg bg-primary" data-bs-theme="dark">
+      <div class="container-fluid px-4 px-xl-5">
+        <a class="navbar-brand" href="index.html">
+          <img src="/src/images/the-duke-logo.svg" alt="The Duke - gå til forsiden" width="105" height="125" />
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+          aria-controls="mainNav" aria-expanded="false" aria-label="Åbn menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" aria-current="page" href="events.html">Events</a></li>
+            <li class="nav-item"><a class="nav-link nav-link--cta active" href="booking.html">Book bord</a></li>
+            <li class="nav-item"><a class="nav-link" href="barkort.html">Bar kort</a></li>
+            <li class="nav-item"><a class="nav-link" href="mad.html">Mad</a></li>
+            <li class="nav-item"><a class="nav-link" href="#abningstider">Åbningstider</a></li>
+            <li class="nav-item"><a class="nav-link" href="om-os.html">Om The Duke</a></li>
+          </ul>
+        </div>
       </div>
-    </div>
-  </nav>
-</header>
+    </nav>
+  </header>
 
-<main>
-   <section class="booking-intro">
-    <div class="booking-intro__feature">
-      <div class="booking-intro__header">
-        <p class="booking-intro__eyebrow">Reserver et bord hos The Duke</p>
-        <h1 class="section-title booking-intro__title">Fødselsdag, julefrokost eller næste pub quiz?</h1>
+  <main>
+    <section class="booking-intro">
+      <div class="booking-intro__feature">
+        <div class="booking-intro__header">
+          <p class="booking-intro__eyebrow">Reserver et bord hos The Duke</p>
+          <h1 class="section-title booking-intro__title">Fødselsdag, julefrokost eller næste pub quiz?</h1>
+        </div>
+
+        <img class="booking-intro__photo" src="/src/images/booking-gaester.webp" alt="Tre gæster der skåler i baren" />
+
+        <div class="booking-intro__text">
+          <p>Skal du nyde en hyggelig aften med vennerne, familie eller kolleger? Hos The Duke sørger vi for de
+            hyggelige rammer og den gode stemning. Reservér et bord allerede i dag, og glæd dig til en god oplevelse hos
+            os.</p>
+          <p>Det er nemt at reservere et bord hos os. Vælg dit ønskede dato og det tidspunkt, der passer dig, og udfyld
+            din reservation direkte her på siden.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="booking">
+      <div class="container">
+        <div class="tapet tapet--dim booking__panel">
+          <h2 class="section-title booking__title">Booking formular</h2>
+
+          <form class="booking__form" novalidate data-booking-form>
+            <div class="row g-4">
+
+              <div class="col-12">
+                <label class="form-label" for="booking-type">Type</label>
+                <select class="form-select" id="booking-type" required>
+                  <option value="" selected disabled>Vælg type</option>
+                </select>
+                <div class="invalid-feedback">Vælg en type booking.</div>
+                <p class="booking__note" data-type-note aria-live="polite"></p>
+              </div>
+
+              <div class="col-md-4">
+                <label class="form-label" for="booking-guests">Antal gæster</label>
+                <select class="form-select" id="booking-guests" required>
+                  <option value="" selected disabled>Vælg antal</option>
+                </select>
+                <div class="invalid-feedback">Vælg antal gæster.</div>
+              </div>
+
+              <div class="col-md-4">
+                <label class="form-label" for="booking-date">Dato</label>
+                <input class="form-control" type="date" id="booking-date" required />
+                <div class="invalid-feedback" data-date-feedback>Vælg en dato.</div>
+              </div>
+
+              <div class="col-md-4">
+                <label class="form-label" for="booking-time">Tidspunkt</label>
+                <select class="form-select" id="booking-time" required disabled>
+                  <option value="" selected disabled>Vælg først en dato</option>
+                </select>
+                <div class="invalid-feedback">Vælg et tidspunkt.</div>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label" for="booking-name">Navn</label>
+                <input class="form-control" type="text" id="booking-name" autocomplete="name" required />
+                <div class="invalid-feedback">Skriv dit navn.</div>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label" for="booking-phone">Telefon</label>
+                <input class="form-control" type="tel" id="booking-phone" autocomplete="tel" pattern="[+0-9 ]{8,16}"
+                  required />
+                <div class="invalid-feedback">Skriv et gyldigt telefonnummer, fx 69 17 08 18.</div>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label" for="booking-email">Email</label>
+                <input class="form-control" type="email" id="booking-email" autocomplete="email" required />
+                <div class="invalid-feedback">Skriv en gyldig emailadresse.</div>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label" for="booking-message">Besked (valgfri)</label>
+                <textarea class="form-control" id="booking-message" rows="3"></textarea>
+              </div>
+
+            </div>
+
+            <div class="booking__actions">
+              <button class="btn btn-duke btn-duke--light" type="submit">Send forespørgsel</button>
+              <p class="booking__call">
+                Flere end 12 personer? Ring til os på
+                <a href="tel:+4569170818">+45 69 17 08 18</a>.
+              </p>
+            </div>
+
+            <p class="booking__privacy">Dine oplysninger bruges kun til at behandle din forespørgsel.</p>
+          </form>
+
+          <div class="booking__confirmation" data-booking-confirmation hidden>
+            <h3 class="booking__confirmation-title" tabindex="-1">Tak for din forespørgsel</h3>
+            <p>Vi har modtaget din forespørgsel og vender tilbage på mail eller sms for at bekræfte din reservation.</p>
+            <dl class="booking__summary" data-booking-summary></dl>
+            <button class="btn btn-duke btn-duke--light" type="button" data-booking-reset>
+              Lav en ny forespørgsel
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- mere intro -->
+    <section class="more-guests">
+      <img class="more-guests__photo" src="/src/images/booking-bartendere.webp" alt="To bartendere der tapper øl" />
+
+      <div class="more-guests__text">
+        <p class="more-guests__label">Skal I være flere?</p>
+        <p>Planlægger du en aften med et større selskab? The Duke danner gerne rammerne om hyggelige stunder og gode
+          oplevelser. Kontakt os gerne på <a href="tel:+4569170818">+45 69 17 08 18</a>, hvis I ønsker at høre mere om
+          mulighederne for større selskaber. Læs også mere om muligheder for mad nedenfor.</p>
+        <a class="btn btn-duke btn-duke--light" href="mad.html">Mad</a>
       </div>
 
-      <img class="booking-intro__photo" src="/src/images/booking-gaester.webp"
-           alt="Tre gæster der skåler i baren" />
-
-      <div class="booking-intro__text">
-        <p>Skal du nyde en hyggelig aften med vennerne, familie eller kolleger? Hos The Duke sørger vi for de hyggelige rammer og den gode stemning. Reservér et bord allerede i dag, og glæd dig til en god oplevelse hos os.</p>
-        <p>Det er nemt at reservere et bord hos os. Vælg dit ønskede dato og det tidspunkt, der passer dig, og udfyld din reservation direkte her på siden.</p>
+      <div class="more-guests__events-intro">
+        <p class="more-guests__eyebrow">Kombinér din booking med en oplevelse</p>
+        <h2 class="section-title more-guests__title">Book bord til vores næste spændende event</h2>
       </div>
-    </div>
-  </section>
 
-  <section class="booking">
-    <div class="container">
-      <div class="tapet tapet--dim booking__panel">
-        <h2 class="section-title booking__title">Booking formular</h2>
+      <div class="more-guests__events-text">
+        <p>Hos The Duke afholder vi løbende forskellige events, som er oplagte at opleve sammen med venner eller
+          familie. Tag et kig på vores kommende events, og se om der er en oplevelse, du har lyst til at booke et bord
+          til.</p>
+      </div>
+    </section>
 
-        <form class="booking__form" novalidate data-booking-form>
+    <!-- Upcoming events -->
+    <section class="events events--cream">
+      <div class="container-fluid px-4 px-xl-5">
+        <h2 class="section-title">Kommende events</h2>
+      </div>
+
+      <ul class="events__list list-unstyled" data-events data-limit="6"></ul>
+
+      <div class="text-center">
+        <a class="btn btn-duke" href="events.html">Se alle events</a>
+      </div>
+    </section>
+
+    <!-- Drinks & Mad -->
+    <section class="menu-links">
+      <div class="container-fluid px-4 px-xl-5">
+        <div class="tapet menu-links__band">
+          <h2 class="section-title">Drinks &amp; Mad</h2>
+
           <div class="row g-4">
-
-            <div class="col-12">
-              <label class="form-label" for="booking-type">Type</label>
-              <select class="form-select" id="booking-type" required>
-                <option value="" selected disabled>Vælg type</option>
-              </select>
-              <div class="invalid-feedback">Vælg en type booking.</div>
-              <p class="booking__note" data-type-note aria-live="polite"></p>
-            </div>
-
-            <div class="col-md-4">
-              <label class="form-label" for="booking-guests">Antal gæster</label>
-              <select class="form-select" id="booking-guests" required>
-                <option value="" selected disabled>Vælg antal</option>
-              </select>
-              <div class="invalid-feedback">Vælg antal gæster.</div>
-            </div>
-
-            <div class="col-md-4">
-              <label class="form-label" for="booking-date">Dato</label>
-              <input class="form-control" type="date" id="booking-date" required />
-              <div class="invalid-feedback" data-date-feedback>Vælg en dato.</div>
-            </div>
-
-            <div class="col-md-4">
-              <label class="form-label" for="booking-time">Tidspunkt</label>
-              <select class="form-select" id="booking-time" required disabled>
-                <option value="" selected disabled>Vælg først en dato</option>
-              </select>
-              <div class="invalid-feedback">Vælg et tidspunkt.</div>
+            <div class="col-md-6">
+              <a class="tile" href="barkort.html">
+                <img class="tile__icon" src="/src/images/icon-cocktail.svg" alt="" />
+                <h3 class="tile__title">Barkort</h3>
+                <p class="tile__text">Se vores udvalg af drikkevarer</p>
+              </a>
             </div>
 
             <div class="col-md-6">
-              <label class="form-label" for="booking-name">Navn</label>
-              <input class="form-control" type="text" id="booking-name" autocomplete="name" required />
-              <div class="invalid-feedback">Skriv dit navn.</div>
+              <a class="tile" href="mad.html">
+                <img class="tile__icon" src="/src/images/icon-bestik.svg" alt="" />
+                <h3 class="tile__title">Mad</h3>
+                <p class="tile__text">Se vores madkort</p>
+              </a>
             </div>
-
-            <div class="col-md-6">
-              <label class="form-label" for="booking-phone">Telefon</label>
-              <input class="form-control" type="tel" id="booking-phone" autocomplete="tel"
-                     pattern="[+0-9 ]{8,16}" required />
-              <div class="invalid-feedback">Skriv et gyldigt telefonnummer, fx 69 17 08 18.</div>
-            </div>
-
-            <div class="col-12">
-              <label class="form-label" for="booking-email">Email</label>
-              <input class="form-control" type="email" id="booking-email" autocomplete="email" required />
-              <div class="invalid-feedback">Skriv en gyldig emailadresse.</div>
-            </div>
-
-            <div class="col-12">
-              <label class="form-label" for="booking-message">Besked (valgfri)</label>
-              <textarea class="form-control" id="booking-message" rows="3"></textarea>
-            </div>
-
-          </div>
-
-          <div class="booking__actions">
-            <button class="btn btn-duke btn-duke--light" type="submit">Send forespørgsel</button>
-            <p class="booking__call">
-              Flere end 12 personer? Ring til os på
-              <a href="tel:+4569170818">+45 69 17 08 18</a>.
-            </p>
-          </div>
-
-          <p class="booking__privacy">Dine oplysninger bruges kun til at behandle din forespørgsel.</p>
-        </form>
-
-        <div class="booking__confirmation" data-booking-confirmation hidden>
-          <h3 class="booking__confirmation-title" tabindex="-1">Tak for din forespørgsel</h3>
-          <p>Vi har modtaget din forespørgsel og vender tilbage på mail eller sms for at bekræfte din reservation.</p>
-          <dl class="booking__summary" data-booking-summary></dl>
-          <button class="btn btn-duke btn-duke--light" type="button" data-booking-reset>
-            Lav en ny forespørgsel
-          </button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- mere intro -->
-  <section class="more-guests">
-    <img class="more-guests__photo" src="/src/images/booking-bartendere.webp"
-         alt="To bartendere der tapper øl" />
-
-    <div class="more-guests__text">
-      <p class="more-guests__label">Skal I være flere?</p>
-      <p>Planlægger du en aften med et større selskab? The Duke danner gerne rammerne om hyggelige stunder og gode oplevelser. Kontakt os gerne på <a href="tel:+4569170818">+45 69 17 08 18</a>, hvis I ønsker at høre mere om mulighederne for større selskaber. Læs også mere om muligheder for mad nedenfor.</p>
-      <a class="btn btn-duke btn-duke--light" href="mad.html">Mad</a>
-    </div>
-
-    <div class="more-guests__events-intro">
-      <p class="more-guests__eyebrow">Kombinér din booking med en oplevelse</p>
-      <h2 class="section-title more-guests__title">Book bord til vores næste spændende event</h2>
-    </div>
-
-    <div class="more-guests__events-text">
-      <p>Hos The Duke afholder vi løbende forskellige events, som er oplagte at opleve sammen med venner eller familie. Tag et kig på vores kommende events, og se om der er en oplevelse, du har lyst til at booke et bord til.</p>
-    </div>
-  </section>
-
-  <!-- Upcoming events -->
-  <section class="events events--cream">
-    <div class="container-fluid px-4 px-xl-5">
-      <h2 class="section-title">Kommende events</h2>
-    </div>
-
-    <ul class="events__list list-unstyled" data-events data-limit="6"></ul>
-
-    <div class="text-center">
-      <a class="btn btn-duke" href="events.html">Se alle events</a>
-    </div>
-  </section>
-
-  <!-- Drinks & Mad -->
-  <section class="menu-links">
-    <div class="container-fluid px-4 px-xl-5">
-      <div class="tapet menu-links__band">
-        <h2 class="section-title">Drinks &amp; Mad</h2>
-
-        <div class="row g-4">
-          <div class="col-md-6">
-            <a class="tile" href="barkort.html">
-              <img class="tile__icon" src="/src/images/icon-cocktail.svg" alt="" />
-              <h3 class="tile__title">Barkort</h3>
-              <p class="tile__text">Se vores udvalg af drikkevarer</p>
-            </a>
-          </div>
-
-          <div class="col-md-6">
-            <a class="tile" href="mad.html">
-              <img class="tile__icon" src="/src/images/icon-bestik.svg" alt="" />
-              <h3 class="tile__title">Mad</h3>
-              <p class="tile__text">Se vores madkort</p>
-            </a>
           </div>
         </div>
       </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container-fluid px-4 px-xl-5">
+      <div class="row gy-5">
+
+        <div class="col-lg-4">
+          <h2 class="site-footer__title">Kontakt</h2>
+          <p>
+            Email: <a href="mailto:kontakt@duke8660.dk">kontakt@duke8660.dk</a><br />
+            Mobil: <a href="tel:+4569170818">+45 69 17 08 18</a>
+          </p>
+
+          <h2 class="site-footer__title mt-5">SoMe</h2>
+          <ul class="site-footer__social list-unstyled d-flex gap-3">
+            <li>
+              <a class="site-footer__social-link" href="https://www.instagram.com/theduke8660/" target="_blank"
+                rel="noopener noreferrer" aria-label="The Duke på Instagram">
+                <svg viewBox="0 0 40 40" width="40" height="40" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" clip-rule="evenodd"
+                    d="M0 17.7778C0 9.39778 -2.6491e-07 5.20667 2.60444 2.60444C5.20889 0.00222206 9.39778 0 17.7778 0H22.2222C30.6022 0 34.7933 -2.6491e-07 37.3956 2.60444C39.9978 5.20889 40 9.39778 40 17.7778V22.2222C40 30.6022 40 34.7933 37.3956 37.3956C34.7911 39.9978 30.6022 40 22.2222 40H17.7778C9.39778 40 5.20667 40 2.60444 37.3956C0.00222206 34.7911 0 30.6022 0 22.2222V17.7778ZM33.3333 10C33.3333 10.8841 32.9821 11.7319 32.357 12.357C31.7319 12.9821 30.8841 13.3333 30 13.3333C29.1159 13.3333 28.2681 12.9821 27.643 12.357C27.0179 11.7319 26.6667 10.8841 26.6667 10C26.6667 9.11595 27.0179 8.2681 27.643 7.64298C28.2681 7.01786 29.1159 6.66667 30 6.66667C30.8841 6.66667 31.7319 7.01786 32.357 7.64298C32.9821 8.2681 33.3333 9.11595 33.3333 10ZM24.4444 22.2222C24.4444 23.401 23.9762 24.5314 23.1427 25.3649C22.3092 26.1984 21.1787 26.6667 20 26.6667C18.8213 26.6667 17.6908 26.1984 16.8573 25.3649C16.0238 24.5314 15.5556 23.401 15.5556 22.2222C15.5556 21.0435 16.0238 19.913 16.8573 19.0795C17.6908 18.246 18.8213 17.7778 20 17.7778C21.1787 17.7778 22.3092 18.246 23.1427 19.0795C23.9762 19.913 24.4444 21.0435 24.4444 22.2222ZM28.8889 22.2222C28.8889 24.5797 27.9524 26.8406 26.2854 28.5076C24.6184 30.1746 22.3575 31.1111 20 31.1111C17.6425 31.1111 15.3816 30.1746 13.7146 28.5076C12.0476 26.8406 11.1111 24.5797 11.1111 22.2222C11.1111 19.8647 12.0476 17.6038 13.7146 15.9368C15.3816 14.2698 17.6425 13.3333 20 13.3333C22.3575 13.3333 24.6184 14.2698 26.2854 15.9368C27.9524 17.6038 28.8889 19.8647 28.8889 22.2222Z" />
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a class="site-footer__social-link" href="https://www.facebook.com/profile.php?id=61581982552023"
+                target="_blank" rel="noopener noreferrer" aria-label="The Duke på Facebook">
+                <svg viewBox="0 0 40 40" width="40" height="40" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" clip-rule="evenodd"
+                    d="M0 20.1117C0 30.0567 7.22167 38.3233 16.6667 40V25.555H11.6667V20H16.6667V15.555C16.6667 10.555 19.8883 7.77833 24.445 7.77833C25.8883 7.77833 27.445 8 28.8883 8.22167V13.3333H26.3333C23.8883 13.3333 23.3333 14.555 23.3333 16.1117V20H28.6667L27.7783 25.555H23.3333V40C32.7783 38.3233 40 30.0567 40 20.1117C40 9.05 31 0 20 0C9 0 0 9.05 0 20.1117Z" />
+                </svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="col-lg-4">
+          <h2 class="site-footer__title">Find os</h2>
+          <address>
+            Adelgade 109<br />
+            8660 Skanderborg
+          </address>
+          <iframe class="site-footer__map" title="Kort over The Duke, Adelgade 109, Skanderborg"
+            src="https://www.google.com/maps?q=Adelgade+109,+8660+Skanderborg&output=embed" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+
+        <div class="col-lg-4" id="abningstider">
+          <h2 class="site-footer__title">Åbningstider</h2>
+          <ul class="list-unstyled">
+            <li>Mandag: Lukket*</li>
+            <li>Tirsdag: 13.00-22.00</li>
+            <li>Onsdag: 13.00-22.00</li>
+            <li>Torsdag: 12.00-24.00</li>
+            <li>Fredag: 12.00-02.00</li>
+            <li>Lørdag: 12.00-02.00</li>
+            <li>Søndag: Lukket*</li>
+          </ul>
+          <p>*Åbent ved særlige sportsbegivenheder</p>
+        </div>
+
+      </div>
     </div>
-  </section>
+  </footer>
 
-</main>
+  <script type="module" src="/src/js/main.js"></script>
+</body>
 
-<footer class="site-footer">
-  <div class="container-fluid px-4 px-xl-5">
-    <div class="row gy-5">
-
-      <div class="col-lg-4">
-        <h2 class="site-footer__title">Kontakt</h2>
-        <p>
-          Email: <a href="mailto:kontakt@duke8660.dk">kontakt@duke8660.dk</a><br />
-          Mobil: <a href="tel:+4569170818">+45 69 17 08 18</a>
-        </p>
-
-        <h2 class="site-footer__title mt-5">SoMe</h2>
-        <ul class="site-footer__social list-unstyled d-flex gap-3">
-          <li>
-            <a href="https://www.instagram.com/" aria-label="The Duke på Instagram">
-              <img src="/src/images/ig.svg" alt="Instagram" width="40" height="40" />
-            </a>
-          </li>
-          <li>
-            <a href="https://www.facebook.com/" aria-label="The Duke på Facebook">
-              <img src="/src/images/fb.svg" alt="Facebook" width="40" height="40" />
-            </a>
-          </li>
-        </ul>
-      </div>
-
-      <div class="col-lg-4">
-        <h2 class="site-footer__title">Find os</h2>
-        <address>
-          Adelgade 109<br />
-          8660 Skanderborg
-        </address>
-        <iframe
-          class="site-footer__map"
-          title="Kort over The Duke, Adelgade 109, Skanderborg"
-          src="https://www.google.com/maps?q=Adelgade+109,+8660+Skanderborg&output=embed"
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"
-          allowfullscreen
-        ></iframe>
-      </div>
-
-      <div class="col-lg-4" id="abningstider">
-        <h2 class="site-footer__title">Åbningstider</h2>
-        <ul class="list-unstyled">
-          <li>Mandag: Lukket*</li>
-          <li>Tirsdag: 13.00-22.00</li>
-          <li>Onsdag: 13.00-22.00</li>
-          <li>Torsdag: 12.00-24.00</li>
-          <li>Fredag: 12.00-02.00</li>
-          <li>Lørdag: 12.00-02.00</li>
-          <li>Søndag: Lukket*</li>
-        </ul>
-        <p>*Åbent ved særlige sportsbegivenheder</p>
-      </div>
-
-    </div>
-  </div>
-</footer>
-
-    <script type="module" src="/src/js/main.js"></script>
-  </body>
 </html>

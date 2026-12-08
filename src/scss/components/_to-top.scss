@@ -9,9 +9,9 @@
   justify-content: center;
   width: 3rem;
   height: 3rem;
-  border: 2px solid $guld;       // kanten ses på grøn og tapet
+  border: 2px solid $guld; // kanten ses på grøn og tapet
   border-radius: 50%;
-  background-color: $groen;      // fyldet ses på creme
+  background-color: $groen; // fyldet ses på creme
   color: $skum;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
 
@@ -28,6 +28,12 @@
   &:hover,
   &:focus-visible {
     color: $guld;
+  }
+
+  // Tydelig ramme ved tastaturfokus
+  &:focus-visible {
+    outline: 3px solid $guld;
+    outline-offset: 3px;
   }
 
   svg {

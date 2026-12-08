@@ -171,14 +171,14 @@ export function initBooking() {
 
     form.hidden = true;
     confirmation.hidden = false;
-    confirmation.querySelector("h3").focus();            // gør det muligt for skærmlæsere at læse overskriften, når bekræftelsen vises
+    confirmation.querySelector("h3").focus(); // gør det muligt for skærmlæsere at læse overskriften, når bekræftelsen vises
   }
 
   // ---------- Events ----------
   typeSelect.addEventListener("change", () => {
     const type = getType();
     typeNote.textContent = type?.note ?? "";
-    if (type?.event) dateInput.value = type.event.date;  // sæt datoen for events, så brugeren ikke kan ændre den
+    if (type?.event) dateInput.value = type.event.date; // sæt datoen for events, så brugeren ikke kan ændre den
     updateDate();
   });
 
@@ -186,7 +186,7 @@ export function initBooking() {
 
   form.addEventListener("submit", (submitEvent) => {
     submitEvent.preventDefault();
-    form.classList.add("was-validated");                 // brug Bootstrap's error messages
+    form.classList.add("was-validated"); // brug Bootstrap's error messages
 
     if (!form.checkValidity()) {
       form.querySelector(":invalid").focus();

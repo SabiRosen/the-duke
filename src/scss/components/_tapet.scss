@@ -1,17 +1,23 @@
+$tapet-billede: url("/src/images/tapet.svg");
+
 .tapet {
-  background-color: $tapet-groen; //vises men SVG loader
-  background-image: url("/src/images/tapet.svg");
+  background-color: $tapet-groen; // vises, mens SVG'en indlæses
+  background-image: $tapet-billede;
   background-size: cover;
   background-position: center;
 }
 
-// Tapet med et mørkt lag ovenpå. Bruges, hvor der ligger meget tekst på tapetet
+// Tapet med et mørkt lag ovenpå. Bruges, hvor der ligger meget tekst på tapetet.
+// En gradient med samme farve i begge ender er en nem måde at lægge en ensfarvet
+// (gennemsigtig) farveflade oven på et billede, uden ekstra HTML-element.
 .tapet--dim {
   background-image:
     linear-gradient($tapet-scrim, $tapet-scrim),
-    url("/src/images/tapet.svg");
+    $tapet-billede;
 }
 
+// Tekstboks på tapet. Box-shadow i samme farve gør kanten blød,
+// så boksen toner ud i tapetet i stedet for at have en hård kant.
 .tapet-text {
   width: fit-content;
   max-width: 100%;

@@ -36,6 +36,9 @@ $tapet-scrim: rgba($tapet-groen, 0.65);
 $form-feedback-invalid-color: $skum;
 $form-feedback-invalid-border-color: #ffb4b4;
 
+// Afstand fra kanten til tekstkolonnen på desktop (bruges på flere sider)
+$side-indent: clamp(1.5rem, 4vw, 4rem);
+
 // Bootstrap overrides
 $primary: $groen;
 $secondary: $vinroed;

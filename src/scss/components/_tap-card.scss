@@ -1,3 +1,4 @@
+// Mål for kortet og glasset
 $glass-height: 12rem;
 $overhang: 3rem;
 $card-width: 20rem;
@@ -20,8 +21,8 @@ $card-width: 20rem;
     transition: transform 0.3s ease;
   }
 
-   &__body {
-    flex: 1; 
+  &__body {
+    flex: 1;
     margin-top: $overhang - $glass-height;
     padding: ($glass-height - $overhang + 1rem) 1rem 1.25rem;
     background: linear-gradient(to bottom left, $vinroed, $vinroed-moerk);
@@ -38,22 +39,34 @@ $card-width: 20rem;
     margin: 0;
     font-size: 1rem;
   }
-    &__link {
+
+   &__flag {
+    width: 1.333em;
+    height: 1em;
+    vertical-align: -0.125em;
+  }
+
+  &__link {
     display: flex;
     flex-direction: column;
     flex: 1;
     color: inherit;
     text-decoration: none;
 
-    &:hover { color: inherit; }   // Bootstrap vil ellers skifte farve
+
+    // Bootstrap vil ellers skifte farve ved hover
+    &:hover {
+      color: inherit;
+    }
+
+    // Samme løft som ved hover, så det også kan ses med tastatur
+    &:focus-visible .tap-card__glass {
+      transform: translateY(-0.75rem) scale(1.12);
+    }
+
   }
 }
 
-.flag {
-  width: 1.333em;
-  height: 1em;
-  vertical-align: -0.125em;
-}
 
 // hover effect: 
 @media (hover: hover) {
@@ -62,7 +75,7 @@ $card-width: 20rem;
   }
 }
 
-// Respect visitors who have turned off animations in their system
+// Ingen animation for dem, der har slået bevægelse fra
 @media (prefers-reduced-motion: reduce) {
   .tap-card__glass {
     transition: none;

@@ -1,46 +1,48 @@
 // ---------- MAD: INTRO ----------
 .food-intro {
-    padding-top: 10rem;
-    background-color: $creme;
+  padding-top: 10rem;
+  background-color: $creme;
 
-    // Mobile first: alt under hinanden
-    &__head {
-        padding: 0 1.5rem 2rem;
+  // Mobile first: alt under hinanden
+  &__head {
+    padding: 0 1.5rem 2rem;
+  }
+
+  &__eyebrow {
+    margin-bottom: 0.5rem;
+    font-size: $eyebrow-font-size;
+  }
+
+  &__title {
+    font-size: 2.25rem;
+    text-transform: uppercase;
+  }
+
+  &__photo {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 90%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    margin-left: auto;
+    @include gold-frame;
+  }
+
+  &__text {
+    margin-top: -8rem;
+    margin-bottom: -1px;
+    padding: 10rem 2rem 1.5rem;
+    background-color: $groen;
+    color: $skum;
+
+    p {
+      margin: 0;
     }
+  }
 
-    &__eyebrow {
-        margin-bottom: 0.5rem;
-        font-size: $eyebrow-font-size;
-    }
-
-    &__title {
-        font-size: 2.25rem;
-        text-transform: uppercase;
-    }
-
-    &__photo {
-        position: relative;
-        z-index: 1;
-        display: block;
-        width: 90%;
-        aspect-ratio: 4 / 3;
-        object-fit: cover;
-        margin-left: auto;
-        @include gold-frame;
-    }
-
-    &__text {
-        margin-top: -8rem;
-        padding: 10rem 2rem 1.5rem;
-        background-color: $groen;
-        color: $skum;
-        margin-bottom: -1px;
-
-        p { margin: 0; }
-    }
-
-// Desktop: tekst til venstre, billedet til højre på tværs af creme og grøn
-@include media-breakpoint-up(lg) {
+  // Desktop: tekst til venstre, billedet til højre på tværs af creme og grøn
+  @include media-breakpoint-up(lg) {
     &__feature {
       position: relative;
       display: grid;
@@ -60,13 +62,12 @@
       grid-column: 1 / 6;
       grid-row: 1;
       align-self: center;
-      padding: 0 0 3rem clamp(1.5rem, 4vw, 4rem);
+      padding: 0 0 3rem $side-indent;
     }
 
     &__photo {
       grid-column: 7 / 13;
       grid-row: 1 / 3;
-      position: relative;
       aspect-ratio: auto;
       height: 100%;
       width: 100%;
@@ -79,7 +80,7 @@
       position: relative;
       align-self: center;
       margin-top: 0;
-      padding: 4rem 0 4rem clamp(1.5rem, 4vw, 4rem);
+      padding: 4rem 0 4rem $side-indent;
       background-color: transparent;
     }
   }
@@ -87,8 +88,8 @@
 
 // ---------- MAD: MADKORT ----------
 .food-menu {
-    padding-block: 3rem;
-    background-color: $creme;
+  padding-block: 3rem;
+  background-color: $creme;
 
   &__panel {
     max-width: 80rem;
@@ -107,6 +108,7 @@
   &__title {
     margin-bottom: 2rem;
   }
+
   &__cta {
     margin-top: 3rem;
     text-align: center;
@@ -130,8 +132,8 @@
 
   .accordion-item {
     margin-bottom: 1rem;
-    border-radius: 0.75rem;   // runde hjørner på hvert punkt
-    overflow: hidden;         // så indholdet ikke stikker ud over hjørnerne
+    border-radius: 0.75rem; // runde hjørner på hvert punkt
+    overflow: hidden; // så indholdet ikke stikker ud over hjørnerne
   }
 
   .accordion-button {
@@ -140,9 +142,10 @@
     font-weight: $font-weight-light;
     text-transform: uppercase;
 
-    &:focus {
-      outline: none;
-      box-shadow: none;
+    // Synlig markering ved tastatur. Inde i knappen, fordi punktet har overflow: hidden
+    &:focus-visible {
+      outline: 2px solid $groen;
+      outline-offset: -4px;
     }
 
     @include accordion-chevron;
@@ -159,5 +162,7 @@
     text-transform: uppercase;
   }
 
-  ul { margin: 0; }
+  ul {
+    margin: 0;
+  }
 }

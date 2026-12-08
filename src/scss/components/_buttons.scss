@@ -1,26 +1,40 @@
+// Knap i The Dukes stil. Bootstraps knap styres af --bs-btn-variabler
 .btn-duke {
-  padding: 0.75rem 2.5rem;
-  border: 2px solid $vinroed;
-  border-radius: 0.75rem;
-  color: $vinroed;
-  font-family: $headings-font-family;
-  font-size: 1rem;
+  --bs-btn-padding-x: 2.5rem;
+  --bs-btn-padding-y: 0.75rem;
+  --bs-btn-font-family: #{$headings-font-family};
+  --bs-btn-font-size: 1rem;
+  --bs-btn-border-width: 2px;
+  --bs-btn-border-radius: 0.75rem;
 
-  &:hover,
-  &:focus-visible {
-    background-color: $vinroed;
-    color: $skum;
-  }
+  --bs-btn-color: #{$vinroed};
+  --bs-btn-border-color: #{$vinroed};
+
+  // Hover, tastaturfokus og tryk: udfyldt knap
+  --bs-btn-hover-color: #{$skum};
+  --bs-btn-hover-bg: #{$vinroed};
+  --bs-btn-hover-border-color: #{$vinroed};
+  --bs-btn-active-color: #{$skum};
+  --bs-btn-active-bg: #{$vinroed};
+  --bs-btn-active-border-color: #{$vinroed};
+
+  // Deaktiveret: samme farver, Bootstrap gør den halvgennemsigtig
+  --bs-btn-disabled-color: #{$vinroed};
+  --bs-btn-disabled-border-color: #{$vinroed};
 }
 
-
+// Lys udgave til mørk baggrund
 .btn-duke--light {
-  border-color: $skum;
-  color: $skum;
+  --bs-btn-color: #{$skum};
+  --bs-btn-border-color: #{$skum};
 
-  &:hover,
-  &:focus-visible {
-    background-color: $skum;
-    color: $groen;
-  }
+  --bs-btn-hover-color: #{$groen};
+  --bs-btn-hover-bg: #{$skum};
+  --bs-btn-hover-border-color: #{$skum};
+  --bs-btn-active-color: #{$groen};
+  --bs-btn-active-bg: #{$skum};
+  --bs-btn-active-border-color: #{$skum};
+
+  --bs-btn-disabled-color: #{$skum};
+  --bs-btn-disabled-border-color: #{$skum};
 }

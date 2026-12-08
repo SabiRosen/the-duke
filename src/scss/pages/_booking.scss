@@ -2,10 +2,6 @@
   padding-block: 3rem;
   background-color: $groen;
 
-  @include media-breakpoint-up(lg) {
-    padding-block: 3rem;     // desktop: som før
-  }
-
   &__panel {
     max-width: 60rem;
     margin-inline: auto;
@@ -87,7 +83,6 @@
 }
 
 // ---------- Booking page: intro----------
-$booking-indent: clamp(1.5rem, 4vw, 4rem); 
 
 .booking-intro {
   padding-top: 10rem;
@@ -105,7 +100,7 @@ $booking-indent: clamp(1.5rem, 4vw, 4rem);
 
   // Mobile first
   &__header {
-    padding: 0 1.5rem 2rem;
+    padding: 0 1.5rem $side-indent;
   }
 
   &__photo {
@@ -145,7 +140,7 @@ $booking-indent: clamp(1.5rem, 4vw, 4rem);
     &__header {
       grid-column: 1 / 7;
       grid-row: 1;
-      padding: 0 0 3rem $booking-indent;
+      padding: 0 0 3rem $side-indent;
     }
 
     &__photo {
@@ -162,7 +157,7 @@ $booking-indent: clamp(1.5rem, 4vw, 4rem);
       grid-column: 1 / 7;
       grid-row: 2;
       margin-top: 0;
-      padding: 4rem 3rem 4rem $booking-indent;
+      padding: 4rem 3rem 4rem $side-indent;
       background-color: transparent;
     }
   }
@@ -220,12 +215,12 @@ $booking-indent: clamp(1.5rem, 4vw, 4rem);
 
   &__events-intro {
     order: 2;
-    padding: 3rem 1.5rem 1rem;
+    padding: 3rem $side-indent 1rem 0;
   }
 
   &__events-text {
     order: 3;
-    padding: 1rem 1.5rem 3rem;
+    padding: 1rem 0 3rem $side-indent;
 
     p {
       max-width: 40rem;
@@ -268,14 +263,14 @@ $booking-indent: clamp(1.5rem, 4vw, 4rem);
       grid-column: 8 / -1;
       grid-row: 2;
       align-self: center;
-      padding: 3rem $booking-indent 1rem 0;
+      padding: 3rem $side-indent 1rem 0;
       order: 1;
     }
 
     &__events-text {
       grid-column: 1 / 9;
       grid-row: 3;
-      padding: 3rem 0 3rem $booking-indent;
+      padding: 3rem 0 3rem $side-indent;
       order: 2;
     }
   }

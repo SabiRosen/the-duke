@@ -35,8 +35,25 @@
 
   &__line {
     flex: 1;
+    min-width: 1rem;
     height: 1px;
     background-color: currentColor;
+  }
+
+  // Mobil og tablet: lavere boks og mindre tekst, så alt kan stå på én linje
+  @include media-breakpoint-down(lg) {
+    margin-inline: 0;
+    padding: 1rem 1.5rem;
+
+    &__title {
+      font-size: 1.75rem;
+    }
+
+    &__footer {
+      font-size: 0.875rem;
+
+      span { white-space: nowrap; }
+    }
   }
 }
 

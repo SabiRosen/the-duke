@@ -1,10 +1,9 @@
-// Gold picture frame, drawn from the SVG as a border image
+// Guld billedramme, tegnet af en SVG som kant (border-image).
+// Slice på 5.7% betyder, at de yderste 5,7% af SVG'en bruges som hjørner,
+// og resten strækkes ud langs siderne.
 @mixin gold-frame($width: 0.75rem) {
   border: $width solid transparent;
-  border-image-source: url("/src/images/gold-frame.svg");
-  border-image-slice: 5.7%;
-  border-image-width: $width;
-  border-image-repeat: stretch;
+  border-image: url("/src/images/gold-frame.svg") 5.7%;
   border-radius: 0;
 }
 

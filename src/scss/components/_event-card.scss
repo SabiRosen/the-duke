@@ -17,7 +17,8 @@
   &__image {
     display: block;
     width: 100%;
-    aspect-ratio: 16 / 10;
+    height: auto;
+    aspect-ratio: 3 / 2;
     object-fit: cover;
     @include gold-frame;
   }
@@ -43,7 +44,7 @@
 }
 
 
-// Grid version (Events page):
+// Grid version (Events side):
 .event-card--grid {
   width: 100%;
   height: 100%;
@@ -52,17 +53,12 @@
     display: flex;
     flex-direction: column;
     height: 100%;
-    color: $skum;
 
-    &:hover,
-    &:focus-visible {
-      color: $guld;
-
-      .event-card__title {
+      &:hover .event-card__title,
+      &:focus-visible .event-card__title {
         text-decoration: underline;
       }
     }
-  }
 
   .event-card__body {
     flex: 1;

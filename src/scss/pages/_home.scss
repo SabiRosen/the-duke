@@ -17,11 +17,12 @@
     height: 100%;
     object-fit: cover;
   }
-    &__overlay {
+
+  &__overlay {
     position: absolute;
     inset: 0;
     background-color: rgba(0, 0, 0, 0.5);
-    }
+  }
 
   &__content {
     position: relative;
@@ -31,7 +32,7 @@
 
   &__title {
     width: min(80%, 60rem);
-    margin: 0 auto 6rem;   // space between wordmark and subtitle
+    margin: 0 auto 6rem; // plads mellem logo og tekst
   }
 
   &__wordmark {
@@ -44,7 +45,7 @@
   &__tagline {
     margin: 0;
     font-family: $headings-font-family;
-    font-size: 1.5rem;     // adjust to match Figma
+    font-size: 1.5rem;
   }
 
   &__tagline {
@@ -69,7 +70,7 @@
     text-transform: uppercase;
   }
 
-   // Mobile first
+  // Mobile first
   // På mobil er feature en kolonne, så "order" virker
   &__feature {
     display: flex;
@@ -88,51 +89,43 @@
 
   &__highlight {
     margin-bottom: -1px; // så det grønne bånd går helt ud til kanten
+    margin-top: -8rem; // grøn baggrund starter midt bag billedet
     order: 2;
-    margin-top: -8rem;    // grøn baggrund starter midt bag billedet
     padding: 10rem 1.5rem 2rem;
     background-color: $groen;
     color: $skum;
-
-
-     @include media-breakpoint-down(lg) {
-      .info-box {
-        margin-inline: 0;
-        padding: 1rem 1.5rem; 
-      }
-
-      .info-box__title {
-        font-size: 1.75rem; // så titlen kan stå på én linje
-      }
-    }
   }
 
   &__welcome {
+    margin-bottom: -1px; // så det grønne bånd går helt ud til kanten
     order: 3;
     padding-block: 4rem;
-    margin-bottom: -1px; // så det grønne bånd går helt ud til kanten
     background-color: $groen;
     color: $skum;
 
-    p { max-width: 70rem; }
+    p {
+      max-width: 70rem;
+    }
   }
 
   &__text {
-  font-size: 1rem; // mobil, på desktop bruger vi basisstørrelsen
-  padding: 0 1.5rem 2rem;
-  
-  @include media-breakpoint-up(lg) { font-size: $font-size-base; }
+    font-size: 1rem; // mobil, på desktop bruger vi basisstørrelsen
+    padding: 0 1.5rem 2rem;
 
-  .btn {
-  display: block;
-  width: fit-content; // knappen er kun så bred som sin tekst
-  margin-inline: auto; // lige meget luft til begge sider, så den bliver centreret
-}
-}
+    @include media-breakpoint-up(lg) {
+      font-size: $font-size-base;
+    }
+
+    .btn {
+      display: block;
+      width: fit-content; // knappen er kun så bred som sin tekst
+      margin-inline: auto; // lige meget luft til begge sider, så den bliver centreret
+    }
+  }
 
   // Desktop
   @include media-breakpoint-up(lg) {
-     &__feature {
+    &__feature {
       position: relative;
       display: grid;
       grid-template-columns: repeat(12, 1fr);
@@ -159,7 +152,7 @@
       position: relative;
       height: 100%;
       width: 100%;
-      max-height: 40rem; 
+      max-height: 40rem;
       object-fit: cover;
     }
 
@@ -170,7 +163,7 @@
       padding: 0;
     }
 
-     &__highlight {
+    &__highlight {
       order: 0;
       grid-column: 8 / 12;
       grid-row: 2;
@@ -180,7 +173,7 @@
       padding: 0;
       background-color: transparent;
     }
-    
+
   }
 }
 
@@ -206,14 +199,14 @@
 
 // ---------- EVENTS ----------
 .events {
+  margin-bottom: -1px; // så det grønne bånd går helt ud til kanten
   padding-block: 2rem;
   background-color: $groen;
   color: $skum;
-  margin-bottom: -1px; // så det grønne bånd går helt ud til kanten
 
-   @include media-breakpoint-up(lg) {
-      padding-block: 4rem;
-    }
+  @include media-breakpoint-up(lg) {
+    padding-block: 4rem;
+  }
 
   &__list {
     display: flex;
@@ -223,9 +216,10 @@
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scroll-padding-inline: 1.5rem;
-    
+
     // Mobil: skjul scrollbaren (man kan stadig swipe)
     scrollbar-width: none;
+
     &::-webkit-scrollbar {
       display: none;
     }
@@ -260,13 +254,13 @@
   }
 
   &__photo {
+    margin-top: -8rem; // trækker billedet op over den grønne baggrund
     order: 1; // billedet kommer efter boksen og før teksten
     position: relative;
     z-index: 1; // ovenpå det grønne
     display: block;
     width: 90%;
     align-self: end;
-    margin-top: -8rem; // trækker billedet op over den grønne baggrund
     aspect-ratio: 4 / 3;
     object-fit: cover;
     @include gold-frame;
@@ -280,7 +274,9 @@
     padding: 3rem 1.5rem;
     background-color: $creme;
 
-    p { margin: 0; }
+    p {
+      margin: 0;
+    }
   }
 
   &__label {
@@ -322,9 +318,9 @@
   padding-block: 2rem;
   background-color: $creme;
 
-   @include media-breakpoint-up(lg) {
-      padding-block: 4rem;
-    }
+  @include media-breakpoint-up(lg) {
+    padding-block: 4rem;
+  }
 
   // Mad-siden: grøn baggrund i stedet for creme
   &--groen {
@@ -400,16 +396,23 @@
 
   // Stå stille ved hover og tastaturfokus (kun med mus, telefoner har ikke hover)
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+
     &__viewport:hover &__list,
     &__viewport:focus-within &__list {
       animation-play-state: paused;
     }
   }
 }
+
 // -50% er det første sæt kort. Halv gap trækkes fra, så skiftet er usynligt.
 @keyframes taps-scroll {
-  from { transform: translateX(0); }
-  to   { transform: translateX(calc(-50%)); }
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 
@@ -446,7 +449,7 @@
     }
 
     @include media-breakpoint-up(lg) {
-      aspect-ratio: auto; 
+      aspect-ratio: auto;
       min-height: 24rem;
     }
   }
@@ -461,7 +464,9 @@
       padding: 5rem 3rem;
     }
 
-    p { margin: 0; }
+    p {
+      margin: 0;
+    }
 
     .btn {
       align-self: center;
@@ -477,9 +482,8 @@
   @include gold-frame(1rem);
 
   @include media-breakpoint-up(lg) {
-    padding-block: 4rem 6rem;
-    @include gold-frame(1.5rem); // desktop: som før
-  }
+  padding-block: 4rem 6rem;
+}
 
   &__eyebrow {
     margin-bottom: 0.5rem;
@@ -498,7 +502,7 @@
 
   &__grid {
     display: grid;
-    gap: 2rem;                              // mobil: alt under hinanden
+    gap: 2rem; // mobil: alt under hinanden
 
     @include media-breakpoint-up(lg) {
       grid-template-columns: 1fr 1fr;
@@ -508,7 +512,7 @@
     }
 
     @include media-breakpoint-up(xl) {
-      grid-template-columns: 1fr 36rem;     // højre søjle = boksens bredde
+      grid-template-columns: 1fr 36rem; // højre søjle = boksens bredde
     }
   }
 
@@ -531,10 +535,6 @@
     margin-inline: 0;
     min-height: 9rem;
 
-    @include media-breakpoint-down(lg) {
-      padding: 1rem; // mindre padding, så der er plads til indholdet
-    }
-
     @include media-breakpoint-up(lg) {
       min-height: 16rem;
     }
@@ -542,52 +542,13 @@
 
   .info-box__title {
     margin-block: auto;
-
-     @include media-breakpoint-down(lg) {
-      font-size: 1.75rem; 
-    }
   }
 
   &__text {
     max-width: 35rem;
 
-    p:last-child { margin-bottom: 0; }
-  }
-}
-
- .info-box__footer {
-    @include media-breakpoint-down(lg) {
-      font-size: 0.875rem; // 14px, så tiderne kan stå på én linje
-
-      span {
-        white-space: nowrap; // brydes ikke i flere linjer
-      }
-
-      .info-box__line {
-        flex: 1;       // linjen fylder pladsen imellem
-        min-width: 1rem;
-      }
+    p:last-child {
+      margin-bottom: 0;
     }
-  }
-
-
-// Tekstblok under "Et kig indenfor hos The Duke" på Om os-siden
-.about-text {
-  padding-top: 0;
-  padding-bottom: 3rem;
-  background-color: $creme;
-  color: $chokolade;
-
-  @include media-breakpoint-up(lg) {
-      padding-block: 3rem;
-    }
-
-  p {
-    max-width: 70rem; // holder linjerne læsevenlige
-    margin-bottom: 1.5rem;
-  }
-
-  p:last-child {
-    margin-bottom: 0;
   }
 }

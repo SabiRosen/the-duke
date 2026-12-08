@@ -1,317 +1,335 @@
 <!DOCTYPE html>
 <html lang="da">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="The Duke i Skanderborg: café, bar og events. Se barkortet, find kommende events og book bord." />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>The Duke</title>
-  </head>
-  <body>
-    <header class="site-header">
-  <nav class="navbar navbar-expand-lg bg-primary" data-bs-theme="dark">
-    <div class="container-fluid px-4 px-xl-5">
-      <a class="navbar-brand" href="index.html">
-        <img src="/src/images/the-duke-logo.svg" alt="The Duke - gå til forsiden" width="105" height="125" />
-      </a>
 
-      <button class="navbar-toggler" type="button"
-              data-bs-toggle="collapse" data-bs-target="#mainNav"
-              aria-controls="mainNav" aria-expanded="false" aria-label="Åbn menu">
-        <span class="navbar-toggler-icon"></span>
-      </button>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="The Duke i Skanderborg: café, bar og events. Se barkortet, find kommende events og book bord." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <title>The Duke</title>
+</head>
 
-      <div class="collapse navbar-collapse" id="mainNav">
-        <ul class="navbar-nav ms-auto">
-          <li class="nav-item"><a class="nav-link" aria-current="page" href="events.html">Events</a></li>
-          <li class="nav-item"><a class="nav-link nav-link--cta" href="booking.html">Book bord</a></li>
-          <li class="nav-item"><a class="nav-link" href="barkort.html">Bar kort</a></li>
-          <li class="nav-item"><a class="nav-link" href="mad.html">Mad</a></li>
-          <li class="nav-item"><a class="nav-link" href="#abningstider">Åbningstider</a></li>
-          <li class="nav-item"><a class="nav-link" href="om-os.html">Om The Duke</a></li>
-        </ul>
+<body>
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg bg-primary" data-bs-theme="dark">
+      <div class="container-fluid px-4 px-xl-5">
+        <a class="navbar-brand" href="index.html">
+          <img src="/src/images/the-duke-logo.svg" alt="The Duke - gå til forsiden" width="105" height="125" />
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+          aria-controls="mainNav" aria-expanded="false" aria-label="Åbn menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" aria-current="page" href="events.html">Events</a></li>
+            <li class="nav-item"><a class="nav-link nav-link--cta" href="booking.html">Book bord</a></li>
+            <li class="nav-item"><a class="nav-link" href="barkort.html">Bar kort</a></li>
+            <li class="nav-item"><a class="nav-link" href="mad.html">Mad</a></li>
+            <li class="nav-item"><a class="nav-link" href="#abningstider">Åbningstider</a></li>
+            <li class="nav-item"><a class="nav-link" href="om-os.html">Om The Duke</a></li>
+          </ul>
+        </div>
       </div>
-    </div>
-  </nav>
-</header>
+    </nav>
+  </header>
 
-<main>
-  <section class="hero">
-    <img class="hero__media" src="/src/images/hero.webp" alt="" />
-    <div class="hero__overlay"></div>
+  <main>
+    <section class="hero">
+      <img class="hero__media" src="/src/images/hero.webp" alt="" />
+      <div class="hero__overlay"></div>
 
-    <div class="hero__content">
-      <h1 class="hero__title">
-        <!-- Mobil: det lodrette logo (skjult fra lg og op) -->
-        <img class="hero__wordmark d-lg-none" src="/src/images/the-duke-logo-vertical.svg" alt="The Duke" width="272" height="306" fetchpriority="high" />
+      <div class="hero__content">
+        <h1 class="hero__title">
+          <!-- Mobil: det lodrette logo (skjult fra lg og op) -->
+          <img class="hero__wordmark d-lg-none" src="/src/images/the-duke-logo-vertical.svg" alt="The Duke" width="272"
+            height="306" fetchpriority="high" />
 
-        <!-- Desktop: det oprindelige logo (skjult under lg) -->
-        <img class="hero__wordmark d-none d-lg-block" src="/src/images/the-duke-wordmark.svg" alt="The Duke" />
-      </h1>
-      <p class="hero__subtitle">The Duke Skanderborg</p>
-      <p class="hero__tagline">Café · Bar · Events</p>
-    </div>
-  </section>
+          <!-- Desktop: det oprindelige logo (skjult under lg) -->
+          <img class="hero__wordmark d-none d-lg-block" src="/src/images/the-duke-wordmark.svg" alt="The Duke" />
+        </h1>
+        <p class="hero__subtitle">The Duke Skanderborg</p>
+        <p class="hero__tagline">Café · Bar · Events</p>
+      </div>
+    </section>
 
-  <!-- DET HER ER INTRO SEKTIONEN-->
+    <!-- DET HER ER INTRO SEKTIONEN-->
 
-  <section class="intro">
-    <div class="container-fluid px-4 px-xl-5">
-      <p class="intro__eyebrow">The Duke · Café &amp; Pub · Adelgade, Skanderborg</p>
-      <h2 class="intro__title">Et sted at mødes. En stemning at blive i.</h2>
-    </div>
-
-    <div class="intro__feature">
-      <img class="intro__photo" src="/src/images/the-duke-1.webp" alt="Indretningen i The Duke med træpaneler og stribede tapeter" />
-      
-      <div class="intro__text">
-        <p>Er du interesseret i at booke lokaler til din næste fest hos The Duke? Få al den information du har brug for her!</p>
-        <a class="btn btn-duke" href="booking.html">Book bord</a>
+    <section class="intro">
+      <div class="container-fluid px-4 px-xl-5">
+        <p class="intro__eyebrow">The Duke · Café &amp; Pub · Adelgade, Skanderborg</p>
+        <h2 class="intro__title">Et sted at mødes. En stemning at blive i.</h2>
       </div>
 
-      <div class="intro__highlight">
+      <div class="intro__feature">
+        <img class="intro__photo" src="/src/images/the-duke-1.webp"
+          alt="Indretningen i The Duke med træpaneler og stribede tapeter" />
+
+        <div class="intro__text">
+          <p>Er du interesseret i at booke lokaler til din næste fest hos The Duke? Få al den information du har brug
+            for her!</p>
+          <a class="btn btn-duke" href="booking.html">Book bord</a>
+        </div>
+
+        <div class="intro__highlight">
+          <div class="info-box">
+            <p class="info-box__label">Oplev vores store udvalg</p>
+            <p class="info-box__title">+ 10 Draft beers</p>
+            <p class="info-box__note">+ 20 Flaske øl</p>
+          </div>
+        </div>
+
+        <div class="container-fluid px-4 px-xl-5 intro__welcome">
+          <h2 class="section-title">Velkommen til The Duke</h2>
+          <p>Midt på Adelgade åbner The Duke dørene til ægte britisk pubhygge, lige her i hjertet af Skanderborg. Her
+            handler det om godt selskab, gode øl og god stemning.</p>
+          <p>Sæt dig til rette med en kold Guinness, en klassisk gin & tonic eller en ny skænket ipa, mens musikken
+            spiller og snakken går. Uanset om du kommer for en rolig pint, en snak med venner eller en aften med liv og
+            glade dage, er der altid plads til dig hos The Duke.</p>
+          <p>Kom forbi, mærk stemningen.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- DET HER ER EVENTS SEKTIONEN-->
+
+    <section class="events">
+      <div class="container-fluid px-4 px-xl-5">
+        <h2 class="section-title">Kommende events</h2>
+      </div>
+
+      <ul class="events__list list-unstyled" data-events data-limit="6"></ul>
+
+      <div class="text-center">
+        <a class="btn btn-duke btn-duke--light" href="events.html">Se alle events</a>
+      </div>
+    </section>
+
+    <!-- DET HER ER "BAR" SEKTIONEN-->
+
+    <section class="bar">
+      <div class="bar__happy">
         <div class="info-box">
-          <p class="info-box__label">Oplev vores store udvalg</p>
-          <p class="info-box__title">+ 10 Draft beers</p>
-          <p class="info-box__note">+ 20 Flaske øl</p>
-        </div>
-      </div>  
-      
-      <div class="container-fluid px-4 px-xl-5 intro__welcome">
-        <h2 class="section-title">Velkommen til The Duke</h2>
-        <p>Midt på Adelgade åbner The Duke dørene til ægte britisk pubhygge, lige her i hjertet af Skanderborg. Her handler det om godt selskab, gode øl og god stemning.</p>
-        <p>Sæt dig til rette med en kold Guinness, en klassisk gin & tonic eller en ny skænket ipa, mens musikken spiller og snakken går. Uanset om du kommer for en rolig pint, en snak med venner eller en aften med liv og glade dage, er der altid plads til dig hos The Duke.</p>
-        <p>Kom forbi, mærk stemningen.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- DET HER ER EVENTS SEKTIONEN-->
-
-  <section class="events">
-    <div class="container-fluid px-4 px-xl-5">
-      <h2 class="section-title">Kommende events</h2>
-    </div>
-
-    <ul class="events__list list-unstyled" data-events data-limit="6"></ul>
-
-    <div class="text-center">
-      <a class="btn btn-duke btn-duke--light" href="events.html">Se alle events</a>
-    </div>
-  </section>
-
-  <!-- DET HER ER "BAR" SEKTIONEN-->
-
-  <section class="bar">
-    <div class="bar__happy">
-      <div class="info-box">
-        <p class="info-box__label">Gå ikke glip af</p>
-        <p class="info-box__title">Happy Hour</p>
-        <div class="info-box__footer">
-          <span>17.00 - 19.00</span>
-          <span class="info-box__line" aria-hidden="true"></span>
-          <span>Tirsdag - Lørdag</span>
+          <p class="info-box__label">Gå ikke glip af</p>
+          <p class="info-box__title">Happy Hour</p>
+          <div class="info-box__footer">
+            <span>17.00 - 19.00</span>
+            <span class="info-box__line" aria-hidden="true"></span>
+            <span>Tirsdag - Lørdag</span>
+          </div>
         </div>
       </div>
-    </div>
 
-    <div class="bar__discover">
-      <p class="bar__label">Gå på opdagelse i vores barkort</p>
-      <p>Gå på opdagelse i vores barkort og madmuligheder. Uanset om du er til en kold øl, en klassisk cocktail eller noget helt tredje, har vi noget til dig. Og er du sulten, kan du fx få klassisk smørrebrød til drikkevarerne. Tag et kig på vores barkort og menukort, og find din næste favorit.</p>
-    </div>
+      <div class="bar__discover">
+        <p class="bar__label">Gå på opdagelse i vores barkort</p>
+        <p>Gå på opdagelse i vores barkort og madmuligheder. Uanset om du er til en kold øl, en klassisk cocktail eller
+          noget helt tredje, har vi noget til dig. Og er du sulten, kan du fx få klassisk smørrebrød til drikkevarerne.
+          Tag et kig på vores barkort og menukort, og find din næste favorit.</p>
+      </div>
 
       <img class="bar__photo" src="/src/images/bar.webp" alt="Baren i The Duke med haner og glas over disken" />
-  </section>
+    </section>
 
     <!-- DET HER ER MENU LINKS SEKTIONEN-->
 
-  <section class="menu-links">
-    <div class="container-fluid px-4 px-xl-5">
-      <div class="tapet menu-links__band">
-        <h2 class="section-title tapet-text">Drinks & Mad</h2>
+    <section class="menu-links">
+      <div class="container-fluid px-4 px-xl-5">
+        <div class="tapet menu-links__band">
+          <h2 class="section-title tapet-text">Drinks & Mad</h2>
 
-        <div class="row g-4">
-          <div class="col-md-6">
-            <a class="tile" href="barkort.html">
-              <img class="tile-icon" src="/src/images/icon-cocktail.svg" alt="" />
-              <h3 class="tile__title">Barkort</h3>
-              <p class="tile_text">Se vores udvalg af drikkevarer</p>
-            </a>
-          </div>
+          <div class="row g-4">
+            <div class="col-md-6">
+              <a class="tile" href="barkort.html">
+                <img class="tile-icon" src="/src/images/icon-cocktail.svg" alt="" />
+                <h3 class="tile__title">Barkort</h3>
+                <p class="tile_text">Se vores udvalg af drikkevarer</p>
+              </a>
+            </div>
 
-          <div class="col-md-6">
-            <a class="tile" href="mad.html">
-              <img class="tile__icon" src="/src/images/icon-bestik.svg" alt="" />
-              <h3 class="tile__title">Mad</h3>
-              <p class="tile__text">Se vores mad oversigt</p>
-            </a>
+            <div class="col-md-6">
+              <a class="tile" href="mad.html">
+                <img class="tile__icon" src="/src/images/icon-bestik.svg" alt="" />
+                <h3 class="tile__title">Mad</h3>
+                <p class="tile__text">Se vores mad oversigt</p>
+              </a>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- DETTET ER FADOEL SEKTIONEN -->
+    <!-- DETTET ER FADOEL SEKTIONEN -->
 
-<section class="taps">
-  <div class="container-fluid px-4 px-xl-5">
-    <h2 class="section-title">Udvalgte haner</h2>
-  </div>
+    <section class="taps">
+      <div class="container-fluid px-4 px-xl-5">
+        <h2 class="section-title">Udvalgte haner</h2>
+      </div>
 
-  <div class="taps__viewport">
-    <ul class="taps__list list-unstyled" data-taps></ul>
-  </div>
-</section>
+      <div class="taps__viewport">
+        <ul class="taps__list list-unstyled" data-taps></ul>
+      </div>
+    </section>
 
 
-  <!-- DET HER ER GALLERI SEKTIONEN -->
+    <!-- DET HER ER GALLERI SEKTIONEN -->
 
-  <section class="gallery-slider">
-    <div class="container-fluid px-4 px-xl-5">
-      <h2 class="section-title gallery-slider__title">Galleri</h2>
-    </div>
+    <section class="gallery-slider">
+      <div class="container-fluid px-4 px-xl-5">
+        <h2 class="section-title gallery-slider__title">Galleri</h2>
+      </div>
 
-    <div class="gallery-slider__viewport">
-      <ul class="gallery-slider__list list-unstyled" data-gallery="slider" data-limit="6"></ul>
-    </div>
-  </section>
+      <div class="gallery-slider__viewport">
+        <ul class="gallery-slider__list list-unstyled" data-gallery="slider" data-limit="6"></ul>
+      </div>
+    </section>
 
-   <!-- DET HER ER OM OS SEKTIONEN-->
+    <!-- DET HER ER OM OS SEKTIONEN-->
 
-  <section class="about-teaser">
-    <div class="container-fluid px-4 px-xl-5">
-      <div class="about-teaser__panel">
+    <section class="about-teaser">
+      <div class="container-fluid px-4 px-xl-5">
+        <div class="about-teaser__panel">
 
-        <div class="about-teaser__photo">
-          <img src="/src/images/facade.webp" alt="The Duke om aftenen med oplyste vinduer" />
-        </div>
+          <div class="about-teaser__photo">
+            <img src="/src/images/facade.webp" alt="The Duke om aftenen med oplyste vinduer" />
+          </div>
 
           <div class="about-teaser__text">
-            <p>The Duke er stedet, hvor gode oplevelser og hyggelige stunder mødes. Med en afslappet atmosfære, gode drinks, kolde øl og plads til alle skaber vi rammerne for alt fra en spontan aften med vennerne til hyggelige stunder i godt selskab.</p>
-            <p>Uanset om du kommer forbi til en enkelt drink, en aften med vennerne eller bare for at nyde stemningen, glæder vi os til at byde dig velkommen.</p>
+            <p>The Duke er stedet, hvor gode oplevelser og hyggelige stunder mødes. Med en afslappet atmosfære, gode
+              drinks, kolde øl og plads til alle skaber vi rammerne for alt fra en spontan aften med vennerne til
+              hyggelige stunder i godt selskab.</p>
+            <p>Uanset om du kommer forbi til en enkelt drink, en aften med vennerne eller bare for at nyde stemningen,
+              glæder vi os til at byde dig velkommen.</p>
             <a class="btn btn-duke btn-duke--light" href="om-os.html">Læs mere om os</a>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+      </div>
+    </section>
 
-<!-- DET HER ER RABAT SEKTIONEN -->
+    <!-- DET HER ER RABAT SEKTIONEN -->
 
-  <section class="discounts">
-  <div class="container-fluid px-4 px-xl-5">
-    <p class="discounts__eyebrow">Ældre Sagen og studierabat</p>
-    <h2 class="section-title discounts__title">Hos The Duke kan du bruge forskellige rabatter</h2>
+    <section class="discounts">
+      <div class="container-fluid px-4 px-xl-5">
+        <p class="discounts__eyebrow">Ældre Sagen og studierabat</p>
+        <h2 class="section-title discounts__title">Hos The Duke kan du bruge forskellige rabatter</h2>
 
-      <div class="discounts__grid">
+        <div class="discounts__grid">
 
-        <!-- Studierabat: boks -->
-        <div class="info-box info-box--chokolade">
-          <p class="info-box__label">20% på fadøl og sjusser</p>
-          <p class="info-box__title">Studie rabat</p>
-          <div class="info-box__footer">
-            <span>Åben - 23.00</span>
-            <span class="info-box__line" aria-hidden="true"></span>
-            <span>Torsdag - Lørdag</span>
+          <!-- Studierabat: boks -->
+          <div class="info-box info-box--chokolade">
+            <p class="info-box__label">20% på fadøl og sjusser</p>
+            <p class="info-box__title">Studie rabat</p>
+            <div class="info-box__footer">
+              <span>Åben - 23.00</span>
+              <span class="info-box__line" aria-hidden="true"></span>
+              <span>Torsdag - Lørdag</span>
+            </div>
           </div>
-        </div>
 
-        <!-- Studierabat: tekst -->
-        <div class="discounts__text">
-          <p>Er du studerende? Så er der en ekstra god grund til at kigge forbi hos The Duke!</p>
-          <p>Hver torsdag, fredag og lørdag får du 20% studierabat på vores fadøl og sjusser indtil klokken 23:00.</p>
-          <p>Husk dit studiekort, det skal vises i baren.</p>
-        </div>
-
-        <!-- Ældre Sagen: boks -->
-        <div class="info-box info-box--vinroed discounts__box--right">
-          <p class="info-box__label">20% rabat</p>
-          <p class="info-box__title">Ældre Sagen</p>
-          <div class="info-box__footer">
-            <span>Hele dagen</span>
-            <span class="info-box__line" aria-hidden="true"></span>
-            <span>Tirsdag - Torsdag</span>
+          <!-- Studierabat: tekst -->
+          <div class="discounts__text">
+            <p>Er du studerende? Så er der en ekstra god grund til at kigge forbi hos The Duke!</p>
+            <p>Hver torsdag, fredag og lørdag får du 20% studierabat på vores fadøl og sjusser indtil klokken 23:00.</p>
+            <p>Husk dit studiekort, det skal vises i baren.</p>
           </div>
-          <div class="info-box__footer">
-            <span>Åben - 18.00</span>
-            <span class="info-box__line" aria-hidden="true"></span>
-            <span>Fredag - Lørdag</span>
+
+          <!-- Ældre Sagen: boks -->
+          <div class="info-box info-box--vinroed discounts__box--right">
+            <p class="info-box__label">20% rabat</p>
+            <p class="info-box__title">Ældre Sagen</p>
+            <div class="info-box__footer">
+              <span>Hele dagen</span>
+              <span class="info-box__line" aria-hidden="true"></span>
+              <span>Tirsdag - Torsdag</span>
+            </div>
+            <div class="info-box__footer">
+              <span>Åben - 18.00</span>
+              <span class="info-box__line" aria-hidden="true"></span>
+              <span>Fredag - Lørdag</span>
+            </div>
           </div>
+
+          <!-- Ældre Sagen: tekst -->
+          <div class="discounts__text discounts__text--left">
+            <p>Nu kan du også spare 20% med Ældre Sagen i weekenden!</p>
+            <p>Rabatten gælder hele dagen tirsdag, onsdag og torsdag. Og fredag og lørdag gælder den desuden frem til
+              klokken 18:00!</p>
+            <p>Rabatten er personlig og kan ikke deles.<br />Gælder ikke smørrebrød ad libitum.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container-fluid px-4 px-xl-5">
+      <div class="row gy-5">
+
+        <div class="col-lg-4">
+          <h2 class="site-footer__title">Kontakt</h2>
+          <p>
+            Email: <a href="mailto:kontakt@duke8660.dk">kontakt@duke8660.dk</a><br />
+            Mobil: <a href="tel:+4569170818">+45 69 17 08 18</a>
+          </p>
+
+          <h2 class="site-footer__title mt-5">SoMe</h2>
+          <ul class="site-footer__social list-unstyled d-flex gap-3">
+            <li>
+              <a class="site-footer__social-link" href="https://www.instagram.com/theduke8660/" target="_blank"
+                rel="noopener noreferrer" aria-label="The Duke på Instagram">
+                <svg viewBox="0 0 40 40" width="40" height="40" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" clip-rule="evenodd"
+                    d="M0 17.7778C0 9.39778 -2.6491e-07 5.20667 2.60444 2.60444C5.20889 0.00222206 9.39778 0 17.7778 0H22.2222C30.6022 0 34.7933 -2.6491e-07 37.3956 2.60444C39.9978 5.20889 40 9.39778 40 17.7778V22.2222C40 30.6022 40 34.7933 37.3956 37.3956C34.7911 39.9978 30.6022 40 22.2222 40H17.7778C9.39778 40 5.20667 40 2.60444 37.3956C0.00222206 34.7911 0 30.6022 0 22.2222V17.7778ZM33.3333 10C33.3333 10.8841 32.9821 11.7319 32.357 12.357C31.7319 12.9821 30.8841 13.3333 30 13.3333C29.1159 13.3333 28.2681 12.9821 27.643 12.357C27.0179 11.7319 26.6667 10.8841 26.6667 10C26.6667 9.11595 27.0179 8.2681 27.643 7.64298C28.2681 7.01786 29.1159 6.66667 30 6.66667C30.8841 6.66667 31.7319 7.01786 32.357 7.64298C32.9821 8.2681 33.3333 9.11595 33.3333 10ZM24.4444 22.2222C24.4444 23.401 23.9762 24.5314 23.1427 25.3649C22.3092 26.1984 21.1787 26.6667 20 26.6667C18.8213 26.6667 17.6908 26.1984 16.8573 25.3649C16.0238 24.5314 15.5556 23.401 15.5556 22.2222C15.5556 21.0435 16.0238 19.913 16.8573 19.0795C17.6908 18.246 18.8213 17.7778 20 17.7778C21.1787 17.7778 22.3092 18.246 23.1427 19.0795C23.9762 19.913 24.4444 21.0435 24.4444 22.2222ZM28.8889 22.2222C28.8889 24.5797 27.9524 26.8406 26.2854 28.5076C24.6184 30.1746 22.3575 31.1111 20 31.1111C17.6425 31.1111 15.3816 30.1746 13.7146 28.5076C12.0476 26.8406 11.1111 24.5797 11.1111 22.2222C11.1111 19.8647 12.0476 17.6038 13.7146 15.9368C15.3816 14.2698 17.6425 13.3333 20 13.3333C22.3575 13.3333 24.6184 14.2698 26.2854 15.9368C27.9524 17.6038 28.8889 19.8647 28.8889 22.2222Z" />
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a class="site-footer__social-link" href="https://www.facebook.com/profile.php?id=61581982552023"
+                target="_blank" rel="noopener noreferrer" aria-label="The Duke på Facebook">
+                <svg viewBox="0 0 40 40" width="40" height="40" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" clip-rule="evenodd"
+                    d="M0 20.1117C0 30.0567 7.22167 38.3233 16.6667 40V25.555H11.6667V20H16.6667V15.555C16.6667 10.555 19.8883 7.77833 24.445 7.77833C25.8883 7.77833 27.445 8 28.8883 8.22167V13.3333H26.3333C23.8883 13.3333 23.3333 14.555 23.3333 16.1117V20H28.6667L27.7783 25.555H23.3333V40C32.7783 38.3233 40 30.0567 40 20.1117C40 9.05 31 0 20 0C9 0 0 9.05 0 20.1117Z" />
+                </svg>
+              </a>
+            </li>
+          </ul>
         </div>
 
-        <!-- Ældre Sagen: tekst -->
-        <div class="discounts__text discounts__text--left">
-          <p>Nu kan du også spare 20% med Ældre Sagen i weekenden!</p>
-          <p>Rabatten gælder hele dagen tirsdag, onsdag og torsdag. Og fredag og lørdag gælder den desuden frem til klokken 18:00!</p>
-          <p>Rabatten er personlig og kan ikke deles.<br />Gælder ikke smørrebrød ad libitum.</p>
+        <div class="col-lg-4">
+          <h2 class="site-footer__title">Find os</h2>
+          <address>
+            Adelgade 109<br />
+            8660 Skanderborg
+          </address>
+          <iframe class="site-footer__map" title="Kort over The Duke, Adelgade 109, Skanderborg"
+            src="https://www.google.com/maps?q=Adelgade+109,+8660+Skanderborg&output=embed" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+
+        <div class="col-lg-4" id="abningstider">
+          <h2 class="site-footer__title">Åbningstider</h2>
+          <ul class="list-unstyled">
+            <li>Mandag: Lukket*</li>
+            <li>Tirsdag: 13.00-22.00</li>
+            <li>Onsdag: 13.00-22.00</li>
+            <li>Torsdag: 12.00-24.00</li>
+            <li>Fredag: 12.00-02.00</li>
+            <li>Lørdag: 12.00-02.00</li>
+            <li>Søndag: Lukket*</li>
+          </ul>
+          <p>*Åbent ved særlige sportsbegivenheder</p>
         </div>
 
       </div>
     </div>
-  </section>
+  </footer>
 
-</main>
+  <script type="module" src="/src/js/main.js"></script>
+</body>
 
-<footer class="site-footer">
-  <div class="container-fluid px-4 px-xl-5">
-    <div class="row gy-5">
-
-      <div class="col-lg-4">
-        <h2 class="site-footer__title">Kontakt</h2>
-        <p>
-          Email: <a href="mailto:kontakt@duke8660.dk">kontakt@duke8660.dk</a><br />
-          Mobil: <a href="tel:+4569170818">+45 69 17 08 18</a>
-        </p>
-
-        <h2 class="site-footer__title mt-5">SoMe</h2>
-        <ul class="site-footer__social list-unstyled d-flex gap-3">
-          <li>
-            <a href="https://www.instagram.com/" aria-label="The Duke på Instagram">
-              <img src="/src/images/ig.svg" alt="Instagram" width="40" height="40" />
-            </a>
-          </li>
-          <li>
-            <a href="https://www.facebook.com/" aria-label="The Duke på Facebook">
-              <img src="/src/images/fb.svg" alt="Facebook" width="40" height="40" />
-            </a>
-          </li>
-        </ul>
-      </div>
-
-      <div class="col-lg-4">
-        <h2 class="site-footer__title">Find os</h2>
-        <address>
-          Adelgade 109<br />
-          8660 Skanderborg
-        </address>
-        <iframe
-          class="site-footer__map"
-          title="Kort over The Duke, Adelgade 109, Skanderborg"
-          src="https://www.google.com/maps?q=Adelgade+109,+8660+Skanderborg&output=embed"
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"
-          allowfullscreen
-        ></iframe>
-      </div>
-
-      <div class="col-lg-4" id="abningstider">
-        <h2 class="site-footer__title">Åbningstider</h2>
-        <ul class="list-unstyled">
-          <li>Mandag: Lukket*</li>
-          <li>Tirsdag: 13.00-22.00</li>
-          <li>Onsdag: 13.00-22.00</li>
-          <li>Torsdag: 12.00-24.00</li>
-          <li>Fredag: 12.00-02.00</li>
-          <li>Lørdag: 12.00-02.00</li>
-          <li>Søndag: Lukket*</li>
-        </ul>
-        <p>*Åbent ved særlige sportsbegivenheder</p>
-      </div>
-
-    </div>
-  </div>
-</footer>
-
-    <script type="module" src="/src/js/main.js"></script>
-  </body>
 </html>

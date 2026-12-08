@@ -1,161 +1,179 @@
 <!DOCTYPE html>
 <html lang="da">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Om The Duke - Find ud af mere om vores bar og vores historie" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>Om The Duke</title>
-  </head>
-  <body>
-    <header class="site-header">
-  <nav class="navbar navbar-expand-lg bg-primary" data-bs-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Om The Duke - Find ud af mere om vores bar og vores historie" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <title>Om The Duke</title>
+</head>
+
+<body>
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg bg-primary" data-bs-theme="dark">
+      <div class="container-fluid px-4 px-xl-5">
+        <a class="navbar-brand" href="index.html">
+          <img src="/src/images/the-duke-logo.svg" alt="The Duke - gå til forsiden" width="105" height="125" />
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+          aria-controls="mainNav" aria-expanded="false" aria-label="Åbn menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" aria-current="page" href="events.html">Events</a></li>
+            <li class="nav-item"><a class="nav-link nav-link--cta" href="booking.html">Book bord</a></li>
+            <li class="nav-item"><a class="nav-link" href="barkort.html">Bar kort</a></li>
+            <li class="nav-item"><a class="nav-link" href="mad.html">Mad</a></li>
+            <li class="nav-item"><a class="nav-link" href="#abningstider">Åbningstider</a></li>
+            <li class="nav-item"><a class="nav-link active" href="om-os.html">Om The Duke</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro intro--page">
+      <div class="container-fluid px-4 px-xl-5">
+        <p class="intro__eyebrow">En bar med hygge i fokus</p>
+        <h1 class="intro__title">Velkommen til The Duke i Skanderborg</h1>
+      </div>
+
+      <div class="intro__feature">
+        <img class="intro__photo" src="/src/images/om-the-duke-1.webp" alt="Bartender skænker øl" />
+
+        <div class="intro__text">
+          <p>The Duke er et sted, hvor gode oplevelser, hyggelige stunder og godt selskab går hånd i hånd. Her er der
+            plads til både en spontan drink, en aften med vennerne eller en hyggelig stund i godt selskab. Vi ønsker at
+            skabe en atmosfære, hvor alle føler sig velkomne, og hvor der er plads til at nyde øjeblikket.</p>
+        </div>
+
+        <div class="intro__highlight">
+          <p>Har du fået lyst til at opleve The Duke på egen hånd? Så tag vennerne, familien eller kollegerne med til en
+            hyggelig stund i vores bar. Du kan nemt reservere et bord her på hjemmesiden, så vi står klar til at byde
+            dig velkommen.</p>
+          <a class="btn btn-duke btn-duke--light" href="book-bord.html">Book bord</a>
+        </div>
+
+        <div class="container-fluid px-4 px-xl-5 intro__welcome">
+          <h2 class="section-title">En stemning, der skal opleves</h2>
+          <p>Hos The Duke handler det ikke kun om, hvad der er i glasset, men også om stemningen omkring det. Vi ønsker
+            at skabe de hyggelige rammer for gode samtaler, grin og oplevelser – uanset om du kommer forbi til en enkelt
+            drink eller bliver hængende hele aftenen.</p>
+          <p>Uanset om du er stamgæst eller besøger os for første gang, ønsker vi at give dig en god oplevelse. The Duke
+            er et samlingspunkt for mennesker, der sætter pris på godt selskab, hyggelige omgivelser og en afslappet
+            atmosfære.</p>
+          <p>Har du endnu ikke besøgt os? Så kig forbi The Duke i Skanderborg, og oplev stemningen selv. Vi glæder os
+            til at byde dig velkommen!</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="bar">
+      <div class="bar__happy">
+        <div class="info-box">
+          <p class="info-box__label">Oplev vores store udvalg</p>
+          <p class="info-box__title">+ 10 Draft beers</p>
+          <p class="info-box__note">+ 20 Flaske øl</p>
+        </div>
+      </div>
+
+      <div class="bar__discover">
+        <p class="bar__label">Mere end bare en bar</p>
+        <h2 class="section-title">Et kig indenfor hos The Duke</h2>
+      </div>
+
+      <img class="bar__photo" src="/src/images/om-the-duke-2.webp" alt="Close up af bartender der skænker øl" />
+    </section>
+
+    <section class="about-text">
+      <div class="container-fluid px-4 px-xl-5">
+        <p>Er du nysgerrig på, hvordan der ser ud hos The Duke, og hvilken stemning der venter dig? Gå på opdagelse i
+          vores billedgalleri, og få et indblik i barens hyggelige omgivelser, indretning og de mange gode stunder, der
+          finder sted her.</p>
+        <p>Billederne giver dig en lille forsmag på atmosfæren og oplevelserne, du kan se frem til, når du besøger os.
+          Uanset om du allerede kender The Duke eller endnu har dit første besøg til gode, håber vi, at billederne giver
+          dig lyst til at kigge forbi.</p>
+      </div>
+    </section>
+
+    <section class="gallery-page pb-5">
+      <div class="container-fluid px-4 px-xl-5">
+        <h2 class="section-title gallery-grid__title">Galleri</h2>
+        <!-- JS fylder billederne ind. Uden data-limit vises alle billeder -->
+        <div class="row g-3 g-lg-4" data-gallery="grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
     <div class="container-fluid px-4 px-xl-5">
-      <a class="navbar-brand" href="index.html">
-        <img src="/src/images/the-duke-logo.svg" alt="The Duke - gå til forsiden" width="105" height="125" />
-      </a>
+      <div class="row gy-5">
 
-      <button class="navbar-toggler" type="button"
-              data-bs-toggle="collapse" data-bs-target="#mainNav"
-              aria-controls="mainNav" aria-expanded="false" aria-label="Åbn menu">
-        <span class="navbar-toggler-icon"></span>
-      </button>
+        <div class="col-lg-4">
+          <h2 class="site-footer__title">Kontakt</h2>
+          <p>
+            Email: <a href="mailto:kontakt@duke8660.dk">kontakt@duke8660.dk</a><br />
+            Mobil: <a href="tel:+4569170818">+45 69 17 08 18</a>
+          </p>
 
-      <div class="collapse navbar-collapse" id="mainNav">
-        <ul class="navbar-nav ms-auto">
-          <li class="nav-item"><a class="nav-link" aria-current="page" href="events.html">Events</a></li>
-          <li class="nav-item"><a class="nav-link nav-link--cta" href="booking.html">Book bord</a></li>
-          <li class="nav-item"><a class="nav-link" href="barkort.html">Bar kort</a></li>
-          <li class="nav-item"><a class="nav-link" href="mad.html">Mad</a></li>
-          <li class="nav-item"><a class="nav-link" href="#abningstider">Åbningstider</a></li>
-          <li class="nav-item"><a class="nav-link active" href="om-os.html">Om The Duke</a></li>
-        </ul>
+          <h2 class="site-footer__title mt-5">SoMe</h2>
+          <ul class="site-footer__social list-unstyled d-flex gap-3">
+            <li>
+              <a class="site-footer__social-link" href="https://www.instagram.com/theduke8660/" target="_blank"
+                rel="noopener noreferrer" aria-label="The Duke på Instagram">
+                <svg viewBox="0 0 40 40" width="40" height="40" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" clip-rule="evenodd"
+                    d="M0 17.7778C0 9.39778 -2.6491e-07 5.20667 2.60444 2.60444C5.20889 0.00222206 9.39778 0 17.7778 0H22.2222C30.6022 0 34.7933 -2.6491e-07 37.3956 2.60444C39.9978 5.20889 40 9.39778 40 17.7778V22.2222C40 30.6022 40 34.7933 37.3956 37.3956C34.7911 39.9978 30.6022 40 22.2222 40H17.7778C9.39778 40 5.20667 40 2.60444 37.3956C0.00222206 34.7911 0 30.6022 0 22.2222V17.7778ZM33.3333 10C33.3333 10.8841 32.9821 11.7319 32.357 12.357C31.7319 12.9821 30.8841 13.3333 30 13.3333C29.1159 13.3333 28.2681 12.9821 27.643 12.357C27.0179 11.7319 26.6667 10.8841 26.6667 10C26.6667 9.11595 27.0179 8.2681 27.643 7.64298C28.2681 7.01786 29.1159 6.66667 30 6.66667C30.8841 6.66667 31.7319 7.01786 32.357 7.64298C32.9821 8.2681 33.3333 9.11595 33.3333 10ZM24.4444 22.2222C24.4444 23.401 23.9762 24.5314 23.1427 25.3649C22.3092 26.1984 21.1787 26.6667 20 26.6667C18.8213 26.6667 17.6908 26.1984 16.8573 25.3649C16.0238 24.5314 15.5556 23.401 15.5556 22.2222C15.5556 21.0435 16.0238 19.913 16.8573 19.0795C17.6908 18.246 18.8213 17.7778 20 17.7778C21.1787 17.7778 22.3092 18.246 23.1427 19.0795C23.9762 19.913 24.4444 21.0435 24.4444 22.2222ZM28.8889 22.2222C28.8889 24.5797 27.9524 26.8406 26.2854 28.5076C24.6184 30.1746 22.3575 31.1111 20 31.1111C17.6425 31.1111 15.3816 30.1746 13.7146 28.5076C12.0476 26.8406 11.1111 24.5797 11.1111 22.2222C11.1111 19.8647 12.0476 17.6038 13.7146 15.9368C15.3816 14.2698 17.6425 13.3333 20 13.3333C22.3575 13.3333 24.6184 14.2698 26.2854 15.9368C27.9524 17.6038 28.8889 19.8647 28.8889 22.2222Z" />
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a class="site-footer__social-link" href="https://www.facebook.com/profile.php?id=61581982552023"
+                target="_blank" rel="noopener noreferrer" aria-label="The Duke på Facebook">
+                <svg viewBox="0 0 40 40" width="40" height="40" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" clip-rule="evenodd"
+                    d="M0 20.1117C0 30.0567 7.22167 38.3233 16.6667 40V25.555H11.6667V20H16.6667V15.555C16.6667 10.555 19.8883 7.77833 24.445 7.77833C25.8883 7.77833 27.445 8 28.8883 8.22167V13.3333H26.3333C23.8883 13.3333 23.3333 14.555 23.3333 16.1117V20H28.6667L27.7783 25.555H23.3333V40C32.7783 38.3233 40 30.0567 40 20.1117C40 9.05 31 0 20 0C9 0 0 9.05 0 20.1117Z" />
+                </svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="col-lg-4">
+          <h2 class="site-footer__title">Find os</h2>
+          <address>
+            Adelgade 109<br />
+            8660 Skanderborg
+          </address>
+          <iframe class="site-footer__map" title="Kort over The Duke, Adelgade 109, Skanderborg"
+            src="https://www.google.com/maps?q=Adelgade+109,+8660+Skanderborg&output=embed" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+
+        <div class="col-lg-4" id="abningstider">
+          <h2 class="site-footer__title">Åbningstider</h2>
+          <ul class="list-unstyled">
+            <li>Mandag: Lukket*</li>
+            <li>Tirsdag: 13.00-22.00</li>
+            <li>Onsdag: 13.00-22.00</li>
+            <li>Torsdag: 12.00-24.00</li>
+            <li>Fredag: 12.00-02.00</li>
+            <li>Lørdag: 12.00-02.00</li>
+            <li>Søndag: Lukket*</li>
+          </ul>
+          <p>*Åbent ved særlige sportsbegivenheder</p>
+        </div>
+
       </div>
     </div>
-  </nav>
-</header>
+  </footer>
 
-<main>
-  <section class="intro intro--page">
-    <div class="container-fluid px-4 px-xl-5">
-      <p class="intro__eyebrow">En bar med hygge i fokus</p>
-      <h1 class="intro__title">Velkommen til The Duke i Skanderborg</h1>
-    </div>
+  <script type="module" src="/src/js/main.js"></script>
+</body>
 
-    <div class="intro__feature">
-      <img class="intro__photo" src="/src/images/om-the-duke-1.webp" alt="Bartender skænker øl" />
-
-      <div class="intro__text">
-        <p>The Duke er et sted, hvor gode oplevelser, hyggelige stunder og godt selskab går hånd i hånd. Her er der plads til både en spontan drink, en aften med vennerne eller en hyggelig stund i godt selskab. Vi ønsker at skabe en atmosfære, hvor alle føler sig velkomne, og hvor der er plads til at nyde øjeblikket.</p>
-      </div>
-
-      <div class="intro__highlight">
-        <p>Har du fået lyst til at opleve The Duke på egen hånd? Så tag vennerne, familien eller kollegerne med til en hyggelig stund i vores bar. Du kan nemt reservere et bord her på hjemmesiden, så vi står klar til at byde dig velkommen.</p>
-        <a class="btn btn-duke btn-duke--light" href="book-bord.html">Book bord</a>
-      </div>
-
-      <div class="container-fluid px-4 px-xl-5 intro__welcome">
-        <h2 class="section-title">En stemning, der skal opleves</h2>
-        <p>Hos The Duke handler det ikke kun om, hvad der er i glasset, men også om stemningen omkring det. Vi ønsker at skabe de hyggelige rammer for gode samtaler, grin og oplevelser – uanset om du kommer forbi til en enkelt drink eller bliver hængende hele aftenen.</p>
-        <p>Uanset om du er stamgæst eller besøger os for første gang, ønsker vi at give dig en god oplevelse. The Duke er et samlingspunkt for mennesker, der sætter pris på godt selskab, hyggelige omgivelser og en afslappet atmosfære.</p>
-        <p>Har du endnu ikke besøgt os? Så kig forbi The Duke i Skanderborg, og oplev stemningen selv. Vi glæder os til at byde dig velkommen!</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="bar">
-    <div class="bar__happy">
-      <div class="info-box">
-        <p class="info-box__label">Oplev vores store udvalg</p>
-        <p class="info-box__title">+ 10 Draft beers</p>
-        <p class="info-box__note">+ 20 Flaske øl</p>
-      </div>
-    </div>
-
-    <div class="bar__discover">
-      <p class="bar__label">Mere end bare en bar</p>
-      <h2 class="section-title">Et kig indenfor hos The Duke</h2>
-    </div>
-
-    <img class="bar__photo" src="/src/images/om-the-duke-2.webp" alt="Close up af bartender der skænker øl" />
-  </section>
-
-  <section class="about-text">
-    <div class="container-fluid px-4 px-xl-5">
-      <p>Er du nysgerrig på, hvordan der ser ud hos The Duke, og hvilken stemning der venter dig? Gå på opdagelse i vores billedgalleri, og få et indblik i barens hyggelige omgivelser, indretning og de mange gode stunder, der finder sted her.</p>
-      <p>Billederne giver dig en lille forsmag på atmosfæren og oplevelserne, du kan se frem til, når du besøger os. Uanset om du allerede kender The Duke eller endnu har dit første besøg til gode, håber vi, at billederne giver dig lyst til at kigge forbi.</p>
-    </div>
-  </section>
-
-  <section class="gallery-page pb-5">
-  <div class="container-fluid px-4 px-xl-5">
-    <h2 class="section-title gallery-grid__title">Galleri</h2>
-    <!-- JS fylder billederne ind. Uden data-limit vises alle billeder -->
-    <div class="row g-3 g-lg-4" data-gallery="grid"></div>
-  </div>
-</section>
-</main>
-
-<footer class="site-footer">
-  <div class="container-fluid px-4 px-xl-5">
-    <div class="row gy-5">
-
-      <div class="col-lg-4">
-        <h2 class="site-footer__title">Kontakt</h2>
-        <p>
-          Email: <a href="mailto:kontakt@duke8660.dk">kontakt@duke8660.dk</a><br />
-          Mobil: <a href="tel:+4569170818">+45 69 17 08 18</a>
-        </p>
-
-        <h2 class="site-footer__title mt-5">SoMe</h2>
-        <ul class="site-footer__social list-unstyled d-flex gap-3">
-          <li>
-            <a href="https://www.instagram.com/" aria-label="The Duke på Instagram">
-              <img src="/src/images/ig.svg" alt="Instagram" width="40" height="40" />
-            </a>
-          </li>
-          <li>
-            <a href="https://www.facebook.com/" aria-label="The Duke på Facebook">
-              <img src="/src/images/fb.svg" alt="Facebook" width="40" height="40" />
-            </a>
-          </li>
-        </ul>
-      </div>
-
-      <div class="col-lg-4">
-        <h2 class="site-footer__title">Find os</h2>
-        <address>
-          Adelgade 109<br />
-          8660 Skanderborg
-        </address>
-        <iframe
-          class="site-footer__map"
-          title="Kort over The Duke, Adelgade 109, Skanderborg"
-          src="https://www.google.com/maps?q=Adelgade+109,+8660+Skanderborg&output=embed"
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"
-          allowfullscreen
-        ></iframe>
-      </div>
-
-      <div class="col-lg-4" id="abningstider">
-        <h2 class="site-footer__title">Åbningstider</h2>
-        <ul class="list-unstyled">
-          <li>Mandag: Lukket*</li>
-          <li>Tirsdag: 13.00-22.00</li>
-          <li>Onsdag: 13.00-22.00</li>
-          <li>Torsdag: 12.00-24.00</li>
-          <li>Fredag: 12.00-02.00</li>
-          <li>Lørdag: 12.00-02.00</li>
-          <li>Søndag: Lukket*</li>
-        </ul>
-        <p>*Åbent ved særlige sportsbegivenheder</p>
-      </div>
-
-    </div>
-  </div>
-</footer>
-
-    <script type="module" src="/src/js/main.js"></script>
-  </body>
 </html>

@@ -1,3 +1,6 @@
+// Bredden på hver prissøjle i menuen. Overskrift og priser skal have samme bredde
+$price-column: 4.5rem;
+
 .barkort-page {
   background-color: $tapet-groen;
   color: $skum;
@@ -65,17 +68,19 @@
     margin-bottom: 3rem;
   }
 
-  .accordion-button {
+    .accordion-button {
     border-bottom: 1px solid $skum;
     font-family: $headings-font-family;
     font-size: clamp(1.75rem, 4vw, 2.5rem);
     font-weight: $font-weight-light;
     text-transform: uppercase;
 
-        &:focus {
-      outline: none;
-      box-shadow: none;
+    // Synlig markering, når man bruger tastatur (ikke ved musetryk)
+    &:focus-visible {
+      outline: 2px solid $guld;
+      outline-offset: 4px;
     }
+
     @include accordion-chevron;
   }
 }
@@ -105,7 +110,7 @@
   }
 
   &__size {
-    min-width: 4.5rem;
+    min-width: $price-column;
     text-align: right;
     font-size: 0.875rem;
 
@@ -146,7 +151,7 @@
   }
 
   &__price {
-    min-width: 4.5rem;
+    min-width: $price-column;
     text-align: right;
     white-space: nowrap;
   }

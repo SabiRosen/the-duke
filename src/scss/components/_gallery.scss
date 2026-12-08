@@ -6,6 +6,7 @@
     margin-bottom: 2rem;
   }
 
+  // Baggrunden er halvt creme og halvt grøn, så billederne "sidder" på kanten
   &__viewport {
     background: linear-gradient($creme 50%, $groen 50%);
   }
@@ -14,25 +15,29 @@
     display: flex;
     gap: 1.5rem;
     margin: 0;
-    padding: 0 1.5rem 1.5rem;
+    padding: 0 $side-indent 1.5rem;
+    list-style: none;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
-    scroll-padding-inline: 1.5rem;
-    
+    scroll-padding-inline: $side-indent;
+
     // Mobil: skjul scrollbaren (man kan stadig swipe)
-    scrollbar-width: none;
+    @include media-breakpoint-down(lg) {
+      scrollbar-width: none;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
+
     &::-webkit-scrollbar {
       display: none;
     }
 
     //Desktop
-     @include media-breakpoint-up(lg) {
+    @include media-breakpoint-up(lg) {
       scrollbar-width: thin;
       scrollbar-color: $guld transparent;
-
-      &::-webkit-scrollbar {
-        display: block;
-      }
     }
   }
 

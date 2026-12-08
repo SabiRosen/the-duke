@@ -12,12 +12,14 @@
   text-decoration: none;
   transition: box-shadow 0.2s ease;
 
+  // Bootstrap skifter linkfarve ved hover, så den sættes tilbage til chokolade
   &:hover,
   &:focus-visible {
     color: $chokolade;
     box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.3);
   }
 
+  // Tydelig guld-ramme ved tastaturfokus
   &:focus-visible {
     outline: 3px solid $guld;
     outline-offset: 3px;
@@ -39,7 +41,7 @@
     margin: 0;
     font-size: 1.125rem;
   }
-
+  // Flise uden link: ingen skygge ved hover, da den ikke kan klikkes
    &--static:hover {
     box-shadow: none;
   }

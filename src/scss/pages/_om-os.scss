@@ -1,0 +1,21 @@
+
+// Tekstblok under "Et kig indenfor hos The Duke" på Om os-siden
+.about-text {
+  padding-top: 0;
+  padding-bottom: 3rem;
+  background-color: $creme;
+  color: $chokolade;
+
+  @include media-breakpoint-up(lg) {
+      padding-block: 3rem;
+    }
+
+  p {
+    max-width: 70rem; // holder linjerne læsevenlige
+    margin-bottom: 1.5rem;
+  }
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+}
