@@ -14,7 +14,9 @@ import { initBooking } from "./booking.js";
 import { renderMenu } from "./barkort.js";
 import { renderFood } from "./mad.js";
 import { renderToTop } from "./to-top.js";
+import { renderMaps } from "./map.js";
 
+renderMaps();
 renderToTop();
 renderMenu();
 initBooking();

@@ -120,6 +120,7 @@
       display: block;
       width: fit-content; // knappen er kun så bred som sin tekst
       margin-inline: auto; // lige meget luft til begge sider, så den bliver centreret
+      margin-bottom: 1rem;
     }
   }
 
@@ -174,26 +175,6 @@
       background-color: transparent;
     }
 
-  }
-}
-
-// Om os-siden: introen starter lavere, så indholdet ikke går under headeren
-.intro--page {
-  padding-top: 10rem;
-
-  // Teksten på den grønne del: afsnit og knap under hinanden
-  .intro__highlight {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-
-    p {
-      margin: 0;
-    }
-
-    .btn {
-      align-self: center; // knappen centreres under teksten
-    }
   }
 }
 

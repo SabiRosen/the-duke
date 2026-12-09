@@ -40,6 +40,13 @@
     background-color: currentColor;
   }
 
+  &__cta {
+    margin: 0.75rem 0 0;
+    font-size: 1rem;
+    text-decoration: underline;
+    text-underline-offset: 0.25rem;
+  }
+
   // Mobil og tablet: lavere boks og mindre tekst, så alt kan stå på én linje
   @include media-breakpoint-down(lg) {
     margin-inline: 0;
@@ -68,4 +75,24 @@
   background-color: $vinroed;
   border-color: $guld;
   color: $skum;
+}
+
+// Infoboks, der er et link (<a class="info-box info-box--link">)
+.info-box--link {
+  color: inherit; // et <a> får ellers Bootstraps linkfarve, så teksten arver i stedet farven fra sektionen
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+
+  // Hover og tastaturfokus: guldkant og et let lyst skær, så man kan se, at den kan klikkes
+  &:hover,
+  &:focus-visible {
+    color: inherit; // Bootstrap skifter ellers farve ved hover
+    border-color: $guld;
+    background-color: rgba($skum, 0.08);
+  }
+
+  &:focus-visible {
+    outline: 3px solid $guld;
+    outline-offset: 3px;
+  }
 }

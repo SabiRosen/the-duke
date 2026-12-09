@@ -1,0 +1,33 @@
+// Kortbillede, der linker til Google Maps. Størrelsen bestemmes af stedet, det står (fx .site-footer__map)
+.map-image {
+  position: relative; // så kildeteksten kan ligge nede i hjørnet af kortet
+  margin: 0;
+
+  a {
+    display: block;
+    height: 100%;
+  }
+
+  &__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; // billedet fylder hele rammen uden at blive strakt
+  }
+
+  // Kildehenvisning til OpenStreetMap (krav i deres licens)
+  &__credit {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    padding: 0.125rem 0.5rem;
+    background-color: rgba($skum, 0.85);
+    color: $sort;
+    font-size: 0.75rem;
+  }
+}
+
+// På event-siden skal billedet fylde hele kortets plads
+.event-detail__map .map-image {
+  height: 100%;
+}

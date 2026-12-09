@@ -2,10 +2,11 @@ import booking from "../data/booking.json";
 import { getUpcoming, formatDate } from "./events.js";
 
 const SLOT_MINUTES = 30;
+const MAX_GUESTS = 12;
 const DAY_NAMES = ["søndag", "mandag", "tirsdag", "onsdag", "torsdag", "fredag", "lørdag"];
 
-// I dag som "2026-12-01" i besøgernes egen tidszone ("dk-DK" formaterer datoer på denne måde)
-const todayIso = () => new Date().toLocaleDateString("dk-DK", { year: "numeric", month: "2-digit", day: "2-digit" }).split(".").reverse().join("-");
+// I dag som "2026-12-01" i besøgernes egen tidszone ("da-DK" formaterer datoer som 01.12.2026)
+const todayIso = () => new Date().toLocaleDateString("da-DK", { year: "numeric", month: "2-digit", day: "2-digit" }).split(".").reverse().join("-");
 
 const toDate = (isoDate) => new Date(`${isoDate}T12:00:00`);
 
@@ -85,7 +86,18 @@ export function initBooking() {
   const events = getUpcoming();
 
   // ---------- udfyld dropdowns ----------
-  booking.types.forEach((type) => typeSelect.add(new Option(type.label, type.id)));
+  // Standard booking står øverst uden overskrift, maden samles under "Mad"
+  booking.types
+    .filter((type) => !type.group)
+    .forEach((type) => typeSelect.add(new Option(type.label, type.id)));
+
+  const foodTypes = booking.types.filter((type) => type.group === "Mad");
+  if (foodTypes.length > 0) {
+    const foodGroup = document.createElement("optgroup");
+    foodGroup.label = "Mad";
+    foodTypes.forEach((type) => foodGroup.append(new Option(type.label, type.id)));
+    typeSelect.append(foodGroup);
+  }
 
   if (events.length > 0) {
     const group = document.createElement("optgroup");
@@ -94,10 +106,6 @@ export function initBooking() {
       group.append(new Option(`${event.title} (${formatDate(event.date)})`, `event:${event.id}`));
     });
     typeSelect.append(group);
-  }
-
-  for (let n = 1; n <= 12; n++) {
-    guestsSelect.add(new Option(n === 1 ? "1 person" : `${n} personer`, n));
   }
 
   dateInput.min = todayIso();
@@ -111,6 +119,25 @@ export function initBooking() {
       return { label: event.title, note: `Bord til eventet den ${formatDate(event.date)}.`, event };
     }
     return booking.types.find((type) => type.id === value);
+  }
+
+  // Fylder "Antal gæster" ud fra typen. Nogle typer (fx tapas) har et minimum.
+  function updateGuests() {
+    const minGuests = getType()?.minGuests ?? 1;
+    const previous = guestsSelect.value;
+
+    // fjern alle antal, men behold den første valgmulighed ("Vælg antal")
+    while (guestsSelect.options.length > 1) {
+      guestsSelect.remove(1);
+    }
+
+    for (let n = minGuests; n <= MAX_GUESTS; n++) {
+      guestsSelect.add(new Option(n === 1 ? "1 person" : `${n} personer`, n));
+    }
+
+    // bevar det valgte antal, hvis det stadig findes. Ellers står den på "Vælg antal".
+    guestsSelect.value = previous;
+    if (guestsSelect.selectedIndex === -1) guestsSelect.selectedIndex = 0;
   }
 
   function updateTimes(dateIsValid) {
@@ -179,6 +206,7 @@ export function initBooking() {
     const type = getType();
     typeNote.textContent = type?.note ?? "";
     if (type?.event) dateInput.value = type.event.date; // sæt datoen for events, så brugeren ikke kan ændre den
+    updateGuests();
     updateDate();
   });
 
@@ -199,6 +227,7 @@ export function initBooking() {
 
   document.querySelector("[data-booking-reset]").addEventListener("click", () => {
     form.reset();
+    updateGuests();                                      // listen får alle antal igen
     form.classList.remove("was-validated");
     typeNote.textContent = "";
     updateDate();
@@ -214,5 +243,6 @@ export function initBooking() {
     typeSelect.dispatchEvent(new Event("change"));
   }
 
+  updateGuests();
   updateDate();
 }

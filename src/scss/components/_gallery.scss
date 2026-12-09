@@ -4,6 +4,7 @@
 
   &__title {
     margin-bottom: 2rem;
+    padding-inline: $side-indent;
   }
 
   // Baggrunden er halvt creme og halvt grøn, så billederne "sidder" på kanten
@@ -30,11 +31,7 @@
       }
     }
 
-    &::-webkit-scrollbar {
-      display: none;
-    }
-
-    //Desktop
+    // Desktop
     @include media-breakpoint-up(lg) {
       scrollbar-width: thin;
       scrollbar-color: $guld transparent;
@@ -54,12 +51,19 @@
     object-fit: cover;
     @include gold-frame;
   }
+
+  &__footer {
+    padding: 1rem $side-indent 3rem;
+    background-color: $groen;
+    text-align: center;
+  }
 }
 
 // ---------- Gallery grid (Om os page) ----------
 .gallery-grid {
   padding-block: 5rem;
   background-color: $creme;
+  scroll-margin-top: 5rem; // så man kan scrolle til toppen af sektionen, når man klikker på linket i menuen
 
   &__title {
     margin-bottom: 2rem;

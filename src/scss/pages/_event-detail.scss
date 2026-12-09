@@ -12,6 +12,7 @@
   &__title {
     margin: 0;
     font-size: 2.25rem;
+    word-break: break-word;
   }
 
   &__missing {
@@ -78,12 +79,20 @@
     margin-top: -8rem;
     align-self: end;
 
-    iframe {
-      display: block;
-      width: 100%;
-      height: 16rem;
-      border: 0;
+    .map-image {
+      height: 100%;
+      max-height: none;
+      aspect-ratio: auto;
+    }
+
+    .map-image__img {
       @include gold-frame;
+    }
+
+     // Kildeteksten flyttes ind, så den ligger inden for rammen og ikke oven på den
+    .map-image__credit {
+      right: 0.75rem;
+      bottom: 0.75rem;
     }
   }
 
@@ -161,14 +170,10 @@
     &__map {
       grid-column: 7 / -1;
       grid-row: 4 / 6;
-      width: auto;
+      width: 100%;
       margin-top: 0;
       align-self: stretch;
       min-height: 26rem;
-
-      iframe {
-        height: 100%;
-      }
     }
 
     &__cta {

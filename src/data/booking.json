@@ -13,32 +13,29 @@
     {
       "id": "smoerrebroed",
       "label": "Smørrebrød",
+      "group": "Mad",
       "note": "Højbelagt smørrebrød. Skal bestilles dagen før, senest kl. 12.",
       "orderAhead": true
     },
     {
       "id": "tapas",
       "label": "Tapas",
-      "note": "Højbelagt tapas. Skal bestilles dagen før, senest kl. 12.",
+      "group": "Mad",
+      "note": "Tapas bestilles til minimum 2 personer. Skal bestilles dagen før, senest kl. 12.",
+      "minGuests": 2,
       "orderAhead": true
     },
-    { "id": "al-libitum", "label": "Al libitum smørrebrød", "note": "" },
     {
       "id": "frokost-platter",
       "label": "Frokost platter",
+      "group": "Mad",
       "note": "Dansk tapas style med sild, karrysalat, æg og rejer, flæskesteg, roastbeef, brie/ost, brød og smør. Skal bestilles senest kl. 12 dagen før.",
       "orderAhead": true
     },
     {
-      "id": "julefrokost-platter",
-      "label": "Julefrokost platter",
-      "note": "Fra uge 42 kan I hver fredag og lørdag nyde vores julefrokostplatte for 2.",
-      "days": [5, 6],
-      "dayText": "fredag og lørdag"
-    },
-    {
       "id": "stjerneskud",
       "label": "Stjerneskud",
+      "group": "Mad",
       "note": "Skal bestilles senest kl. 12 dagen før.",
       "orderAhead": true
     }

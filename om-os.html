@@ -75,10 +75,12 @@
 
     <section class="bar">
       <div class="bar__happy">
-        <div class="info-box">
-          <p class="info-box__label">Oplev vores store udvalg</p>
-          <p class="info-box__title">+ 10 Draft beers</p>
-          <p class="info-box__note">+ 20 Flaske øl</p>
+        <div class="intro__highlight">
+          <a class="info-box info-box--link" href="barkort.html">
+            <p class="info-box__label">Oplev vores store udvalg</p>
+            <p class="info-box__title">+ 10 Draft beers</p>
+            <p class="info-box__note">+ 20 Flaske øl</p>
+          </a>
         </div>
       </div>
 
@@ -101,7 +103,7 @@
       </div>
     </section>
 
-    <section class="gallery-page pb-5">
+    <section class="gallery-page pb-5" id="galleri">
       <div class="container-fluid px-4 px-xl-5">
         <h2 class="section-title gallery-grid__title">Galleri</h2>
         <!-- JS fylder billederne ind. Uden data-limit vises alle billeder -->
@@ -109,6 +111,8 @@
       </div>
     </section>
   </main>
+
+  <!-- DET HER ER FOOTER SEKTIONEN -->
 
   <footer class="site-footer">
     <div class="container-fluid px-4 px-xl-5">
@@ -150,9 +154,14 @@
             Adelgade 109<br />
             8660 Skanderborg
           </address>
-          <iframe class="site-footer__map" title="Kort over The Duke, Adelgade 109, Skanderborg"
-            src="https://www.google.com/maps?q=Adelgade+109,+8660+Skanderborg&output=embed" loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          <figure class="map-image site-footer__map">
+            <a href="https://www.google.com/maps/search/?api=1&query=Adelgade+109+8660+Skanderborg" target="_blank"
+              rel="noopener noreferrer">
+              <img class="map-image__img" src="/src/images/map-the-duke.webp" width="960" height="640"
+                alt="Kort over The Duke, Adelgade 109, Skanderborg. Åbner Google Maps i en ny fane." loading="lazy" />
+            </a>
+            <figcaption class="map-image__credit">Kort © OpenStreetMap-bidragsydere</figcaption>
+          </figure>
         </div>
 
         <div class="col-lg-4" id="abningstider">

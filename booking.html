@@ -52,6 +52,8 @@
             os.</p>
           <p>Det er nemt at reservere et bord hos os. Vælg dit ønskede dato og det tidspunkt, der passer dig, og udfyld
             din reservation direkte her på siden.</p>
+          <p>Har du brug for mere information om vores mad muligheder, kan du finde det nedenfor.</p>
+          <button class="btn btn-duke btn-duke--light">Mad</button>
         </div>
       </div>
     </section>
@@ -168,19 +170,6 @@
       </div>
     </section>
 
-    <!-- Upcoming events -->
-    <section class="events events--cream">
-      <div class="container-fluid px-4 px-xl-5">
-        <h2 class="section-title">Kommende events</h2>
-      </div>
-
-      <ul class="events__list list-unstyled" data-events data-limit="6"></ul>
-
-      <div class="text-center">
-        <a class="btn btn-duke" href="events.html">Se alle events</a>
-      </div>
-    </section>
-
     <!-- Drinks & Mad -->
     <section class="menu-links">
       <div class="container-fluid px-4 px-xl-5">
@@ -205,6 +194,19 @@
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Upcoming events -->
+    <section class="events events--cream">
+      <div class="container-fluid px-4 px-xl-5">
+        <h2 class="section-title">Kommende events</h2>
+      </div>
+
+      <ul class="events__list list-unstyled" data-events data-limit="6"></ul>
+
+      <div class="text-center">
+        <a class="btn btn-duke" href="events.html">Se alle events</a>
       </div>
     </section>
 
@@ -250,9 +252,14 @@
             Adelgade 109<br />
             8660 Skanderborg
           </address>
-          <iframe class="site-footer__map" title="Kort over The Duke, Adelgade 109, Skanderborg"
-            src="https://www.google.com/maps?q=Adelgade+109,+8660+Skanderborg&output=embed" loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          <figure class="map-image site-footer__map">
+            <a href="https://www.google.com/maps/search/?api=1&query=Adelgade+109+8660+Skanderborg" target="_blank"
+              rel="noopener noreferrer">
+              <img class="map-image__img" src="/src/images/map-the-duke.webp" width="960" height="640"
+                alt="Kort over The Duke, Adelgade 109, Skanderborg. Åbner Google Maps i en ny fane." loading="lazy" />
+            </a>
+            <figcaption class="map-image__credit">Kort © OpenStreetMap-bidragsydere</figcaption>
+          </figure>
         </div>
 
         <div class="col-lg-4" id="abningstider">

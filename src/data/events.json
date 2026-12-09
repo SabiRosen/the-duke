@@ -2,7 +2,7 @@
   {
     "id": "braetspilsaften",
     "title": "Brætspilsaften",
-    "date": "2026-12-12",
+    "date": "2026-12-15",
     "image": "braetspil.webp",
     "alt": "Monopol-spil med terninger og spillebrikker",
     "intro": "Hver tirsdag i ulige uger inviterer vi til en hyggelig brætspilsaften på The Duke!",
@@ -41,7 +41,7 @@
   },
   {
     "id": "gloog-og-aebleskiver",
-    "title": "Glægg og æbleskiver",
+    "title": "Gløgg og æbleskiver",
     "date": "2026-12-25",
     "image": "jul.webp",
     "alt": "Juletræ med julekugler",
@@ -81,7 +81,7 @@
   {
     "id": "karaoke-aften",
     "title": "Karaoke-aften",
-    "date": "2027-01-17",
+    "date": "2027-01-16",
     "image": "karaoke.webp",
     "alt": "Mikrofonen på scenen",
     "intro": "Er du klar til at tage mikrofonen og vise dine sangtalenter frem? Så kom og vær med til vores karaoke-aften på The Duke!",
@@ -95,7 +95,7 @@
   },
   { "id": "pub-quiz-25-jan", 
     "title": "Pub quiz", 
-    "date": "2027-01-25", 
+    "date": "2027-01-22", 
     "image": "pubquiz.webp",
     "alt": "To fadøl på et bord, med gæster i baggrunden",
     "intro": "",
@@ -116,14 +116,23 @@
       "Vi ses til quiz!"
     ] 
   },
-  { "id": "live-musik-max-wolf", 
-    "title": "Live musik af Max Wolf", 
+  { "id": "live-musik-kenneth-schjoedt", 
+    "title": "Live musik af Kenneth Schjødt", 
     "date": "2027-01-30", 
-    "image": "jul.webp" 
+    "image": "kenneth-schjoedt.webp",
+    "alt": "Kenneth Schjødt",
+    "intro": "Lørdag den 30. januar kan du opleve live musik med Kenneth Schjødt på The Duke!",
+    "description": [
+      "Glæd dig til klassikere fra de sidste mange årtier - Helmig, Larsen, Krebs, Creedence, Prince og mange flere.",
+      "Det bliver en aften fyldt med fællessang, kolde øl og de numre, man simpelthen ikke kan lade være med at synge med på."
+    ],
+    "extra": [
+      "Kom i god tid - det her bliver en af de aftener, man ikke har lyst til at gå glip af."
+    ] 
   },
-    { "id": "braetspilsaften-1-feb", 
+    { "id": "braetspilsaften-5-feb", 
     "title": "Brætspilsaften", 
-    "date": "2027-02-01", 
+    "date": "2027-02-05", 
     "image": "braetspil.webp",
     "alt": "Monopol-spil med terninger og spillebrikker",
     "intro": "Hver tirsdag i ulige uger inviterer vi til en hyggelig brætspilsaften på The Duke!",
@@ -138,7 +147,7 @@
   },
     { "id": "pub-quiz-8-feb", 
     "title": "Pub quiz", 
-    "date": "2027-02-08", 
+    "date": "2027-02-10", 
     "image": "pubquiz.webp",
     "alt": "To fadøl på et bord, med gæster i baggrunden",
     "intro": "",
@@ -161,9 +170,9 @@
   },
     { "id": "valentins-dag", 
     "title": "Valentins dag på The Duke", 
-    "date": "2027-02-14", 
-    "image": "valentin.webp",
-    "alt": "Juletræ med julekugler",
+    "date": "2027-02-13", 
+    "image": "valentines.webp",
+    "alt": "Valentines slik",
     "intro": "Kom og nyd en hyggelig Valentinsdag på The Duke",
     "description": [
       "Vi byder på små overraskelser til alle gæster, der kommer forbi baren. Tag din partner, venner eller familie med, og lad os fejre kærligheden sammen i en varm og indbydende atmosfære.",

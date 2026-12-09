@@ -1,3 +1,22 @@
+// Om os-siden: introen starter lavere, så indholdet ikke går under headeren
+.intro--page {
+  padding-top: 10rem;
+
+  // Teksten på den grønne del: afsnit og knap under hinanden
+  .intro__highlight {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+
+    p {
+      margin: 0;
+    }
+
+    .btn {
+      align-self: center; // knappen centreres under teksten
+    }
+  }
+}
 
 // Tekstblok under "Et kig indenfor hos The Duke" på Om os-siden
 .about-text {

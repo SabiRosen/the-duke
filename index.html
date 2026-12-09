@@ -37,6 +37,8 @@
     </nav>
   </header>
 
+<!-- DET HER ER HERO SEKTIONEN -->
+
   <main>
     <section class="hero">
       <img class="hero__media" src="/src/images/hero.webp" alt="" />
@@ -52,7 +54,7 @@
           <img class="hero__wordmark d-none d-lg-block" src="/src/images/the-duke-wordmark.svg" alt="The Duke" />
         </h1>
         <p class="hero__subtitle">The Duke Skanderborg</p>
-        <p class="hero__tagline">Café · Bar · Events</p>
+        <p class="hero__tagline">Café · Bar · Sport · Events</p>
       </div>
     </section>
 
@@ -69,26 +71,24 @@
           alt="Indretningen i The Duke med træpaneler og stribede tapeter" />
 
         <div class="intro__text">
-          <p>Er du interesseret i at booke lokaler til din næste fest hos The Duke? Få al den information du har brug
-            for her!</p>
+          <p>Book et bord hos The Duke, og vær sikker på en plads, når du kommer forbi. Vælg, om det er en almindelig bordreservation, om du vil bestille mad til bordet, eller om du vil sikre dig plads til et af vores kommende events. </p>
           <a class="btn btn-duke" href="booking.html">Book bord</a>
+          <p>Er du interesseret i at booke lokaler til fest, er du velkommen til at kontakte os.</p>
         </div>
 
         <div class="intro__highlight">
-          <div class="info-box">
+          <a class="info-box info-box--link" href="barkort.html">
             <p class="info-box__label">Oplev vores store udvalg</p>
             <p class="info-box__title">+ 10 Draft beers</p>
             <p class="info-box__note">+ 20 Flaske øl</p>
-          </div>
+          </a>
         </div>
 
         <div class="container-fluid px-4 px-xl-5 intro__welcome">
           <h2 class="section-title">Velkommen til The Duke</h2>
           <p>Midt på Adelgade åbner The Duke dørene til ægte britisk pubhygge, lige her i hjertet af Skanderborg. Her
             handler det om godt selskab, gode øl og god stemning.</p>
-          <p>Sæt dig til rette med en kold Guinness, en klassisk gin & tonic eller en ny skænket ipa, mens musikken
-            spiller og snakken går. Uanset om du kommer for en rolig pint, en snak med venner eller en aften med liv og
-            glade dage, er der altid plads til dig hos The Duke.</p>
+          <p>Sæt dig til rette med en kold Guinness, en klassisk gin & tonic eller en nyskænket ipa, mens musikken spiller og snakken går. Vi viser også sport på baren, så kom forbi, når kampen skal ses i godt selskab. Uanset om du kommer for en rolig pint, en snak med venner eller en aften med liv og glade dage, er der altid plads til dig hos The Duke.</p>
           <p>Kom forbi, mærk stemningen.</p>
         </div>
       </div>
@@ -113,12 +113,12 @@
     <section class="bar">
       <div class="bar__happy">
         <div class="info-box">
-          <p class="info-box__label">Gå ikke glip af</p>
+          <p class="info-box__label">* Classic + Pilsner</p>
           <p class="info-box__title">Happy Hour</p>
           <div class="info-box__footer">
-            <span>17.00 - 19.00</span>
+            <span>16.00 - 18.00</span>
             <span class="info-box__line" aria-hidden="true"></span>
-            <span>Tirsdag - Lørdag</span>
+            <span>Tirsdag & Onsdag</span>
           </div>
         </div>
       </div>
@@ -177,12 +177,14 @@
     <!-- DET HER ER GALLERI SEKTIONEN -->
 
     <section class="gallery-slider">
-      <div class="container-fluid px-4 px-xl-5">
-        <h2 class="section-title gallery-slider__title">Galleri</h2>
-      </div>
+      <h2 class="section-title gallery-slider__title">Galleri</h2>
 
       <div class="gallery-slider__viewport">
         <ul class="gallery-slider__list list-unstyled" data-gallery="slider" data-limit="6"></ul>
+      </div>
+
+      <div class="gallery-slider__footer">
+        <a class="btn btn-duke btn-duke--light" href="om-os.html#galleri">Se flere billeder</a>
       </div>
     </section>
 
@@ -255,9 +257,10 @@
           <!-- Ældre Sagen: tekst -->
           <div class="discounts__text discounts__text--left">
             <p>Nu kan du også spare 20% med Ældre Sagen i weekenden!</p>
-            <p>Rabatten gælder hele dagen tirsdag, onsdag og torsdag. Og fredag og lørdag gælder den desuden frem til
+            <p>Rabatten gælder hele dagen tirsdag, onsdag og torsdag.<br> Fredag og lørdag gælder den desuden frem til
               klokken 18:00!</p>
-            <p>Rabatten er personlig og kan ikke deles.<br />Gælder ikke smørrebrød ad libitum.</p>
+            <p>Rabatten er personlig og kan ikke deles.</p>
+            <p>Husk dit medlemskort, det skal vises i baren.</p>
           </div>
 
         </div>
@@ -265,6 +268,8 @@
     </section>
 
   </main>
+
+  <!-- DET HER ER FOOTEREN -->
 
   <footer class="site-footer">
     <div class="container-fluid px-4 px-xl-5">
@@ -306,9 +311,14 @@
             Adelgade 109<br />
             8660 Skanderborg
           </address>
-          <iframe class="site-footer__map" title="Kort over The Duke, Adelgade 109, Skanderborg"
-            src="https://www.google.com/maps?q=Adelgade+109,+8660+Skanderborg&output=embed" loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          <figure class="map-image site-footer__map">
+            <a href="https://www.google.com/maps/search/?api=1&query=Adelgade+109+8660+Skanderborg" target="_blank"
+              rel="noopener noreferrer">
+              <img class="map-image__img" src="/src/images/map-the-duke.webp" width="960" height="640"
+                alt="Kort over The Duke, Adelgade 109, Skanderborg. Åbner Google Maps i en ny fane." loading="lazy" />
+            </a>
+            <figcaption class="map-image__credit">Kort © OpenStreetMap-bidragsydere</figcaption>
+          </figure>
         </div>
 
         <div class="col-lg-4" id="abningstider">
