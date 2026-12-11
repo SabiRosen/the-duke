@@ -14,7 +14,7 @@
       "id": "smoerrebroed",
       "label": "Smørrebrød",
       "group": "Mad",
-      "note": "Højbelagt smørrebrød. Skal bestilles dagen før, senest kl. 12.",
+      "note": "Højbelagt smørrebrød. Skriv i kommentaren, hvilke og hvor mange af hver slags I ønsker. Skal bestilles dagen før, senest kl. 12.",
       "orderAhead": true
     },
     {

@@ -26,3 +26,9 @@ renderFood();
 renderEventCalendar();
 renderGallery();
 renderTaps();
+
+
+// Fjern hero-videoen helt, hvis besøgeren har slået bevægelse fra (sparer også data)
+if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  document.querySelector(".hero__video")?.remove();
+}

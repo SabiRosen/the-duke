@@ -10,7 +10,9 @@
   color: $skum;
   text-align: center;
 
-  &__media {
+  // Billedet og videoen fylder hele heroen bag indholdet
+  &__media,
+  &__video {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -51,6 +53,13 @@
   &__tagline {
     text-transform: uppercase;
     letter-spacing: 0.05em;
+  }
+
+  // Hvis besøgeren har slået bevægelse fra, skjules videoen, og billedet bagved bliver stående
+  @media (prefers-reduced-motion: reduce) {
+    .hero__video {
+      display: none;
+    }
   }
 }
 
@@ -463,8 +472,8 @@
   @include gold-frame(1rem);
 
   @include media-breakpoint-up(lg) {
-  padding-block: 4rem 6rem;
-}
+    padding-block: 4rem 6rem;
+  }
 
   &__eyebrow {
     margin-bottom: 0.5rem;
