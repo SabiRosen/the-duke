@@ -3,7 +3,8 @@ $tapet-billede: url("/src/images/tapet.svg");
 .tapet {
   background-color: $tapet-groen; // vises, mens SVG'en indlæses
   background-image: $tapet-billede;
-  background-size: cover;
+  background-size: 100% auto;
+  background-repeat: repeat-y;  // gentages lodret, hvis boksen er højere end billedet
   background-position: center;
 }
 
@@ -12,8 +13,10 @@ $tapet-billede: url("/src/images/tapet.svg");
 // (gennemsigtig) farveflade oven på et billede, uden ekstra HTML-element.
 .tapet--dim {
   background-image:
-    linear-gradient($tapet-scrim, $tapet-scrim),
-    $tapet-billede;
+    linear-gradient($tapet-scrim, $tapet-scrim), $tapet-billede;
+  background-size: auto, 100% auto;
+  background-repeat: no-repeat, repeat-y;
+  background-position: center, center top;
 }
 
 // Tekstboks på tapet. Box-shadow i samme farve gør kanten blød,

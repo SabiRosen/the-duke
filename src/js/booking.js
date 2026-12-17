@@ -1,45 +1,55 @@
 import booking from "../data/booking.json";
 import { getUpcoming, formatDate } from "./events.js";
+import { todayIso } from "./utils.js";
 
 const SLOT_MINUTES = 30;
 const MAX_GUESTS = 12;
 const DAY_NAMES = ["søndag", "mandag", "tirsdag", "onsdag", "torsdag", "fredag", "lørdag"];
 
-// I dag som "2026-12-01" i besøgernes egen tidszone ("da-DK" formaterer datoer som 01.12.2026)
-const todayIso = () => new Date().toLocaleDateString("da-DK", { year: "numeric", month: "2-digit", day: "2-digit" }).split(".").reverse().join("-");
+// ---------- små hjælpefunktioner til dato og tid ----------
 
-const toDate = (isoDate) => new Date(`${isoDate}T12:00:00`);
-
-const toMinutes = (time) => {
-  const [hours, minutes] = time.split(":").map(Number);
-  return hours * 60 + minutes;
-};
-
-// 1500 minutter (25:00) bliver "01:00"
-const toTime = (minutes) =>
-  `${String(Math.floor(minutes / 60) % 24).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`;
-
-// Alle booking tider for en given dato, i minutter siden midnat.
-function getTimeSlots(isoDate) {
-  const hours = booking.hours[toDate(isoDate).getDay()];
-  if (!hours) return [];
-
-  let slots = [];
-  for (let m = toMinutes(hours.open); m <= toMinutes(hours.last); m += SLOT_MINUTES) {
-    slots.push(m);
-  }
-
-  // idag kun de tider, der er senere end nu
-  if (isoDate === todayIso()) {
-    const now = new Date();
-    const limit = now.getHours() * 60 + now.getMinutes() + 60;
-    slots = slots.filter((m) => m > limit);
-  }
-
-  return slots;
+// Laver teksten "2026-12-11" om til et Date-objekt. Klokkeslættet gør, at datoen tolkes i brugerens egen tid.
+function toDate(isoDate) {
+  return new Date(`${isoDate}T12:00:00`);
 }
 
-// Retunere en fejlbesked, hvis der er noget galt med den valgte dato. Ellers returneres en tom streng.
+// "13:30" bliver til 810 (minutter siden midnat), så vi kan regne på tiden
+function toMinutes(time) {
+  const parts = time.split(":");
+  return Number(parts[0]) * 60 + Number(parts[1]);
+}
+
+// 810 bliver til "13:30". 1500 minutter (25:00) bliver til "01:00".
+function toTime(minutes) {
+  const hours = Math.floor(minutes / 60) % 24;
+  const rest = minutes % 60;
+  return String(hours).padStart(2, "0") + ":" + String(rest).padStart(2, "0");
+}
+
+// Alle booking-tider for en dato, som minutter siden midnat
+function getTimeSlots(isoDate) {
+  const hours = booking.hours[toDate(isoDate).getDay()];
+  if (!hours) return []; // lukket den dag
+
+  // I dag kan man kun booke tider, der er mere end en time væk
+  let earliest = 0;
+  if (isoDate === todayIso()) {
+    const now = new Date();
+    earliest = now.getHours() * 60 + now.getMinutes() + 60;
+  }
+
+  const slots = [];
+  for (let m = toMinutes(hours.open); m <= toMinutes(hours.last); m += SLOT_MINUTES) {
+    if (m > earliest) {
+      slots.push(m);
+    }
+  }
+  return slots;
+}
+//------------
+
+
+// Returnerer en fejlbesked, hvis datoen ikke kan bruges. Ellers returneres en tom tekst.
 function checkDate(type, isoDate) {
   if (!isoDate) return "";
   if (isoDate < todayIso()) return "Vælg en dato fra i dag og frem.";
@@ -51,11 +61,8 @@ function checkDate(type, isoDate) {
     return `Vi har normalt lukket om ${DAY_NAMES[day]}en.`;
   }
 
-  if (type?.days && !type.days.includes(day)) {
-    return `${type.label} kan kun bookes ${type.dayText}.`;
-  }
-
-  if (type?.orderAhead) {
+  // Nogle typer (fx mad) skal bestilles senest kl. 12 dagen før
+  if (type && type.orderAhead) {
     const deadline = new Date(date);
     deadline.setDate(deadline.getDate() - 1);
     deadline.setHours(12, 0, 0, 0);
@@ -71,9 +78,11 @@ function checkDate(type, isoDate) {
   return "";
 }
 
+// ---------- selve formularen ----------
+
 export function initBooking() {
   const form = document.querySelector("[data-booking-form]");
-  if (!form) return;                       // ikke den booking side, gør ingenting
+  if (!form) return; // ikke booking-siden, så gør ingenting
 
   const field = (name) => form.querySelector(`#booking-${name}`);
   const typeSelect = field("type");
@@ -85,48 +94,59 @@ export function initBooking() {
   const confirmation = document.querySelector("[data-booking-confirmation]");
   const events = getUpcoming();
 
-  // ---------- udfyld dropdowns ----------
-  // Standard booking står øverst uden overskrift, maden samles under "Mad"
-  booking.types
-    .filter((type) => !type.group)
-    .forEach((type) => typeSelect.add(new Option(type.label, type.id)));
+  // ---------- udfyld "Type" ----------
+  // Typer uden gruppe står øverst. Typer med group "Mad" samles under overskriften "Mad".
+  const foodGroup = document.createElement("optgroup");
+  foodGroup.label = "Mad";
 
-  const foodTypes = booking.types.filter((type) => type.group === "Mad");
-  if (foodTypes.length > 0) {
-    const foodGroup = document.createElement("optgroup");
-    foodGroup.label = "Mad";
-    foodTypes.forEach((type) => foodGroup.append(new Option(type.label, type.id)));
+  booking.types.forEach((type) => {
+    if (type.group === "Mad") {
+      foodGroup.append(new Option(type.label, type.id));
+    } else {
+      typeSelect.add(new Option(type.label, type.id));
+    }
+  });
+
+  if (foodGroup.children.length > 0) {
     typeSelect.append(foodGroup);
   }
 
+  // Kommende events kommer under deres egen overskrift
   if (events.length > 0) {
-    const group = document.createElement("optgroup");
-    group.label = "Kommende events";
+    const eventGroup = document.createElement("optgroup");
+    eventGroup.label = "Kommende events";
     events.forEach((event) => {
-      group.append(new Option(`${event.title} (${formatDate(event.date)})`, `event:${event.id}`));
+      eventGroup.append(new Option(`${event.title} (${formatDate(event.date)})`, `event:${event.id}`));
     });
-    typeSelect.append(group);
+    typeSelect.append(eventGroup);
   }
 
-  dateInput.min = todayIso();
+  dateInput.min = todayIso(); // man kan ikke vælge datoer før i dag
 
   // ---------- hjælpefunktioner ----------
+
+  // Returnerer den valgte type (eller undefined, hvis intet er valgt endnu)
   function getType() {
     const value = typeSelect.value;
 
     if (value.startsWith("event:")) {
       const event = events.find((item) => `event:${item.id}` === value);
-      return { label: event.title, note: `Bord til eventet den ${formatDate(event.date)}.`, event };
+      return { label: event.title, note: `Bord til eventet den ${formatDate(event.date)}.`, event: event };
     }
     return booking.types.find((type) => type.id === value);
   }
 
-  // Fylder "Antal gæster" ud fra typen. Nogle typer (fx tapas) har et minimum.
+  // Fylder "Antal gæster" ud. Nogle typer (fx tapas) har et minimum.
   function updateGuests() {
-    const minGuests = getType()?.minGuests ?? 1;
+    const type = getType();
+    let minGuests = 1;
+    if (type && type.minGuests) {
+      minGuests = type.minGuests;
+    }
+
     const previous = guestsSelect.value;
 
-    // fjern alle antal, men behold den første valgmulighed ("Vælg antal")
+    // Fjern alle antal, men behold den første valgmulighed ("Vælg antal")
     while (guestsSelect.options.length > 1) {
       guestsSelect.remove(1);
     }
@@ -135,13 +155,18 @@ export function initBooking() {
       guestsSelect.add(new Option(n === 1 ? "1 person" : `${n} personer`, n));
     }
 
-    // bevar det valgte antal, hvis det stadig findes. Ellers står den på "Vælg antal".
+    // Bevar det valgte antal, hvis det stadig findes. Ellers står den på "Vælg antal".
     guestsSelect.value = previous;
-    if (guestsSelect.selectedIndex === -1) guestsSelect.selectedIndex = 0;
+    if (guestsSelect.selectedIndex === -1) {
+      guestsSelect.selectedIndex = 0;
+    }
   }
 
+  // Fylder "Tidspunkt" ud ud fra den valgte dato
   function updateTimes(dateIsValid) {
     const previous = timeSelect.value;
+
+    // Start forfra med kun en tekst-valgmulighed
     const placeholder = new Option("Vælg tidspunkt", "", true, true);
     placeholder.disabled = true;
     timeSelect.replaceChildren(placeholder);
@@ -157,15 +182,18 @@ export function initBooking() {
     });
     timeSelect.disabled = false;
 
-    // bevar den tidligere valgte tid, hvis den stadig er tilgængelig
-    if ([...timeSelect.options].some((option) => option.value === previous)) {
-      timeSelect.value = previous;
+    // Bevar den tidligere valgte tid, hvis den stadig findes
+    timeSelect.value = previous;
+    if (timeSelect.selectedIndex === -1) {
+      timeSelect.selectedIndex = 0;
     }
   }
 
+  // Tjekker datoen, viser evt. fejlbesked og opdaterer tidspunkterne
   function updateDate() {
     const message = checkDate(getType(), dateInput.value);
-    dateInput.setCustomValidity(message);                // gør at man skal vælge en dato først
+    dateInput.setCustomValidity(message); // en tekst gør feltet ugyldigt, en tom tekst gør det gyldigt
+    dateInput.classList.toggle("is-invalid", message !== ""); // viser fejlbeskeden med det samme
     dateFeedback.textContent = message || "Vælg en dato.";
     updateTimes(message === "");
   }
@@ -186,26 +214,30 @@ export function initBooking() {
       ["Email", field("email").value],
     ];
 
-    confirmation.querySelector("[data-booking-summary]").replaceChildren(
-      ...rows.flatMap(([label, value]) => {
-        const dt = document.createElement("dt");
-        dt.textContent = label;
-        const dd = document.createElement("dd");
-        dd.textContent = value;
-        return [dt, dd];
-      })
-    );
+    // Tøm oversigten og lav en <dt> (tekst) og en <dd> (værdi) for hver række
+    const summary = confirmation.querySelector("[data-booking-summary]");
+    summary.replaceChildren();
+
+    rows.forEach((row) => {
+      const dt = document.createElement("dt");
+      dt.textContent = row[0];
+      const dd = document.createElement("dd");
+      dd.textContent = row[1];
+      summary.append(dt, dd);
+    });
 
     form.hidden = true;
     confirmation.hidden = false;
-    confirmation.querySelector("h3").focus(); // gør det muligt for skærmlæsere at læse overskriften, når bekræftelsen vises
+    confirmation.querySelector("h3").focus(); // så skærmlæsere læser overskriften, når bekræftelsen vises
   }
 
-  // ---------- Events ----------
+  // ---------- events ----------
   typeSelect.addEventListener("change", () => {
     const type = getType();
-    typeNote.textContent = type?.note ?? "";
-    if (type?.event) dateInput.value = type.event.date; // sæt datoen for events, så brugeren ikke kan ændre den
+    typeNote.textContent = type.note;
+    if (type.event) {
+      dateInput.value = type.event.date; // events har en fast dato
+    }
     updateGuests();
     updateDate();
   });
@@ -213,21 +245,21 @@ export function initBooking() {
   dateInput.addEventListener("input", updateDate);
 
   form.addEventListener("submit", (submitEvent) => {
-    submitEvent.preventDefault();
-    form.classList.add("was-validated"); // brug Bootstrap's error messages
+    submitEvent.preventDefault(); // stop at siden genindlæses
+    form.classList.add("was-validated"); // Bootstrap viser fejlbeskeder, når klassen er på
 
     if (!form.checkValidity()) {
-      form.querySelector(":invalid").focus();
+      form.querySelector(":invalid").focus(); // flyt fokus til første felt med fejl
       return;
     }
 
-    // en booking ville normalt blive sendt til serveren her, men vi nøjes med at vise en bekræftelse
+    // En rigtig booking ville blive sendt til en server her. Vi viser kun en bekræftelse.
     showConfirmation();
   });
 
   document.querySelector("[data-booking-reset]").addEventListener("click", () => {
     form.reset();
-    updateGuests();                                      // listen får alle antal igen
+    updateGuests(); // listen får alle antal igen
     form.classList.remove("was-validated");
     typeNote.textContent = "";
     updateDate();
@@ -236,7 +268,7 @@ export function initBooking() {
     typeSelect.focus();
   });
 
-  // book-bord.html?event=pub-quiz-aarets-sidste forudfylder booking formen med det event, der er angivet i URL'en
+  // booking.html?event=pub-quiz-aarets-sidste vælger det event i formularen på forhånd
   const preselected = new URLSearchParams(window.location.search).get("event");
   if (preselected && events.some((event) => event.id === preselected)) {
     typeSelect.value = `event:${preselected}`;

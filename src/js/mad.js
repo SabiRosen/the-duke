@@ -39,13 +39,13 @@ export function renderFood() {
 
       return `
         <div class="accordion-item">
-          <h2 class="accordion-header">
+          <h3 class="accordion-header">
             <button class="accordion-button ${isOpen ? "" : "collapsed"}" type="button"
                     data-bs-toggle="collapse" data-bs-target="#${panelId}"
                     aria-expanded="${isOpen}" aria-controls="${panelId}">
               ${dish.title}
             </button>
-          </h2>
+          </h3>
           <div id="${panelId}" class="accordion-collapse collapse ${isOpen ? "show" : ""}">
             <div class="accordion-body">${contentHtml}</div>
           </div>

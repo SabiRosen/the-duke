@@ -1,5 +1,5 @@
 import events from "../data/events.json";
-import { imageUrl } from "./utils.js";
+import { imageUrl, todayIso } from "./utils.js";
 
 // Antal events, der vises ved hvert klik på "Indlæs flere"
 const PAGE_SIZE = 6;
@@ -19,7 +19,7 @@ function formatMonth(isoDate) {
 
 // Kun events fra i dag og frem, de nærmeste først
 export function getUpcoming() {
-  const today = new Date().toISOString().slice(0, 10);
+  const today = todayIso();
 
   return events
     .filter((event) => event.date >= today)
