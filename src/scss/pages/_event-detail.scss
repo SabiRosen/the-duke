@@ -1,4 +1,6 @@
 .event-detail {
+  min-height: 100vh;
+
   &__header {
     padding-top: 10rem;
     padding-bottom: 3rem;
@@ -38,6 +40,8 @@
   }
 
   &__photo {
+    aspect-ratio: 3/2;
+    object-fit: cover;
     order: 1;
     position: relative;
     z-index: 1; 
@@ -147,7 +151,7 @@
       grid-row: 3;
       position: relative;
       padding: 3rem 0 3rem $side-indent;
-      background-color: transparent;
+      background-color: $groen;
     }
 
     &__date {
